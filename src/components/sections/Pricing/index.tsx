@@ -147,17 +147,24 @@ function PlanCard({ plan }: { plan: Plan }) {
         {plan.price}
         <small>{plan.unit}</small>
       </div>
-      <p
-        className={styles.desc}
-        style={{ margin: plan.clarifier ? "10px 0 6px" : plan.creditNote ? "10px 0 6px" : "10px 0 18px" }}
-      >
+      <p className={styles.desc} style={{ margin: "10px 0 6px" }}>
         {plan.desc}
       </p>
-      {plan.creditNote ? (
-        <p style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, color: NEON, lineHeight: 1.4 }}>
-          {plan.creditNote}
-        </p>
-      ) : null}
+      {/* Credit line slot — reserved on every card so the "What's included"
+          rows stay aligned; only the Pilot shows text, the rest hold the space. */}
+      <p
+        aria-hidden={plan.creditNote ? undefined : true}
+        style={{
+          margin: "0 0 14px",
+          fontSize: 13,
+          fontWeight: 700,
+          lineHeight: 1.4,
+          color: NEON,
+          visibility: plan.creditNote ? "visible" : "hidden",
+        }}
+      >
+        {plan.creditNote ?? " "}
+      </p>
       {plan.clarifier && (
         <p
           style={{
