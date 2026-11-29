@@ -224,51 +224,20 @@ export default function Pricing() {
         </h2>
 
         {/* Direction Call — free, spans the top */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 18,
-            flexWrap: "wrap",
-            background: "rgba(102,247,142,0.05)",
-            border: "1px solid rgba(102,247,142,0.4)",
-            borderLeft: `4px solid ${NEON}`,
-            borderRadius: 16,
-            padding: "20px 26px",
-            marginBottom: 20,
-          }}
-        >
-          <div style={{ flex: "1 1 460px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span
-                style={{
-                  display: "inline-block",
-                  background: NEON,
-                  color: "var(--a2-night-core)",
-                  fontWeight: 800,
-                  letterSpacing: "0.12em",
-                  borderRadius: 999,
-                  padding: "3px 10px",
-                  fontSize: 11,
-                }}
-              >
-                FREE
-              </span>
-              <h3 className={styles.planName} style={{ fontSize: 22, margin: 0 }}>
-                The Video Strategy Call
-              </h3>
+        <div className={styles.callbox}>
+          <div className={styles.callboxLeft}>
+            <span className={styles.callboxFree}>FREE</span>
+            <div className={styles.callboxCopy}>
+              <h3 className={styles.callboxTitle}>The Video Strategy Call</h3>
+              <p className={styles.callboxDesc}>{POINT}</p>
             </div>
-            <p className={styles.desc} style={{ margin: "8px 0 0", fontSize: 14.5 }}>
-              {POINT}
-            </p>
           </div>
           <button
             type="button"
             onClick={(e) => openBooking("meeting", e)}
-            className={`${styles.cta} ${styles.ctaOutline}`}
-            style={{ width: "auto", margin: 0, padding: "13px 26px", cursor: "pointer", fontFamily: "inherit" }}
+            className={`${styles.cta} ${styles.ctaOutline} ${styles.callboxBtn}`}
           >
-            Book the Call
+            Book the Call <span aria-hidden>&rarr;</span>
           </button>
         </div>
 
