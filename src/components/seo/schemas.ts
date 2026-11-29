@@ -78,18 +78,18 @@ export const serviceSchema: JsonLdSchema = {
     itemListElement: [
       {
         "@type": "Offer",
-        name: "The 2-Week Jumpstart",
+        name: "The 30-Day Pilot",
         description:
-          "6-month video strategy plus 3 sales-ready videos in 2 weeks. Required first step before the monthly engagement.",
+          "6-month video strategy plus 3 sales-ready videos in 30 days. Required first step before the monthly engagement.",
         price: "10000",
         priceCurrency: "USD",
-        eligibleDuration: { "@type": "QuantitativeValue", value: 2, unitCode: "WEE" },
+        eligibleDuration: { "@type": "QuantitativeValue", value: 30, unitCode: "DAY" },
       },
       {
         "@type": "Offer",
         name: "The Video Growth Engine",
         description:
-          "Dedicated video team on a 3 to 6-month engagement. 10 to 12 done-for-you videos per month, 72-hour turnaround, and ongoing strategy. Rates from $15K to $40K per month based on engagement length.",
+          "Dedicated video team on a 3 to 6-month engagement. 2 to 3 done-for-you videos per week, 72-hour turnaround, and ongoing strategy. Rates from $15K to $40K per month based on engagement length.",
         priceSpecification: {
           "@type": "PriceSpecification",
           minPrice: "15000",

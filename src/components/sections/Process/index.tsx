@@ -25,13 +25,13 @@ const COLORS = ["#5A33FF", "#8F45EE", "#28DFE8"];
 const STEPS = [
   {
     eyebrow: "Step One:",
-    title: "The 2-Week Jumpstart",
+    title: "The 30-Day Pilot",
     desc: "We study your buyer psychology — sales calls, competitor content, comments, anywhere your buyers show up online. Then we build your custom video roadmap. Where we tell you what you should be creating and how to distribute it. All based on our research.",
   },
   {
     eyebrow: "Step Two:",
     title: "We Build Your Video Engine.",
-    desc: "We design the video system that works for your team, then script, edit, and give world-class quality videos within 48-72 hours. We give you videos every week, all tailored to your buyers.",
+    desc: "We design the video system that works for your team, then script, edit, and give world-class quality videos within 48-72 hours. We give you 2 to 3 videos a week, all tailored to your buyers.",
   },
   {
     eyebrow: "Step Three:",

@@ -37,7 +37,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "What do the first 30 days look like?",
+    q: "What does the 30-Day Pilot look like?",
     a: (
       <p>
         We start with a deep-dive into your ICP, your sales cycle, and the
@@ -50,13 +50,13 @@ const QA: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "What happens after the 30-day accelerator?",
+    q: "What happens after the 30-Day Pilot?",
     a: (
       <p>
         You&apos;ll have a fully built video strategy and your first content
         in market. From there, most clients move into the Video Growth Engine,
         our ongoing retainer where we execute, optimize, and scale what&apos;s
-        working. But there&apos;s no lock-in between plans. The Accelerator is
+        working. But there&apos;s no lock-in between plans. The Pilot is
         designed to stand on its own, so if you want to take the playbook and
         run with it internally, you absolutely can.
       </p>
@@ -127,6 +127,52 @@ const QA: { q: string; a: React.ReactNode }[] = [
         the work we build together compounds over time and becomes impossible
         to copy.
       </p>
+    ),
+  },
+  {
+    q: "Do you help us with video distribution?",
+    a: (
+      <p>
+        Yep, that&apos;s our bread and butter. Every video comes with a plan for
+        where it lives and how it fits into your buyer&apos;s journey, so it
+        actually gets seen by the people who need you.
+      </p>
+    ),
+  },
+  {
+    q: "Who needs to be on camera?",
+    a: (
+      <p>
+        Whoever your buyers trust most. That&apos;s usually a founder, an exec,
+        or a subject-matter expert. Nobody on your team wants to do it? No
+        problem, our on-camera creators can front your series.
+      </p>
+    ),
+  },
+  {
+    q: "Do you only work with SaaS companies?",
+    a: (
+      <p>
+        B2B SaaS is our sweet spot, but we also work with nonprofits, industrial
+        tech, VCs, and services firms. If you sell to businesses and your buyers
+        need some convincing, we can help.
+      </p>
+    ),
+  },
+  {
+    q: "What if we’ve been burned by an agency before?",
+    a: (
+      <>
+        <p>
+          Honestly, most of our clients have. That&apos;s why we start with our
+          30-Day Pilot, so we can both make sure we&apos;re a good fit. By the
+          end of it, we&apos;ll know whether it makes sense to keep going.
+        </p>
+        <p>
+          And worst case, you walk away with a blueprint for what to make over
+          the next 6 months.
+        </p>
+      </>
     ),
   },
 ];

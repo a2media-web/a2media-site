@@ -49,7 +49,7 @@ const PLANS: Plan[] = [
   },
   {
     key: "jumpstart",
-    name: "2-Week Jumpstart",
+    name: "30-Day Pilot",
     price: "$10K",
     unit: "one-time",
     desc: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
@@ -59,7 +59,7 @@ const PLANS: Plan[] = [
       "Repeatable series concepts based on what your buyers search for",
       "A roadmap that shows how video will move pipeline",
     ],
-    cta: "Get Started",
+    cta: "Start a Pilot",
     href: "",
     accent: NEON,
     badge: "ONE-TIME",
@@ -70,7 +70,7 @@ const PLANS: Plan[] = [
     price: "$15-40K",
     unit: "/ month",
     desc: "We run your whole video department. From creator to script to screen.",
-    lead: "Everything in the 2-Week Jumpstart, plus:",
+    lead: "Everything in the 30-Day Pilot, plus:",
     // FULL 12 (original, in case we revert):
     //   "10 to 12 done-for-you videos per month (long-form + short-form cuts)",
     //   "AI-forward special effects for visuals you can't shoot with a camera",
@@ -85,7 +85,7 @@ const PLANS: Plan[] = [
     //   "Talent sourcing: we help you source creators for special high-stakes campaigns",
     //   "Monthly competitor video audits so you always know what's working in your space",
     get: [
-      "10 to 12 done-for-you videos per month (long-form + short-form cuts)",
+      "2 to 3 done-for-you videos per week (long-form + short-form cuts)",
       "We put an on-camera creator on your brand full-time, so your video series runs even when your team doesn't have the time",
       "72-hour turnaround (most agencies take 1 to 2 weeks)",
       "AEO video ranking: be the first brand AI suggests to your buyers",

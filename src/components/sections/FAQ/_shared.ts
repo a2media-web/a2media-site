@@ -21,14 +21,14 @@ export const FAQ_PLAIN: FaqEntry[] = [
       "4 to 6 hours per month. AKA minimal. We built our process so you can stay focused on running your business. After an initial strategy session and a few async check-ins, we handle almost everything: strategy, scripts, creative direction, editing, and publishing. Most clients spend less than 2 hours a week with us, and that time gets shorter as we learn your voice and brand.",
   },
   {
-    q: "What do the first 30 days look like?",
+    q: "What does the 30-Day Pilot look like?",
     a:
       "We start with a deep-dive into your ICP, your sales cycle, and the content gaps that are costing you pipeline. From there, we build a video strategy tailored to your buyer's journey. By the end of month one, you'll have a clear roadmap, your first 3 videos ready to use by your sales team, and then we get into systemizing it over the next engagement.",
   },
   {
-    q: "What happens after the 30-day accelerator?",
+    q: "What happens after the 30-Day Pilot?",
     a:
-      "You'll have a fully built video strategy and your first content in market. From there, most clients move into the Video Growth Engine, our ongoing retainer where we execute, optimize, and scale what's working. But there's no lock-in between plans. The Accelerator is designed to stand on its own, so if you want to take the playbook and run with it internally, you absolutely can.",
+      "You'll have a fully built video strategy and your first content in market. From there, most clients move into the Video Growth Engine, our ongoing retainer where we execute, optimize, and scale what's working. But there's no lock-in between plans. The Pilot is designed to stand on its own, so if you want to take the playbook and run with it internally, you absolutely can.",
   },
   {
     q: "How do you measure results and prove ROI?",
@@ -49,6 +49,26 @@ export const FAQ_PLAIN: FaqEntry[] = [
     q: "Why not just hire an in-house editor or use AI tools?",
     a:
       "An in-house editor gives you execution but not strategy. AI gives you speed but not differentiation. You'd still need a strategist, a creative director, a project manager, and a distribution plan, AKA 4+ roles on top of the editor. We replace all of that. And unlike AI-generated content that your competitors can replicate overnight, the work we build together compounds over time and becomes impossible to copy.",
+  },
+  {
+    q: "Do you help us with video distribution?",
+    a:
+      "Yep, that's our bread and butter. Every video comes with a plan for where it lives and how it fits into your buyer's journey, so it actually gets seen by the people who need you.",
+  },
+  {
+    q: "Who needs to be on camera?",
+    a:
+      "Whoever your buyers trust most. That's usually a founder, an exec, or a subject-matter expert. Nobody on your team wants to do it? No problem, our on-camera creators can front your series.",
+  },
+  {
+    q: "Do you only work with SaaS companies?",
+    a:
+      "B2B SaaS is our sweet spot, but we also work with nonprofits, industrial tech, VCs, and services firms. If you sell to businesses and your buyers need some convincing, we can help.",
+  },
+  {
+    q: "What if we've been burned by an agency before?",
+    a:
+      "Honestly, most of our clients have. That's why we start with our 30-Day Pilot, so we can both make sure we're a good fit. By the end of it, we'll know whether it makes sense to keep going. And worst case, you walk away with a blueprint for what to make over the next 6 months.",
   },
 ];
 
