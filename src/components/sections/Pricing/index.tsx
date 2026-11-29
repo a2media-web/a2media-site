@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import styles from "./Pricing.module.css";
 import { useBookingModal } from "@/components/booking/BookingProvider";
 
@@ -106,8 +107,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-function PlanCard({ plan }: { plan: Plan }) {
-  const [open, setOpen] = useState(false);
+function PlanCard({ plan, onOpenDetails }: { plan: Plan; onOpenDetails: (plan: Plan) => void }) {
   const { open: openBooking } = useBookingModal();
   const usesBookingModal =
     plan.key === "engine" ||
@@ -179,31 +179,15 @@ function PlanCard({ plan }: { plan: Plan }) {
         </p>
       )}
 
-      <div className={styles.collapse}>
-        <button
-          type="button"
-          className={`${styles.collapseHdr} ${!open ? styles.pulse : ""}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-        >
-          <h4>What&apos;s included</h4>
-          <span className={`${styles.toggle} ${open ? styles.open : ""}`}>+</span>
-        </button>
-        <div className={`${styles.collapseBody} ${open ? styles.open : ""}`}>
-          <div className={styles.collapseInner}>
-            {plan.lead && <div className={styles.featLead}>{plan.lead}</div>}
-            {plan.get.map((g) => (
-              <div
-                key={g}
-                className={`${styles.feat} ${plan.featured ? styles.featPurple : ""}`}
-                style={{ fontSize: 13.5 }}
-              >
-                <span className={styles.chk}>✓</span> <span>{g}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <button
+        type="button"
+        className={`${styles.collapseHdr} ${styles.pulse}`}
+        onClick={() => onOpenDetails(plan)}
+        aria-haspopup="dialog"
+      >
+        <h4>What&apos;s included</h4>
+        <span className={styles.toggle}>+</span>
+      </button>
 
       <div style={{ flexGrow: 1, minHeight: 20 }} />
 
@@ -233,6 +217,7 @@ function PlanCard({ plan }: { plan: Plan }) {
 
 export default function Pricing() {
   const { open: openBooking } = useBookingModal();
+  const [modalPlan, setModalPlan] = useState<Plan | null>(null);
   return (
     <section id="Pricing" className={styles.section}>
       <div className={styles.inner}>
@@ -294,11 +279,76 @@ export default function Pricing() {
 
         <div className={styles.grid}>
           {PLANS.map((p) => (
-            <PlanCard key={p.key} plan={p} />
+            <PlanCard key={p.key} plan={p} onOpenDetails={setModalPlan} />
           ))}
         </div>
 
+        {modalPlan && (
+          <WhatsIncludedModal plan={modalPlan} onClose={() => setModalPlan(null)} />
+        )}
       </div>
     </section>
+  );
+}
+
+function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [atEnd, setAtEnd] = useState(true);
+
+  const checkScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const overflow = el.scrollHeight > el.clientHeight + 2;
+    const end = el.scrollTop + el.clientHeight >= el.scrollHeight - 6;
+    setAtEnd(!overflow || end);
+  }, []);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(checkScroll);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [checkScroll, onClose]);
+
+  return createPortal(
+    <div className={styles.wiBackdrop} onClick={onClose} role="presentation">
+      <div
+        className={styles.wiModal}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`What's included for ${plan.name}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className={styles.wiClose} onClick={onClose} aria-label="Close">
+          ×
+        </button>
+        <h3 className={styles.wiTitle}>What&apos;s included</h3>
+        <p className={styles.wiSub}>
+          {plan.name} · {plan.price} {plan.unit}
+        </p>
+        <div className={styles.wiScrollWrap}>
+          <div className={styles.wiScroll} ref={scrollRef} onScroll={checkScroll}>
+            {plan.lead && <div className={styles.wiLead}>{plan.lead}</div>}
+            {plan.get.map((g) => (
+              <div key={g} className={styles.feat}>
+                <span className={styles.chk}>✓</span> <span>{g}</span>
+              </div>
+            ))}
+          </div>
+          <div className={styles.wiFade} data-end={atEnd ? "true" : "false"} aria-hidden>
+            <span className={styles.wiChev}>⌄</span>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }
