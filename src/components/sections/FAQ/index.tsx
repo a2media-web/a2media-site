@@ -116,7 +116,7 @@ const QA: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "Why not just hire an in-house editor or use AI tools?",
+    q: "Why not just hire an in-house editor or use AI tools ourselves?",
     a: (
       <p>
         An in-house editor gives you execution but not strategy. AI gives you

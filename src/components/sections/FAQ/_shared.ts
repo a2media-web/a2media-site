@@ -46,7 +46,7 @@ export const FAQ_PLAIN: FaqEntry[] = [
       "Absolutely. We regularly repurpose existing webinars, podcasts, product demos, event recordings, and founder content into high-performing short-form and long-form video. If you've got raw footage sitting in a Google Drive somewhere, we'll turn it into content that actually drives conversations. As long as it fits into the strategy that we've set for you, that is.",
   },
   {
-    q: "Why not just hire an in-house editor or use AI tools?",
+    q: "Why not just hire an in-house editor or use AI tools ourselves?",
     a:
       "An in-house editor gives you execution but not strategy. AI gives you speed but not differentiation. You'd still need a strategist, a creative director, a project manager, and a distribution plan, AKA 4+ roles on top of the editor. We replace all of that. And unlike AI-generated content that your competitors can replicate overnight, the work we build together compounds over time and becomes impossible to copy.",
   },
