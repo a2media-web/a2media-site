@@ -123,11 +123,12 @@ function PlanCard({ plan, onOpenDetails }: { plan: Plan; onOpenDetails: (plan: P
 
       <button
         type="button"
-        className={styles.mWiLink}
+        className={`${styles.collapseHdr} ${styles.pulse}`}
         onClick={() => onOpenDetails(plan)}
         aria-haspopup="dialog"
       >
-        What&apos;s included <span aria-hidden>&rarr;</span>
+        <h4>What&apos;s included</h4>
+        <span className={styles.toggle}>+</span>
       </button>
       <button
         type="button"
