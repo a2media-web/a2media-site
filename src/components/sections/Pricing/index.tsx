@@ -107,108 +107,35 @@ const PLANS: Plan[] = [
 
 function PlanCard({ plan, onOpenDetails }: { plan: Plan; onOpenDetails: (plan: Plan) => void }) {
   const { open: openBooking } = useBookingModal();
-  const usesBookingModal =
-    plan.key === "engine" ||
-    plan.key === "jumpstart" ||
-    plan.key === "oneoff";
+  const isHero = Boolean(plan.featured);
   return (
-    <div
-      className={`${styles.card} ${plan.featured ? styles.featured : ""}`}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        padding: 28,
-        borderTop: `3px solid ${plan.accent}`,
-      }}
-    >
-      <span
-        style={{
-          alignSelf: "flex-start",
-          fontSize: 10.5,
-          fontWeight: 800,
-          letterSpacing: "0.14em",
-          color: plan.accent,
-          border: `1px solid ${plan.accent}66`,
-          borderRadius: 999,
-          padding: "4px 10px",
-          marginBottom: 14,
-        }}
-      >
-        {plan.badge}
-      </span>
-
-      <h3 className={styles.planName} style={{ fontSize: 22 }}>
-        {plan.name}
-      </h3>
-      <div className={styles.price} style={{ fontSize: 34 }}>
+    <div className={`${styles.mCard} ${isHero ? styles.mHero : ""}`}>
+      <span className={styles.mTag}>{plan.badge}</span>
+      <h3 className={styles.mName}>{plan.name}</h3>
+      <div className={styles.mPrice}>
         {plan.price}
         <small>{plan.unit}</small>
       </div>
-      <p className={styles.desc} style={{ margin: "10px 0 6px" }}>
-        {plan.desc}
-      </p>
-      {/* Credit line slot — reserved on every card so the "What's included"
-          rows stay aligned; only the Pilot shows text, the rest hold the space. */}
-      <p
-        aria-hidden={plan.creditNote ? undefined : true}
-        style={{
-          margin: "0 0 14px",
-          fontSize: 13,
-          fontWeight: 700,
-          lineHeight: 1.4,
-          color: NEON,
-          visibility: plan.creditNote ? "visible" : "hidden",
-        }}
-      >
-        {plan.creditNote ?? " "}
-      </p>
-      {plan.clarifier && (
-        <p
-          style={{
-            margin: "0 0 18px",
-            fontSize: 13.5,
-            fontStyle: "italic",
-            color: "rgba(255,255,255,0.55)",
-            lineHeight: 1.5,
-          }}
-        >
-          {plan.clarifier}
-        </p>
-      )}
+      <p className={styles.mDesc}>{plan.desc}</p>
+      {plan.creditNote && <p className={styles.mCredit}>{plan.creditNote}</p>}
+
+      <div className={styles.mSpacer} />
 
       <button
         type="button"
-        className={`${styles.collapseHdr} ${styles.pulse}`}
+        className={styles.mWiLink}
         onClick={() => onOpenDetails(plan)}
         aria-haspopup="dialog"
       >
-        <h4>What&apos;s included</h4>
-        <span className={styles.toggle}>+</span>
+        What&apos;s included <span aria-hidden>&rarr;</span>
       </button>
-
-      <div style={{ flexGrow: 1, minHeight: 20 }} />
-
-      {usesBookingModal ? (
-        <button
-          type="button"
-          onClick={(e) => openBooking(plan.key === "engine" ? "engine" : "meeting", e)}
-          className={`${styles.cta} ${plan.ctaFilled ? styles.ctaFilled : styles.ctaOutline}`}
-          style={{ marginTop: 14, marginBottom: 0, border: plan.ctaFilled ? "none" : undefined, cursor: "pointer", fontFamily: "inherit" }}
-        >
-          {plan.cta}
-        </button>
-      ) : (
-        <a
-          href={plan.href}
-          target="_blank"
-          rel="noreferrer"
-          className={`${styles.cta} ${plan.ctaFilled ? styles.ctaFilled : styles.ctaOutline}`}
-          style={{ marginTop: 14, marginBottom: 0 }}
-        >
-          {plan.cta}
-        </a>
-      )}
+      <button
+        type="button"
+        onClick={(e) => openBooking(plan.key === "engine" ? "engine" : "meeting", e)}
+        className={styles.mCta}
+      >
+        {plan.cta} <span aria-hidden>&rarr;</span>
+      </button>
     </div>
   );
 }
@@ -223,19 +150,17 @@ export default function Pricing() {
           3 Ways to Work <em style={{ color: "var(--a2-aqua-teal)" }}>With Us</em>
         </h2>
 
-        {/* Direction Call — free, spans the top */}
-        <div className={styles.callbox}>
-          <div className={styles.callboxLeft}>
-            <span className={styles.callboxFree}>FREE</span>
-            <div className={styles.callboxCopy}>
-              <h3 className={styles.callboxTitle}>The Video Strategy Call</h3>
-              <p className={styles.callboxDesc}>{POINT}</p>
-            </div>
+        {/* Direction Call — the free Video Strategy Call, spans the top */}
+        <div className={styles.mFreeCard}>
+          <div className={styles.mFreeLeft}>
+            <span className={styles.mFreeTag}>FREE</span>
+            <h3 className={styles.mFreeTitle}>The Video Strategy Call</h3>
+            <p className={styles.mFreeDesc}>{POINT}</p>
           </div>
           <button
             type="button"
             onClick={(e) => openBooking("meeting", e)}
-            className={`${styles.cta} ${styles.ctaOutline} ${styles.callboxBtn}`}
+            className={styles.mFreeBtn}
           >
             Book the Call <span aria-hidden>&rarr;</span>
           </button>
