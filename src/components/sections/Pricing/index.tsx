@@ -54,7 +54,7 @@ const PLANS: Plan[] = [
     price: "$10K",
     unit: "one-time",
     desc: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
-    creditNote: "100% credits towards your monthly plan →",
+    creditNote: "100% credits to your monthly plan →",
     get: [
       "A clear content strategy built around your exact ICP",
       "3 high-impact videos you can use immediately",
@@ -147,15 +147,17 @@ function PlanCard({ plan }: { plan: Plan }) {
         {plan.price}
         <small>{plan.unit}</small>
       </div>
-      <p className={styles.desc} style={{ margin: plan.clarifier ? "10px 0 6px" : "10px 0 18px" }}>
+      <p
+        className={styles.desc}
+        style={{ margin: plan.clarifier ? "10px 0 6px" : plan.creditNote ? "10px 0 6px" : "10px 0 18px" }}
+      >
         {plan.desc}
-        {plan.creditNote ? (
-          <>
-            {" "}
-            <span style={{ color: NEON, fontWeight: 700 }}>{plan.creditNote}</span>
-          </>
-        ) : null}
       </p>
+      {plan.creditNote ? (
+        <p style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, color: NEON, lineHeight: 1.4 }}>
+          {plan.creditNote}
+        </p>
+      ) : null}
       {plan.clarifier && (
         <p
           style={{
