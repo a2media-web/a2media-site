@@ -12,8 +12,6 @@ const PURPLE = "var(--a2-electric-purple)";
 // Engine routes to the "engine" Cal event, the other two route to "meeting".
 
 const POINT = "Even if you don't work with us, we'll point you in the right direction.";
-const CREDIT =
-  "Our one-time projects credit toward your monthly plan.";
 
 type Plan = {
   key: string;
@@ -224,9 +222,6 @@ export default function Pricing() {
         <h2 className={styles.heading}>
           3 Ways to Work <em style={{ color: "var(--a2-aqua-teal)" }}>With Us</em>
         </h2>
-        <p className={styles.intro} style={{ marginBottom: 28 }}>
-          <span className={styles.introAccent}>{CREDIT}</span>
-        </p>
 
         {/* Direction Call — free, spans the top */}
         <div
