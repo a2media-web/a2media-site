@@ -45,7 +45,7 @@ export default function FinalCTA() {
             ))}
           </div>
           <p style={S.proof}>
-            <strong style={S.proofStrong}>25+ B2B teams</strong> already building
+            <strong style={S.proofStrong}>45+ B2B teams</strong> already building
             trust through video.
           </p>
         </div>
