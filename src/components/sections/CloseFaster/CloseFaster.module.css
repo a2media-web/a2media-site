@@ -24,6 +24,7 @@
 
 .heading { font-size: clamp(27px, 5vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 40px; color: var(--a2-white); }
 .heading .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
+.heading .lilac { color: var(--a2-electric-purple-soft); text-shadow: 0 0 36px rgba(143,69,238,0.35); }
 .sub { font-size: clamp(14px,1.6vw,17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 40px auto 0; text-wrap: balance; }
 @media (min-width: 701px) { .sub { white-space: nowrap; } }
 

@@ -1,7 +1,7 @@
 "use client";
 
 /* CloseFaster — Calendar Tear-Off as a sticky "modal" overlay. A 100vh sticky
-   calendar pins and the scroll drives the count 60 -> 35 (A2 glow on landing);
+   calendar pins and the scroll drives the count 60 -> 30 (A2 glow on landing);
    it then FADES OUT via opacity to reveal the real Guide sitting directly
    behind it -> no gap, no division. StickyCurtain technique (no vh-transforms,
    no sticky-on-section-height) so it stays smooth and pins on mobile. */
@@ -13,7 +13,7 @@ import styles from "./CloseFaster.module.css";
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
-const days = (a: number) => Math.round(lerp(60, 35, a));
+const days = (a: number) => Math.round(lerp(60, 30, a));
 
 export default function CloseFaster() {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export default function CloseFaster() {
         <div className={styles.calSticky} style={{ opacity }}>
           <div className={styles.stage}>
             <h2 className={styles.heading}>
-              Our clients close deals <span className={styles.teal}>40% faster.</span>
+              Our clients close deals <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
             </h2>
             <div className={`${styles.cal} ${landed ? styles.landed : ""}`} aria-label={`${days(a)} days to close, down from 60`}>
               <div className={styles.calBase}>
