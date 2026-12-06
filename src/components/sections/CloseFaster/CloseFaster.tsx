@@ -54,7 +54,6 @@ export default function CloseFaster() {
   const fade = range(p, 0.72, 0.97);      // whole sticky fades out to reveal Guide behind
   const opacity = 1 - fade;
   const landed = count >= 0.985 && p < 0.44;
-  const payoff = range(p, 0.63, 0.71); // "Which means less calls." reveals as it resolves to 3
 
   return (
     <section className={styles.section} id="close-faster">
@@ -91,7 +90,7 @@ export default function CloseFaster() {
               aria-hidden={callsIn < 0.5}
             >
               <h2 className={styles.callsHead}>
-                And the path to (yes) <span className={styles.teal}>gets shorter.</span>
+                And spend <span className={styles.teal}>less time on calls.</span>
               </h2>
               <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
                 <span className={styles.agDay}>The sales cycle</span>
@@ -114,9 +113,6 @@ export default function CloseFaster() {
                   <span className={styles.time}>May 11</span>Sales call<span className={styles.chk}>&#10003;</span>
                 </div>
               </div>
-              <p className={styles.callsSub} style={{ opacity: payoff }}>
-                Which means <span className={styles.teal}>less calls.</span>
-              </p>
             </div>
           </div>
         </div>
