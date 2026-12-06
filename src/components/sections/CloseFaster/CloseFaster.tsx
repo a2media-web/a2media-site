@@ -47,13 +47,17 @@ export default function CloseFaster() {
     };
   }, []);
 
-  const count = range(p, 0.12, 0.38);     // scroll drives the calendar count 60 -> 30
-  const calOut = range(p, 0.42, 0.50);    // calendar layer crossfades out
-  const callsIn = range(p, 0.46, 0.54);   // calendar-meetings beat crossfades in
-  const merge = range(p, 0.53, 0.71);     // meetings collapse 6 -> 3 (~30% slower window than 0.56-0.70)
-  const fade = range(p, 0.72, 0.97);      // whole sticky fades out to reveal Guide behind
+  // Windows scaled for the taller 340vh pin (was 300vh) so count / crossfade /
+  // collapse keep their earlier scroll SPEEDS; the extra travel becomes a hold
+  // after the collapse plus a longer, gentler fade into Guide.
+  const count = range(p, 0.10, 0.317);    // scroll drives the calendar count 60 -> 30
+  const calOut = range(p, 0.35, 0.417);   // calendar layer crossfades out
+  const callsIn = range(p, 0.383, 0.45);  // calendar-meetings beat crossfades in
+  const merge = range(p, 0.442, 0.592);   // meetings collapse 6 -> 3
+  const trustReveal = range(p, 0.585, 0.65); // trust line fades in AFTER the collapse
+  const fade = range(p, 0.70, 0.96);      // whole sticky fades out to reveal Guide (longer, gentler)
   const opacity = 1 - fade;
-  const landed = count >= 0.985 && p < 0.44;
+  const landed = count >= 0.985 && p < 0.367;
 
   return (
     <section className={styles.section} id="close-faster">
@@ -80,7 +84,6 @@ export default function CloseFaster() {
                   );
                 })}
               </div>
-              <p className={styles.sub}>because their prospects trust them before the first call.</p>
             </div>
 
             {/* calls beat — 6 touchpoints accordion-merge down to 3 */}
@@ -113,6 +116,7 @@ export default function CloseFaster() {
                   <span className={styles.time}>May 11</span>Sales call<span className={styles.chk}>&#10003;</span>
                 </div>
               </div>
+              <p className={styles.callsTrust} style={{ opacity: trustReveal }}>because their prospects trust them before the first call.</p>
             </div>
           </div>
         </div>

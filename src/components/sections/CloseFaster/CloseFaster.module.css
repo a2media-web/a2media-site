@@ -10,9 +10,10 @@
 
 /* scroll room for the pin; the sticky overlay lives inside (StickyCurtain
    nesting — height on the div, NOT the section, so it pins on mobile).
-   Travel = height - 100vh = 200vh (was 72vh): ~64% slower scroll-through,
-   matching StickyCurtain's length. */
-.pinZone { position: relative; z-index: 2; height: 300vh; }
+   Travel = height - 100vh = 240vh: extra room over 200vh buys a hold after the
+   collapse and a longer, gentler fade into Guide (end geometry is invariant to
+   this height, so the -82vh guideReveal centering below is unaffected). */
+.pinZone { position: relative; z-index: 2; height: 340vh; }
 .calSticky {
   position: sticky; top: 0; height: 100vh; overflow: hidden;
   background: var(--a2-night-core);
@@ -25,8 +26,8 @@
 .heading { font-size: clamp(27px, 5vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 40px; color: var(--a2-white); }
 .heading .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
 .heading .lilac { color: var(--a2-electric-purple-soft); text-shadow: 0 0 36px rgba(143,69,238,0.35); }
-.sub { font-size: clamp(14px,1.6vw,17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 40px auto 0; text-wrap: balance; }
-@media (min-width: 701px) { .sub { white-space: nowrap; } }
+/* trust line — now lives in the calls layer, revealed after the collapse */
+.callsTrust { font-size: clamp(14px,1.6vw,17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 28px auto 0; max-width: 42ch; text-wrap: balance; will-change: opacity; }
 
 /* calendar */
 .cal { position: relative; width: 208px; height: 188px; margin: 0 auto; }
@@ -63,7 +64,7 @@
   .heading { margin-bottom: 30px; }
   .cal { width: 182px; height: 166px; }
   .calNum { font-size: 72px; margin-top: 18px; }
-  .sub { margin-top: 30px; }
+  .callsTrust { margin-top: 20px; }
   .callsHead { font-size: clamp(22px, 6vw, 30px); }
   .agenda { width: 94vw; margin-top: 22px; gap: 7px; }
   .evt { font-size: 13px; padding: 10px 12px; }
