@@ -57,6 +57,7 @@ export default function CloseFaster() {
   const landed = count >= 0.985 && p < 0.44;
   const callNum = Math.round(lerp(6, 3, merge));
   const preVis = 1 - prefixOut;
+  const payoff = range(p, 0.63, 0.71); // "Which means less calls." reveals as it resolves to 3
 
   return (
     <section className={styles.section} id="close-faster">
@@ -93,7 +94,7 @@ export default function CloseFaster() {
               aria-hidden={callsIn < 0.5}
             >
               <h2 className={styles.callsHead}>
-                And the path to &ldquo;yes&rdquo; <span className={styles.teal}>gets shorter.</span>
+                And the path to (yes) <span className={styles.teal}>gets shorter.</span>
               </h2>
               <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
                 <span className={styles.agDay}>The sales cycle</span>
@@ -122,6 +123,9 @@ export default function CloseFaster() {
                 </span>
                 <span className={styles.teal}>3</span> calls
               </div>
+              <p className={styles.callsSub} style={{ opacity: payoff }}>
+                Which means <span className={styles.teal}>less calls.</span>
+              </p>
             </div>
           </div>
         </div>
