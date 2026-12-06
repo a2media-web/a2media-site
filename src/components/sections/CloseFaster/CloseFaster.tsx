@@ -68,7 +68,7 @@ export default function CloseFaster() {
             {/* calendar layer — crossfades out into the calls beat */}
             <div className={styles.calLayer} style={{ opacity: 1 - calOut }} aria-hidden={calOut > 0.5}>
               <h2 className={styles.heading}>
-                Our clients close deals <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
+                Our clients close deals<br className={styles.mobileBreak} /> <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
               </h2>
               <div className={`${styles.cal} ${landed ? styles.landed : ""}`} aria-label={`${days(count)} days to close, down from 60`}>
                 <div className={styles.calBase}>

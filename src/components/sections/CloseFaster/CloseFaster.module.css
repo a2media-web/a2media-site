@@ -26,6 +26,8 @@
 .heading { font-size: clamp(27px, 5vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 40px; color: var(--a2-white); }
 .heading .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
 .heading .lilac { color: var(--a2-electric-purple-soft); text-shadow: 0 0 36px rgba(143,69,238,0.35); }
+/* responsive hero break — forces "Our clients close deals" / "up to 50% faster." into two balanced lines on mobile only */
+.mobileBreak { display: none; }
 /* trust line — now lives in the calls layer, revealed after the collapse */
 .callsTrust { font-size: clamp(14px,1.6vw,17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 28px auto 0; max-width: 42ch; text-wrap: balance; will-change: opacity; }
 
@@ -50,7 +52,7 @@
 .callsLayer { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: opacity; }
 
 /* calendar-meetings accordion: 6 dated "Sales call" blocks collapse to 3 */
-.callsHead { font-size: clamp(24px, 4vw, 44px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--a2-white); max-width: 16ch; text-wrap: balance; }
+.callsHead { font-size: clamp(24px, 4vw, 44px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--a2-white); white-space: nowrap; }
 .callsHead .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
 .agenda { width: min(380px, 90vw); display: flex; flex-direction: column; gap: 8px; margin: 30px auto 0; }
 .agDay { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 800; text-align: left; margin-bottom: 2px; }
@@ -61,11 +63,12 @@
 .evt.fuse { max-height: calc((1 - var(--m, 0)) * 48px); opacity: calc(1 - var(--m, 0)); overflow: hidden; padding-top: calc((1 - var(--m, 0)) * 11px); padding-bottom: calc((1 - var(--m, 0)) * 11px); transform: translateX(calc(var(--m, 0) * 34px)); }
 
 @media (max-width: 767px) {
-  .heading { margin-bottom: 30px; }
+  .heading { font-size: clamp(22px, 7vw, 36px); margin-bottom: 30px; }
+  .mobileBreak { display: block; }
   .cal { width: 182px; height: 166px; }
   .calNum { font-size: 72px; margin-top: 18px; }
   .callsTrust { margin-top: 20px; }
-  .callsHead { font-size: clamp(22px, 6vw, 30px); }
+  .callsHead { font-size: clamp(16px, 5vw, 28px); }
   .agenda { width: 94vw; margin-top: 22px; gap: 7px; }
   .evt { font-size: 13px; padding: 10px 12px; }
   .evt .time { width: 54px; font-size: 11px; }
