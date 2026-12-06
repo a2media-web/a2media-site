@@ -96,7 +96,7 @@ export default function CloseFaster() {
                 And spend <span className={styles.teal}>less time on calls.</span>
               </h2>
               <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
-                <span className={styles.agDay}>The sales cycle</span>
+                <span className={styles.agDay}>Calls booked</span>
                 <div className={`${styles.evt} ${styles.keep}`}>
                   <span className={styles.time}>{callDate("2026-03-03", "2026-03-03", merge)}</span>Sales call<span className={styles.chk}>&#10003;</span>
                 </div>
