@@ -48,14 +48,16 @@
 .calLayer { position: relative; z-index: 2; will-change: opacity; }
 .callsLayer { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: opacity; }
 
-/* the 6 -> 3 timeline accordion */
+/* calendar-meetings accordion: 6 dated "Sales call" blocks collapse to 3 */
 .callsHead { font-size: clamp(24px, 4vw, 44px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--a2-white); max-width: 16ch; text-wrap: balance; }
 .callsHead .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
-.timeline { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(28px - var(--m, 0) * 20px); width: min(440px, 86vw); margin: 36px auto 0; padding: 20px 0; }
-.timeline::before { content: ""; position: absolute; left: 8%; top: 50%; height: 2px; background: linear-gradient(90deg, var(--a2-electric-purple-soft), var(--a2-aqua-teal)); width: calc(84% - var(--m, 0) * 40%); transform: translateY(-1px); }
-.tnode { width: 34px; height: 34px; border-radius: 50%; background: #160a46; border: 1px solid rgba(143,69,238,0.5); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--a2-white); position: relative; z-index: 2; flex: none; font-variant-numeric: tabular-nums; }
-.fuse { transform: translateX(calc(var(--m, 0) * -30px)) scale(calc(1 - var(--m, 0))); opacity: calc(1 - var(--m, 0)); }
-.keep { box-shadow: 0 0 calc(var(--m, 0) * 18px) rgba(40,223,232,0.55); }
+.agenda { width: min(380px, 90vw); display: flex; flex-direction: column; gap: 8px; margin: 30px auto 0; }
+.agDay { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 800; text-align: left; margin-bottom: 2px; }
+.evt { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.11); border-left: 3px solid var(--a2-electric-purple); border-radius: 10px; background: rgba(255,255,255,0.04); padding: 11px 14px; text-align: left; font-size: 14px; font-weight: 700; color: var(--a2-white); }
+.evt .time { font-size: 12px; color: rgba(255,255,255,0.45); font-variant-numeric: tabular-nums; width: 62px; flex: none; white-space: nowrap; }
+.evt .chk { margin-left: auto; color: var(--a2-aqua-teal); opacity: var(--m, 0); font-weight: 900; }
+.evt.keep { border-left-color: var(--a2-aqua-teal); box-shadow: 0 0 calc(var(--m, 0) * 16px) rgba(40,223,232,0.35); }
+.evt.fuse { max-height: calc((1 - var(--m, 0)) * 48px); opacity: calc(1 - var(--m, 0)); overflow: hidden; padding-top: calc((1 - var(--m, 0)) * 11px); padding-bottom: calc((1 - var(--m, 0)) * 11px); transform: translateX(calc(var(--m, 0) * 34px)); }
 .callsCount { font-size: clamp(22px, 3.4vw, 34px); font-weight: 900; letter-spacing: -0.01em; margin-top: 26px; color: var(--a2-white); }
 .callsCount .pre { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
 .callsCount .arrow { color: rgba(255,255,255,0.4); font-weight: 700; margin: 0 0.08em 0 0.18em; }
@@ -67,8 +69,9 @@
   .calNum { font-size: 72px; margin-top: 18px; }
   .sub { margin-top: 30px; }
   .callsHead { font-size: clamp(22px, 6vw, 30px); }
-  .timeline { width: 92vw; gap: calc(16px - var(--m, 0) * 10px); margin-top: 26px; }
-  .tnode { width: 28px; height: 28px; font-size: 12px; }
+  .agenda { width: 94vw; margin-top: 22px; gap: 7px; }
+  .evt { font-size: 13px; padding: 10px 12px; }
+  .evt .time { width: 54px; font-size: 11px; }
   .callsCount { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {

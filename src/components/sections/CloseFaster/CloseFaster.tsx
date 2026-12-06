@@ -15,6 +15,13 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const days = (a: number) => Math.round(lerp(60, 30, a));
 
+// Sales-cycle dates. Keep calls pull their dates in toward the first one as the
+// cycle compresses (driven by `merge`); UTC math so SSR and client agree.
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayNum = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
+const fmtDay = (d: number) => { const dt = new Date(d * 864e5); return `${MON[dt.getUTCMonth()]} ${dt.getUTCDate()}`; };
+const callDate = (d0: string, d1: string, t: number) => fmtDay(Math.round(lerp(dayNum(d0), dayNum(d1), t)));
+
 export default function CloseFaster() {
   const ref = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
@@ -41,13 +48,13 @@ export default function CloseFaster() {
   }, []);
 
   const count = range(p, 0.12, 0.38);     // scroll drives the calendar count 60 -> 30
-  const calOut = range(p, 0.44, 0.52);    // calendar layer crossfades out
-  const callsIn = range(p, 0.48, 0.56);   // "6 calls -> 3" beat crossfades in
-  const merge = range(p, 0.56, 0.70);     // the accordion merges 6 nodes down to 3
-  const prefixOut = range(p, 0.66, 0.72); // "6 ->" collapses so it reads just "3 calls"
+  const calOut = range(p, 0.42, 0.50);    // calendar layer crossfades out
+  const callsIn = range(p, 0.46, 0.54);   // calendar-meetings beat crossfades in
+  const merge = range(p, 0.53, 0.71);     // meetings collapse 6 -> 3 (~30% slower window than 0.56-0.70)
+  const prefixOut = range(p, 0.65, 0.71); // "6 ->" collapses so it reads just "3 calls"
   const fade = range(p, 0.72, 0.97);      // whole sticky fades out to reveal Guide behind
   const opacity = 1 - fade;
-  const landed = count >= 0.985 && p < 0.46;
+  const landed = count >= 0.985 && p < 0.44;
   const callNum = Math.round(lerp(6, 3, merge));
   const preVis = 1 - prefixOut;
 
@@ -88,13 +95,26 @@ export default function CloseFaster() {
               <h2 className={styles.callsHead}>
                 And the path to yes <span className={styles.teal}>gets shorter.</span>
               </h2>
-              <div className={styles.timeline} aria-label="Six sales calls merge down to three">
-                <div className={`${styles.tnode} ${styles.keep}`}>1</div>
-                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>2</div>
-                <div className={`${styles.tnode} ${styles.keep}`}>2</div>
-                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>4</div>
-                <div className={`${styles.tnode} ${styles.keep}`}>3</div>
-                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>6</div>
+              <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
+                <span className={styles.agDay}>The sales cycle</span>
+                <div className={`${styles.evt} ${styles.keep}`}>
+                  <span className={styles.time}>{callDate("2026-03-03", "2026-03-03", merge)}</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
+                <div className={`${styles.evt} ${styles.fuse}`} aria-hidden>
+                  <span className={styles.time}>Mar 16</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
+                <div className={`${styles.evt} ${styles.keep}`}>
+                  <span className={styles.time}>{callDate("2026-03-30", "2026-03-17", merge)}</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
+                <div className={`${styles.evt} ${styles.fuse}`} aria-hidden>
+                  <span className={styles.time}>Apr 13</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
+                <div className={`${styles.evt} ${styles.keep}`}>
+                  <span className={styles.time}>{callDate("2026-04-27", "2026-03-31", merge)}</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
+                <div className={`${styles.evt} ${styles.fuse}`} aria-hidden>
+                  <span className={styles.time}>May 11</span>Sales call<span className={styles.chk}>&#10003;</span>
+                </div>
               </div>
               <div className={styles.callsCount}>
                 <span className={styles.pre} style={{ opacity: preVis, maxWidth: `${preVis * 2.8}em` }}>
