@@ -6,7 +6,7 @@
    behind it -> no gap, no division. StickyCurtain technique (no vh-transforms,
    no sticky-on-section-height) so it stays smooth and pins on mobile. */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Guide from "@/components/sections/Guide";
 import styles from "./CloseFaster.module.css";
 
@@ -40,10 +40,16 @@ export default function CloseFaster() {
     };
   }, []);
 
-  const a = range(p, 0.14, 0.52);      // scroll drives the count
-  const fade = range(p, 0.72, 0.97);   // calendar fades out to reveal Guide behind
+  const count = range(p, 0.12, 0.38);     // scroll drives the calendar count 60 -> 30
+  const calOut = range(p, 0.44, 0.52);    // calendar layer crossfades out
+  const callsIn = range(p, 0.48, 0.56);   // "6 calls -> 3" beat crossfades in
+  const merge = range(p, 0.56, 0.70);     // the accordion merges 6 nodes down to 3
+  const prefixOut = range(p, 0.66, 0.72); // "6 ->" collapses so it reads just "3 calls"
+  const fade = range(p, 0.72, 0.97);      // whole sticky fades out to reveal Guide behind
   const opacity = 1 - fade;
-  const landed = a >= 0.985 && fade < 0.2;
+  const landed = count >= 0.985 && p < 0.46;
+  const callNum = Math.round(lerp(6, 3, merge));
+  const preVis = 1 - prefixOut;
 
   return (
     <section className={styles.section} id="close-faster">
@@ -51,24 +57,52 @@ export default function CloseFaster() {
       <div className={styles.pinZone} ref={ref}>
         <div className={styles.calSticky} style={{ opacity }}>
           <div className={styles.stage}>
-            <h2 className={styles.heading}>
-              Our clients close deals <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
-            </h2>
-            <div className={`${styles.cal} ${landed ? styles.landed : ""}`} aria-label={`${days(a)} days to close, down from 60`}>
-              <div className={styles.calBase}>
-                <div className={styles.calNum}>{days(a)}</div>
-                <div className={styles.calUnit}>days to close</div>
+            {/* calendar layer — crossfades out into the calls beat */}
+            <div className={styles.calLayer} style={{ opacity: 1 - calOut }} aria-hidden={calOut > 0.5}>
+              <h2 className={styles.heading}>
+                Our clients close deals <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
+              </h2>
+              <div className={`${styles.cal} ${landed ? styles.landed : ""}`} aria-label={`${days(count)} days to close, down from 60`}>
+                <div className={styles.calBase}>
+                  <div className={styles.calNum}>{days(count)}</div>
+                  <div className={styles.calUnit}>days to close</div>
+                </div>
+                <div className={styles.calHdr}>Average sales cycle</div>
+                {Array.from({ length: 6 }).map((_, i) => {
+                  const t = i / 6;
+                  const fly = range(count, t, t + 0.34);
+                  return (
+                    <div key={i} className={styles.calPage} aria-hidden style={{ transform: `perspective(640px) rotateX(${-fly * 118}deg) translateY(${-fly * 48}px)`, opacity: 1 - fly, zIndex: 10 - i }} />
+                  );
+                })}
               </div>
-              <div className={styles.calHdr}>Average sales cycle</div>
-              {Array.from({ length: 6 }).map((_, i) => {
-                const t = i / 6;
-                const fly = range(a, t, t + 0.34);
-                return (
-                  <div key={i} className={styles.calPage} aria-hidden style={{ transform: `perspective(640px) rotateX(${-fly * 118}deg) translateY(${-fly * 48}px)`, opacity: 1 - fly, zIndex: 10 - i }} />
-                );
-              })}
+              <p className={styles.sub}>because their prospects trust them before the first call.</p>
             </div>
-            <p className={styles.sub}>because their prospects trust them before the first call.</p>
+
+            {/* calls beat — 6 touchpoints accordion-merge down to 3 */}
+            <div
+              className={styles.callsLayer}
+              style={{ opacity: callsIn, ["--m"]: merge } as CSSProperties}
+              aria-hidden={callsIn < 0.5}
+            >
+              <h2 className={styles.callsHead}>
+                The path to yes <span className={styles.teal}>gets shorter.</span>
+              </h2>
+              <div className={styles.timeline} aria-label="Six sales calls merge down to three">
+                <div className={`${styles.tnode} ${styles.keep}`}>1</div>
+                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>2</div>
+                <div className={`${styles.tnode} ${styles.keep}`}>2</div>
+                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>4</div>
+                <div className={`${styles.tnode} ${styles.keep}`}>3</div>
+                <div className={`${styles.tnode} ${styles.fuse}`} aria-hidden>6</div>
+              </div>
+              <div className={styles.callsCount}>
+                <span className={styles.pre} style={{ opacity: preVis, maxWidth: `${preVis * 2.8}em` }}>
+                  {callNum}<span className={styles.arrow}>&rarr;</span>
+                </span>
+                <span className={styles.teal}>3</span> calls
+              </div>
+            </div>
           </div>
         </div>
       </div>

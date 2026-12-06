@@ -44,11 +44,32 @@
 @keyframes cardPulse { 0%,100% { box-shadow: 0 26px 64px rgba(7,2,31,0.5), 0 0 0 1px rgba(143,69,238,0.45), 0 0 34px rgba(90,51,255,0.35); } 50% { box-shadow: 0 26px 64px rgba(7,2,31,0.5), 0 0 0 1.5px rgba(40,223,232,0.75), 0 0 64px rgba(40,223,232,0.5); } }
 @keyframes haloPulse { 0%,100% { box-shadow: 0 0 60px 6px rgba(90,51,255,0.22); opacity: 0.7; } 50% { box-shadow: 0 0 110px 18px rgba(40,223,232,0.3); opacity: 1; } }
 
+/* crossfade layers: calendar <-> "6 calls -> 3" beat, stacked in one sticky */
+.calLayer { position: relative; z-index: 2; will-change: opacity; }
+.callsLayer { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: opacity; }
+
+/* the 6 -> 3 timeline accordion */
+.callsHead { font-size: clamp(24px, 4vw, 44px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--a2-white); max-width: 16ch; text-wrap: balance; }
+.callsHead .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
+.timeline { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(28px - var(--m, 0) * 20px); width: min(440px, 86vw); margin: 36px auto 0; padding: 20px 0; }
+.timeline::before { content: ""; position: absolute; left: 8%; top: 50%; height: 2px; background: linear-gradient(90deg, var(--a2-electric-purple-soft), var(--a2-aqua-teal)); width: calc(84% - var(--m, 0) * 40%); transform: translateY(-1px); }
+.tnode { width: 34px; height: 34px; border-radius: 50%; background: #160a46; border: 1px solid rgba(143,69,238,0.5); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--a2-white); position: relative; z-index: 2; flex: none; font-variant-numeric: tabular-nums; }
+.fuse { transform: translateX(calc(var(--m, 0) * -30px)) scale(calc(1 - var(--m, 0))); opacity: calc(1 - var(--m, 0)); }
+.keep { box-shadow: 0 0 calc(var(--m, 0) * 18px) rgba(40,223,232,0.55); }
+.callsCount { font-size: clamp(22px, 3.4vw, 34px); font-weight: 900; letter-spacing: -0.01em; margin-top: 26px; color: var(--a2-white); }
+.callsCount .pre { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.callsCount .arrow { color: rgba(255,255,255,0.4); font-weight: 700; margin: 0 0.08em 0 0.18em; }
+.callsCount .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 30px rgba(40,223,232,0.4); }
+
 @media (max-width: 767px) {
   .heading { margin-bottom: 30px; }
   .cal { width: 182px; height: 166px; }
   .calNum { font-size: 72px; margin-top: 18px; }
   .sub { margin-top: 30px; }
+  .callsHead { font-size: clamp(22px, 6vw, 30px); }
+  .timeline { width: 92vw; gap: calc(16px - var(--m, 0) * 10px); margin-top: 26px; }
+  .tnode { width: 28px; height: 28px; font-size: 12px; }
+  .callsCount { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landed .calNum, .landed .calBase, .landed::after { animation: none; }
