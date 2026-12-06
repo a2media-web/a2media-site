@@ -93,7 +93,7 @@ export default function CloseFaster() {
               aria-hidden={callsIn < 0.5}
             >
               <h2 className={styles.callsHead}>
-                And the path to yes <span className={styles.teal}>gets shorter.</span>
+                And the path to &ldquo;yes&rdquo; <span className={styles.teal}>gets shorter.</span>
               </h2>
               <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
                 <span className={styles.agDay}>The sales cycle</span>
