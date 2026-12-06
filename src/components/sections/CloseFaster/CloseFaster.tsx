@@ -116,7 +116,7 @@ export default function CloseFaster() {
                   <span className={styles.time}>May 11</span>Sales call<span className={styles.chk}>&#10003;</span>
                 </div>
               </div>
-              <p className={styles.callsTrust} style={{ opacity: trustReveal }}>because their prospects trust them before the first call.</p>
+              <p className={styles.callsTrust} style={{ opacity: trustReveal }}>because their prospects already trust them.</p>
             </div>
           </div>
         </div>
