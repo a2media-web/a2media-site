@@ -51,12 +51,9 @@ export default function CloseFaster() {
   const calOut = range(p, 0.42, 0.50);    // calendar layer crossfades out
   const callsIn = range(p, 0.46, 0.54);   // calendar-meetings beat crossfades in
   const merge = range(p, 0.53, 0.71);     // meetings collapse 6 -> 3 (~30% slower window than 0.56-0.70)
-  const prefixOut = range(p, 0.65, 0.71); // "6 ->" collapses so it reads just "3 calls"
   const fade = range(p, 0.72, 0.97);      // whole sticky fades out to reveal Guide behind
   const opacity = 1 - fade;
   const landed = count >= 0.985 && p < 0.44;
-  const callNum = Math.round(lerp(6, 3, merge));
-  const preVis = 1 - prefixOut;
   const payoff = range(p, 0.63, 0.71); // "Which means less calls." reveals as it resolves to 3
 
   return (
@@ -116,12 +113,6 @@ export default function CloseFaster() {
                 <div className={`${styles.evt} ${styles.fuse}`} aria-hidden>
                   <span className={styles.time}>May 11</span>Sales call<span className={styles.chk}>&#10003;</span>
                 </div>
-              </div>
-              <div className={styles.callsCount}>
-                <span className={styles.pre} style={{ opacity: preVis, maxWidth: `${preVis * 2.8}em` }}>
-                  {callNum}<span className={styles.arrow}>&rarr;</span>
-                </span>
-                <span className={styles.teal}>3</span> calls
               </div>
               <p className={styles.callsSub} style={{ opacity: payoff }}>
                 Which means <span className={styles.teal}>less calls.</span>

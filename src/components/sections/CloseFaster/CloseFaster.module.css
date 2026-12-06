@@ -58,11 +58,7 @@
 .evt .chk { margin-left: auto; color: var(--a2-aqua-teal); opacity: var(--m, 0); font-weight: 900; }
 .evt.keep { border-left-color: var(--a2-aqua-teal); box-shadow: 0 0 calc(var(--m, 0) * 16px) rgba(40,223,232,0.35); }
 .evt.fuse { max-height: calc((1 - var(--m, 0)) * 48px); opacity: calc(1 - var(--m, 0)); overflow: hidden; padding-top: calc((1 - var(--m, 0)) * 11px); padding-bottom: calc((1 - var(--m, 0)) * 11px); transform: translateX(calc(var(--m, 0) * 34px)); }
-.callsCount { font-size: clamp(22px, 3.4vw, 34px); font-weight: 900; letter-spacing: -0.01em; margin-top: 26px; color: var(--a2-white); }
-.callsCount .pre { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
-.callsCount .arrow { color: rgba(255,255,255,0.4); font-weight: 700; margin: 0 0.08em 0 0.18em; }
-.callsCount .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 30px rgba(40,223,232,0.4); }
-.callsSub { font-size: clamp(14px, 1.6vw, 17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 14px auto 0; will-change: opacity; }
+.callsSub { font-size: clamp(15px, 1.8vw, 19px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 28px auto 0; will-change: opacity; }
 .callsSub .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 30px rgba(40,223,232,0.4); }
 
 @media (max-width: 767px) {
@@ -74,7 +70,7 @@
   .agenda { width: 94vw; margin-top: 22px; gap: 7px; }
   .evt { font-size: 13px; padding: 10px 12px; }
   .evt .time { width: 54px; font-size: 11px; }
-  .callsCount { margin-top: 20px; }
+  .callsSub { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landed .calNum, .landed .calBase, .landed::after { animation: none; }
