@@ -86,7 +86,7 @@ export default function CloseFaster() {
               aria-hidden={callsIn < 0.5}
             >
               <h2 className={styles.callsHead}>
-                The path to yes <span className={styles.teal}>gets shorter.</span>
+                And the path to yes <span className={styles.teal}>gets shorter.</span>
               </h2>
               <div className={styles.timeline} aria-label="Six sales calls merge down to three">
                 <div className={`${styles.tnode} ${styles.keep}`}>1</div>
