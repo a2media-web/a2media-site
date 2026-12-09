@@ -5,134 +5,142 @@ import { createPortal } from "react-dom";
 import styles from "./Pricing.module.css";
 import { useBookingModal } from "@/components/booking/BookingProvider";
 
-const NEON = "var(--a2-electric-neon)";
-const PURPLE = "var(--a2-electric-purple)";
+/* Two ways to work with us. Both CTAs open the in-page Cal BookingModal via
+   useBookingModal. Passing the click event `e` is what enables the button-morph
+   transition (the CTA pill grows into the modal) — never drop it.
+     Video Project ($5K)   → "meeting"  (the original one-off $5K Cal event)
+     30-Day Pilot ($12.5K) → "engine"   (the $15-40K plan's Cal event) */
 
-// All three plan CTAs now open the in-page BookingModal via useBookingModal —
-// Engine routes to the "engine" Cal event, the other two route to "meeting".
-
-const POINT = "Even if you don't work with us, we'll point you in the right direction.";
+type DescPara = { text: string; green?: boolean };
+type Section = { label?: string; lead?: string; items: string[] };
 
 type Plan = {
   key: string;
   name: string;
   price: string;
   unit: string;
-  desc: string;
-  clarifier?: string;
-  lead?: string;
-  creditNote?: string;
-  get: string[];
+  cardLine: string;
   cta: string;
-  href: string;
-  accent: string;
+  booking: "meeting" | "engine";
   badge: string;
   featured?: boolean;
-  ctaFilled?: boolean;
+  desc?: DescPara[];
+  sections: Section[];
 };
 
 const PLANS: Plan[] = [
   {
-    key: "oneoff",
-    name: "One-off Video",
+    key: "videoproject",
+    name: "Video Project",
     price: "$5K",
-    unit: "starting price",
-    desc: "You tell us the idea or give us raw footage. We make it look expensive.",
-    get: [
-      "We design and build your videos the A2 way.",
-      "One completely edited video, yours to own and post.",
+    unit: "starting, one-time",
+    cardLine: "One video, scoped and delivered start to finish.",
+    cta: "Start a Project",
+    booking: "meeting",
+    badge: "One-time",
+    desc: [
+      {
+        text: "A launch video, explainer or campaign, scoped and delivered start to finish.",
+      },
     ],
-    cta: "Get Started",
-    href: "",
-    accent: NEON,
-    badge: "ONE-TIME",
+    sections: [
+      {
+        items: [
+          "We design and build your videos the A2 way.",
+          "One completely edited video, yours to own and post.",
+        ],
+      },
+    ],
   },
   {
-    key: "jumpstart",
+    key: "pilot",
     name: "30-Day Pilot",
-    price: "$10K",
-    unit: "one-time",
-    desc: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
-    creditNote: "100% credits to your monthly plan →",
-    get: [
-      "A clear content strategy built around your exact ICP",
-      "3 high-impact videos you can use immediately",
-      "Repeatable series concepts based on what your buyers search for",
-      "A roadmap that shows how video will move pipeline",
-    ],
+    price: "$12.5K",
+    unit: "starting",
+    cardLine: "A 30-day pilot that rolls into a custom monthly plan.",
     cta: "Start a Pilot",
-    href: "",
-    accent: NEON,
-    badge: "ONE-TIME",
-  },
-  {
-    key: "engine",
-    name: "Video Growth Engine",
-    price: "$15-40K",
-    unit: "/ month",
-    desc: "We run your whole video department. From creator to script to screen.",
-    lead: "Everything in the 30-Day Pilot, plus:",
-    // FULL 12 (original, in case we revert):
-    //   "10 to 12 done-for-you videos per month (long-form + short-form cuts)",
-    //   "AI-forward special effects for visuals you can't shoot with a camera",
-    //   "AEO video ranking: be the first brand AI suggests to your buyers",
-    //   "72-hour turnaround (most agencies take 1 to 2 weeks)",
-    //   "Monthly strategy reviews where we look at what's actually converting, and double down on what's working",
-    //   "A dedicated team that learns your voice and what your buyers want to hear",
-    //   "Scripts engineered to move buyers from aware to ready to close",
-    //   "Videos for every stage of the buyer journey, from discovery to close",
-    //   "Steal what's working: we break down your competitors' best-performing videos",
-    //   "1:1 executive video coaching for your leadership team",
-    //   "Talent sourcing: we help you source creators for special high-stakes campaigns",
-    //   "Monthly competitor video audits so you always know what's working in your space",
-    get: [
-      "2 to 3 done-for-you videos per week (long-form + short-form cuts)",
-      "We put an on-camera creator on your brand full-time, so your video series runs even when your team doesn't have the time",
-      "72-hour turnaround (most agencies take 1 to 2 weeks)",
-      "AEO video ranking: be the first brand AI suggests to your buyers",
-      "Full-funnel scripts that move buyers from aware to ready to close",
-      "Videos mapped to every stage of the buyer journey, from discovery to close",
-      "A dedicated team that learns your voice and what your buyers want to hear",
-      "Monthly strategy reviews + competitor audits, so you double down on what's converting",
-      "1:1 executive video coaching for your leadership team",
-    ],
-    cta: "See if We're a Fit",
-    href: "",
-    accent: PURPLE,
-    badge: "MONTHLY",
+    booking: "engine",
+    badge: "Most Popular",
     featured: true,
-    ctaFilled: true,
+    desc: [
+      {
+        text: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
+      },
+      {
+        text: "After this most clients move to a custom 3-6 month plan, where we map out all your needs and handle everything end-to-end.",
+      },
+      {
+        text: "100% of the pilot is credited towards your monthly plan.",
+        green: true,
+      },
+    ],
+    sections: [
+      {
+        label: "The 30-Day Pilot",
+        items: [
+          "A clear content strategy built around your exact ICP",
+          "3 high-impact videos you can use immediately",
+          "Repeatable series concepts based on what your buyers search for",
+          "A roadmap that shows how video will move pipeline",
+        ],
+      },
+      {
+        label: "Custom Monthly Plan",
+        lead: "Everything in the 30-Day Pilot, plus:",
+        items: [
+          "2 to 3 done-for-you videos per week (long-form + short-form cuts)",
+          "We put an on-camera creator on your brand full-time, so your video series runs even when your team doesn't have the time",
+          "72-hour turnaround (most agencies take 1 to 2 weeks)",
+          "AEO video ranking: be the first brand AI suggests to your buyers",
+          "Full-funnel scripts that move buyers from aware to ready to close",
+          "Videos mapped to every stage of the buyer journey, from discovery to close",
+          "A dedicated team that learns your voice and what your buyers want to hear",
+          "Monthly strategy reviews + competitor audits, so you double down on what's converting",
+          "1:1 executive video coaching for your leadership team",
+        ],
+      },
+    ],
   },
 ];
 
-function PlanCard({ plan, onOpenDetails }: { plan: Plan; onOpenDetails: (plan: Plan) => void }) {
+function PlanCard({
+  plan,
+  onOpenDetails,
+}: {
+  plan: Plan;
+  onOpenDetails: (plan: Plan) => void;
+}) {
   const { open: openBooking } = useBookingModal();
   const isHero = Boolean(plan.featured);
   return (
     <div className={`${styles.mCard} ${isHero ? styles.mHero : ""}`}>
-      <span className={styles.mTag}>{plan.badge}</span>
+      <span className={`${styles.mTag} ${isHero ? styles.mTagHot : ""}`}>
+        {plan.badge}
+      </span>
       <h3 className={styles.mName}>{plan.name}</h3>
       <div className={styles.mPrice}>
         {plan.price}
         <small>{plan.unit}</small>
       </div>
-      <p className={styles.mDesc}>{plan.desc}</p>
-      {plan.creditNote && <p className={styles.mCredit}>{plan.creditNote}</p>}
+      <p className={styles.mDesc}>{plan.cardLine}</p>
 
       <div className={styles.mSpacer} />
 
       <button
         type="button"
-        className={`${styles.collapseHdr} ${styles.pulse}`}
+        className={styles.mWiBox}
         onClick={() => onOpenDetails(plan)}
         aria-haspopup="dialog"
       >
-        <h4>What&apos;s included</h4>
-        <span className={styles.toggle}>+</span>
+        <span>What&apos;s included</span>
+        <span className={styles.mWiPlus} aria-hidden>
+          +
+        </span>
       </button>
+      {/* Passing `e` keeps the Cal button-morph animation — do not remove it. */}
       <button
         type="button"
-        onClick={(e) => openBooking(plan.key === "engine" ? "engine" : "meeting", e)}
+        onClick={(e) => openBooking(plan.booking, e)}
         className={styles.mCta}
       >
         {plan.cta} <span aria-hidden>&rarr;</span>
@@ -142,30 +150,13 @@ function PlanCard({ plan, onOpenDetails }: { plan: Plan; onOpenDetails: (plan: P
 }
 
 export default function Pricing() {
-  const { open: openBooking } = useBookingModal();
   const [modalPlan, setModalPlan] = useState<Plan | null>(null);
   return (
     <section id="Pricing" className={styles.section}>
       <div className={styles.inner}>
-        <h2 className={styles.heading}>
-          3 Ways to Work <em style={{ color: "var(--a2-aqua-teal)" }}>With Us</em>
-        </h2>
-
-        {/* Direction Call — the free Video Strategy Call, spans the top */}
-        <div className={styles.mFreeCard}>
-          <div className={styles.mFreeLeft}>
-            <span className={styles.mFreeTag}>FREE</span>
-            <h3 className={styles.mFreeTitle}>The Video Strategy Call</h3>
-            <p className={styles.mFreeDesc}>{POINT}</p>
-          </div>
-          <button
-            type="button"
-            onClick={(e) => openBooking("meeting", e)}
-            className={styles.mFreeBtn}
-          >
-            Book the Call <span aria-hidden>&rarr;</span>
-          </button>
-        </div>
+        <p className={styles.eyebrow}>Pricing</p>
+        <h2 className={styles.heading}>Two ways to work with us.</h2>
+        <p className={styles.subline}>One-time or monthly.</p>
 
         <div className={styles.grid}>
           {PLANS.map((p) => (
@@ -226,10 +217,24 @@ function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void
         </p>
         <div className={styles.wiScrollWrap}>
           <div className={styles.wiScroll} ref={scrollRef} onScroll={checkScroll}>
-            {plan.lead && <div className={styles.wiLead}>{plan.lead}</div>}
-            {plan.get.map((g) => (
-              <div key={g} className={styles.feat}>
-                <span className={styles.chk}>✓</span> <span>{g}</span>
+            {plan.desc && (
+              <div className={styles.wiDescBox}>
+                {plan.desc.map((p, i) => (
+                  <p key={i} className={p.green ? styles.wiDescGreen : undefined}>
+                    {p.text}
+                  </p>
+                ))}
+              </div>
+            )}
+            {plan.sections.map((sec, si) => (
+              <div key={si} className={styles.wiSection}>
+                {sec.label && <div className={styles.wiSectionLabel}>{sec.label}</div>}
+                {sec.lead && <div className={styles.wiLead}>{sec.lead}</div>}
+                {sec.items.map((g) => (
+                  <div key={g} className={styles.feat}>
+                    <span className={styles.chk}>✓</span> <span>{g}</span>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
