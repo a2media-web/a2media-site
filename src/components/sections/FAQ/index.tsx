@@ -63,6 +63,18 @@ const QA: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "Do you do ongoing work?",
+    a: (
+      <p>
+        Absolutely. The Pilot is our first step; and the Custom Monthly Plan is
+        where we help you continue to scale your video efforts. It&apos;s a 3 to
+        6 month engagement where we become your video department: ICP strategy,
+        full-funnel scripts, an on-camera creator if you need one, editing, and
+        distribution mapped to your buyer&apos;s journey.
+      </p>
+    ),
+  },
+  {
     q: "How do you measure results and prove ROI?",
     a: (
       <>
