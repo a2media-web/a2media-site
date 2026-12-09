@@ -12,7 +12,7 @@ import { useBookingModal } from "@/components/booking/BookingProvider";
      30-Day Pilot ($12.5K) → "engine"   (the $15-40K plan's Cal event) */
 
 type DescPara = { text: string; green?: boolean };
-type Section = { label?: string; lead?: string; items: string[] };
+type Section = { label?: string; lead?: string; items: string[]; collapsible?: boolean };
 
 type Plan = {
   key: string;
@@ -87,6 +87,7 @@ const PLANS: Plan[] = [
       {
         label: "Custom Monthly Plan",
         lead: "Everything in the 30-Day Pilot, plus:",
+        collapsible: true,
         items: [
           "2 to 3 done-for-you videos per week (long-form + short-form cuts)",
           "We put an on-camera creator on your brand full-time, so your video series runs even when your team doesn't have the time",
@@ -154,7 +155,6 @@ export default function Pricing() {
   return (
     <section id="Pricing" className={styles.section}>
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>Pricing</p>
         <h2 className={styles.heading}>Two ways to work with us.</h2>
         <p className={styles.subline}>One-time or monthly.</p>
 
@@ -175,6 +175,7 @@ export default function Pricing() {
 function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [atEnd, setAtEnd] = useState(true);
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
 
   const checkScroll = useCallback(() => {
     const el = scrollRef.current;
@@ -183,6 +184,23 @@ function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void
     const end = el.scrollTop + el.clientHeight >= el.scrollHeight - 6;
     setAtEnd(!overflow || end);
   }, []);
+
+  const toggleSection = useCallback((i: number) => {
+    setOpenSections((s) => ({ ...s, [i]: !s[i] }));
+  }, []);
+
+  // A collapsible section changes the scroll height, so re-check the fade cue
+  // across the expand/collapse animation (grid-rows transition is ~380ms).
+  useEffect(() => {
+    const raf = requestAnimationFrame(checkScroll);
+    const t1 = window.setTimeout(checkScroll, 220);
+    const t2 = window.setTimeout(checkScroll, 440);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [openSections, checkScroll]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(checkScroll);
@@ -226,17 +244,50 @@ function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void
                 ))}
               </div>
             )}
-            {plan.sections.map((sec, si) => (
-              <div key={si} className={styles.wiSection}>
-                {sec.label && <div className={styles.wiSectionLabel}>{sec.label}</div>}
-                {sec.lead && <div className={styles.wiLead}>{sec.lead}</div>}
-                {sec.items.map((g) => (
-                  <div key={g} className={styles.feat}>
-                    <span className={styles.chk}>✓</span> <span>{g}</span>
+            {plan.sections.map((sec, si) => {
+              const body = (
+                <>
+                  {sec.lead && <div className={styles.wiLead}>{sec.lead}</div>}
+                  {sec.items.map((g) => (
+                    <div key={g} className={styles.feat}>
+                      <span className={styles.chk}>✓</span> <span>{g}</span>
+                    </div>
+                  ))}
+                </>
+              );
+              if (sec.collapsible) {
+                const isOpen = Boolean(openSections[si]);
+                return (
+                  <div key={si} className={styles.wiSection}>
+                    {sec.label && (
+                      <button
+                        type="button"
+                        className={styles.wiToggle}
+                        onClick={() => toggleSection(si)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{sec.label}</span>
+                        <span
+                          className={`${styles.wiToggleIcon} ${isOpen ? styles.open : ""}`}
+                          aria-hidden
+                        >
+                          +
+                        </span>
+                      </button>
+                    )}
+                    <div className={`${styles.collapseBody} ${isOpen ? styles.open : ""}`}>
+                      <div className={styles.collapseInner}>{body}</div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            ))}
+                );
+              }
+              return (
+                <div key={si} className={styles.wiSection}>
+                  {sec.label && <div className={styles.wiSectionLabel}>{sec.label}</div>}
+                  {body}
+                </div>
+              );
+            })}
           </div>
           <div className={styles.wiFade} data-end={atEnd ? "true" : "false"} aria-hidden>
             <span className={styles.wiChev}>⌄</span>
