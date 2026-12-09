@@ -26,9 +26,9 @@ export const FAQ_PLAIN: FaqEntry[] = [
       "We start with a deep-dive into your ICP, your sales cycle, and the content gaps that are costing you pipeline. From there, we build a video strategy tailored to your buyer's journey. By the end of month one, you'll have a clear roadmap, your first 3 videos ready to use by your sales team, and then we get into systemizing it over the next engagement.",
   },
   {
-    q: "What happens after the 30-Day Pilot?",
+    q: "Do you do ongoing work?",
     a:
-      "You'll have a fully built video strategy and your first content in market. From there, most clients move into the Video Growth Engine, our ongoing retainer where we execute, optimize, and scale what's working. But there's no lock-in between plans. The Pilot is designed to stand on its own, so if you want to take the playbook and run with it internally, you absolutely can.",
+      "We do, and it's where we do our best work. Most clients move from the Pilot into a Custom Monthly Plan, a 3 to 6 month engagement where we handle the whole video function for you. You get a team that owns strategy, scripts, creators, editing, and distribution, and ships 2 to 4 videos a week. The longer we work together, the better it gets, because we learn your voice, your buyers, and what content is actually influencing deals.",
   },
   {
     q: "How do you measure results and prove ROI?",

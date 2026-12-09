@@ -14,7 +14,7 @@
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #b9a3ff;
+  color: var(--a2-aqua-teal);
   margin: 0 0 14px;
 }
 
@@ -25,7 +25,7 @@
   letter-spacing: -0.02em;
   text-align: center;
   color: var(--a2-white);
-  margin: 0 auto 10px;
+  margin: 0 auto 38px;
   max-width: 720px;
 }
 .heading em {
@@ -901,8 +901,9 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--a2-white);
+  background: var(--a2-electric-purple);
+  border: 1px solid transparent;
   padding: 4px 11px;
   border-radius: 999px;
 }

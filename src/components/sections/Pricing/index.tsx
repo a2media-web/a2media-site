@@ -72,10 +72,6 @@ const PLANS: Plan[] = [
       {
         text: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
       },
-      {
-        text: "100% of the pilot is credited towards your monthly plan.",
-        green: true,
-      },
     ],
     sections: [
       {
@@ -159,8 +155,8 @@ export default function Pricing() {
   return (
     <section id="Pricing" className={styles.section}>
       <div className={styles.inner}>
+        <p className={styles.eyebrow}>One-time or monthly</p>
         <h2 className={styles.heading}>Two ways to work with us.</h2>
-        <p className={styles.subline}>One-time or monthly.</p>
 
         <div className={styles.grid}>
           {PLANS.map((p) => (
