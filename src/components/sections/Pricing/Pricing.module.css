@@ -777,12 +777,25 @@
 .wiToggle:hover { color: var(--a2-white); }
 .wiToggleIcon {
   flex: none;
-  font-size: 20px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #b9a3ff;
   transition: transform 0.3s ease;
+  /* Gentle bob so the arrow reads as "click to expand". */
+  animation: wiChevBob 1.5s ease-in-out infinite;
 }
-.wiToggleIcon.open { transform: rotate(45deg); }
+.wiToggleIcon.open {
+  transform: rotate(180deg);
+  animation: none;
+}
+@keyframes wiChevBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiToggleIcon { animation: none; }
+}
 .wiToggle + .collapseBody .collapseInner { padding-top: 14px; }
 @keyframes wiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) {
