@@ -775,6 +775,7 @@
   transition: color 0.2s;
 }
 .wiToggle:hover { color: var(--a2-white); }
+.wiToggleMeta { font-weight: 600; color: rgba(185, 163, 255, 0.6); }
 .wiToggleIcon {
   flex: none;
   display: inline-flex;

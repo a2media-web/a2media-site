@@ -12,7 +12,13 @@ import { useBookingModal } from "@/components/booking/BookingProvider";
      30-Day Pilot ($12.5K) → "engine"   (the $15-40K plan's Cal event) */
 
 type DescPara = { text: string; green?: boolean };
-type Section = { label?: string; lead?: string; items: string[]; collapsible?: boolean };
+type Section = {
+  label?: string;
+  meta?: string;
+  lead?: string;
+  items: string[];
+  collapsible?: boolean;
+};
 
 type Plan = {
   key: string;
@@ -67,9 +73,6 @@ const PLANS: Plan[] = [
         text: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
       },
       {
-        text: "After this most clients move to a custom 3-6 month plan, where we map out all your needs and handle everything end-to-end.",
-      },
-      {
         text: "100% of the pilot is credited towards your monthly plan.",
         green: true,
       },
@@ -86,6 +89,7 @@ const PLANS: Plan[] = [
       },
       {
         label: "Custom Monthly Plan",
+        meta: "3-6 months",
         lead: "Everything in the 30-Day Pilot, plus:",
         collapsible: true,
         items: [
@@ -266,7 +270,12 @@ function WhatsIncludedModal({ plan, onClose }: { plan: Plan; onClose: () => void
                         onClick={() => toggleSection(si)}
                         aria-expanded={isOpen}
                       >
-                        <span>{sec.label}</span>
+                        <span>
+                          {sec.label}
+                          {sec.meta && (
+                            <span className={styles.wiToggleMeta}> · {sec.meta}</span>
+                          )}
+                        </span>
                         <span
                           className={`${styles.wiToggleIcon} ${isOpen ? styles.open : ""}`}
                           aria-hidden
