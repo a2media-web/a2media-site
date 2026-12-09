@@ -93,7 +93,7 @@ const PLANS: Plan[] = [
         lead: "Everything in the 30-Day Pilot, plus:",
         collapsible: true,
         items: [
-          "2 to 3 done-for-you videos per week (long-form + short-form cuts)",
+          "2 to 4 done-for-you videos per week (long-form + short-form cuts)",
           "We put an on-camera creator on your brand full-time, so your video series runs even when your team doesn't have the time",
           "72-hour turnaround (most agencies take 1 to 2 weeks)",
           "AEO video ranking: be the first brand AI suggests to your buyers",
