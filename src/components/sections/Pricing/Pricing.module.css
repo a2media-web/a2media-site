@@ -797,6 +797,14 @@
 @media (prefers-reduced-motion: reduce) {
   .wiToggleIcon { animation: none; }
 }
+/* Mobile: Custom Monthly Plan is always expanded (no collapse, no arrow).
+   Collapse behavior is desktop-only. Pure CSS so there's no hydration swap. */
+@media (max-width: 640px) {
+  .wiToggle { pointer-events: none; cursor: default; }
+  .wiToggleIcon { display: none; }
+  .collapseBody { grid-template-rows: 1fr; opacity: 1; }
+  .collapseInner { transform: none; }
+}
 .wiToggle + .collapseBody .collapseInner { padding-top: 14px; }
 @keyframes wiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) {
