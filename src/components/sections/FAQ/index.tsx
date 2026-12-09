@@ -50,19 +50,6 @@ const QA: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "What happens after the 30-Day Pilot?",
-    a: (
-      <p>
-        You&apos;ll have a fully built video strategy and your first content
-        in market. From there, most clients move into the Video Growth Engine,
-        our ongoing retainer where we execute, optimize, and scale what&apos;s
-        working. But there&apos;s no lock-in between plans. The Pilot is
-        designed to stand on its own, so if you want to take the playbook and
-        run with it internally, you absolutely can.
-      </p>
-    ),
-  },
-  {
     q: "Do you do ongoing work?",
     a: (
       <p>
