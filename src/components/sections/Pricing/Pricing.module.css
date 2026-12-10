@@ -756,26 +756,65 @@
 }
 /* Collapsible section header (Custom Monthly Plan) */
 .wiToggle {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
   width: 100%;
-  background: transparent;
-  border: 0;
-  padding: 0;
+  box-sizing: border-box;
+  background: rgba(90, 51, 255, 0.1);
+  border: 1px solid rgba(90, 51, 255, 0.22);
+  border-radius: 14px;
+  padding: 15px 18px;
   margin: 0;
   cursor: pointer;
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #b9a3ff;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--a2-white);
   text-align: left;
-  transition: color 0.2s;
+  transition: background 0.2s;
 }
-.wiToggle:hover { color: var(--a2-white); }
-.wiToggleMeta { font-weight: 600; color: rgba(185, 163, 255, 0.6); }
+.wiToggle:hover { background: rgba(90, 51, 255, 0.16); }
+/* Rotating gradient ring travels the border so the collapsed section reads as
+   clickable. It spins while collapsed and stops once the section is open. */
+.wiToggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--wi-angle),
+    #5A33FF,
+    #8F45EE,
+    #66F78E,
+    #28DFE8,
+    #5A33FF
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  animation: wiBorderSpin 3s linear infinite;
+  transition: opacity 0.3s;
+}
+.wiToggle[aria-expanded="true"]::before {
+  animation: none;
+  opacity: 0;
+}
+.wiToggleMeta {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(185, 163, 255, 0.85);
+}
 .wiToggleIcon {
   flex: none;
   display: inline-flex;
@@ -784,7 +823,7 @@
   color: #b9a3ff;
   transition: transform 0.3s ease;
   /* Gentle bob so the arrow reads as "click to expand". */
-  animation: wiChevBob 1.5s ease-in-out infinite;
+  animation: wiChevBob 1.6s ease-in-out infinite;
 }
 .wiToggleIcon.open {
   transform: rotate(180deg);
@@ -796,11 +835,14 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wiToggleIcon { animation: none; }
+  /* Keep a static multicolour ring, just no motion. */
+  .wiToggle::before { animation: none; }
 }
 /* Mobile: Custom Monthly Plan is always expanded (no collapse, no arrow).
    Collapse behavior is desktop-only. Pure CSS so there's no hydration swap. */
 @media (max-width: 640px) {
   .wiToggle { pointer-events: none; cursor: default; }
+  .wiToggle::before { display: none; }
   .wiToggleIcon { display: none; }
   .collapseBody { grid-template-rows: 1fr; opacity: 1; }
   .collapseInner { transform: none; }
