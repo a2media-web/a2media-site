@@ -9,7 +9,7 @@ import { useBookingModal } from "@/components/booking/BookingProvider";
    useBookingModal. Passing the click event `e` is what enables the button-morph
    transition (the CTA pill grows into the modal) — never drop it.
      Video Project ($5K)   → "meeting"  (the original one-off $5K Cal event)
-     30-Day Pilot ($12.5K) → "engine"   (the $15-40K plan's Cal event) */
+     30-Day Pilot ($13.5K) → "engine"   (the $15-40K plan's Cal event) */
 
 type DescPara = { text: string; green?: boolean };
 type Section = {
@@ -61,7 +61,7 @@ const PLANS: Plan[] = [
   {
     key: "pilot",
     name: "30-Day Pilot",
-    price: "$12.5K",
+    price: "$13.5K",
     unit: "starting",
     cardLine: "A 30-day pilot that rolls into a custom monthly plan.",
     cta: "Start a Pilot",
