@@ -29,7 +29,9 @@ export default function Hero() {
       <div className={styles.body}>
         <p className={styles.eyebrow}>
           <span className={styles.dot} aria-hidden />
-          600+ Sales-Driven Videos for B2B SaaS Teams
+          <span className={styles.eyebrowText}>
+            650+ Sales-Driven Videos for B2B SaaS Teams
+          </span>
         </p>
 
         <h1 className={styles.title}>

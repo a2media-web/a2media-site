@@ -28,7 +28,7 @@ const LINES: { kind: LineKind; text: string }[] = [
   { kind: "line",  text: "Avg. client tenure             18mo" },
   { kind: "line",  text: "Faster close rates             35%" },
   { kind: "line",  text: "Avg. turnaround                72hr" },
-  { kind: "line",  text: "Videos delivered, total        600+" },
+  { kind: "line",  text: "Videos delivered, total        650+" },
   { kind: "line",  text: "Client rating                  4.9/5" },
   { kind: "div",   text: "" },
   { kind: "total", text: "TOTAL: OUR VIDEOS PRINT MONEY" },
