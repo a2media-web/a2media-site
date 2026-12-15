@@ -60,11 +60,8 @@ export default function Guide() {
         </ul>
 
         <p className={styles.leadQ}>
-          So we built A2 Media differently. Every video we make starts with one
-          question:
-        </p>
-        <p className={styles.bodyEmphasis}>
-          &ldquo;will this actually move someone closer to buying?&rdquo;
+          So we built A2 Media differently. Every video we make is designed to
+          move viewers closer to buying.
         </p>
 
         <div className={styles.tGrid}>
