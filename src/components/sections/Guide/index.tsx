@@ -59,9 +59,9 @@ export default function Guide() {
           </li>
         </ul>
 
+        <p className={styles.bridge}>So we built A2 Media differently.</p>
         <p className={styles.leadQ}>
-          So we built A2 Media differently. Every video we make starts with one
-          question:
+          Every video we make starts with one question:
         </p>
         <p className={styles.bodyEmphasis}>
           &ldquo;will this actually move someone closer to buying?&rdquo;
