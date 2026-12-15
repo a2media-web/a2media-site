@@ -35,8 +35,7 @@ export default function Guide() {
           <span className={styles.accent} style={{ color: "var(--a2-aqua-teal)" }}>on a video that makes&nbsp;$0.</span>
         </h2>
         <p className={styles.lead}>
-          So we built A2 Media differently. Most videos look incredible and
-          don&apos;t do anything.
+          Most videos look incredible, but end up doing nothing.
         </p>
 
         <ul className={styles.failList}>
@@ -61,7 +60,8 @@ export default function Guide() {
         </ul>
 
         <p className={styles.leadQ}>
-          So every video we make starts with one question:
+          So we built A2 Media differently. Every video we make starts with one
+          question:
         </p>
         <p className={styles.bodyEmphasis}>
           &ldquo;will this actually move someone closer to buying?&rdquo;
