@@ -35,12 +35,11 @@
 }
 
 .lead {
-  font-size: 20px;
-  line-height: 1.45;
+  font-size: 21px;
+  line-height: 1.4;
   color: var(--a2-white);
-  max-width: 30ch;
+  max-width: 760px;
   margin: 0 auto 30px;
-  text-wrap: balance;
 }
 
 /* Numbered failure list — the three ways a video "does nothing."
@@ -76,20 +75,11 @@
   line-height: 1.3;
 }
 
-/* "So we built A2 Media differently." — the bridge from problem to answer.
-   Gets real weight so it reads as a statement, not orphan body text. */
-.bridge {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--a2-white);
-  margin-bottom: 22px;
-}
-
-/* Small white caption that labels the question directly below it. */
+/* Single white line that bridges the problem to the question below. */
 .leadQ {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--a2-white);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .bodyEmphasis {
@@ -230,15 +220,11 @@
     margin-left: 0.25em;
   }
   .lead {
-    font-size: 17px;
-    line-height: 1.45;
-    max-width: 26ch;
+    font-size: 18px;
+    line-height: 1.4;
+    max-width: 100%;
     text-wrap: balance;
     margin-bottom: 24px;
-  }
-  .bridge {
-    font-size: 16px;
-    margin-bottom: 18px;
   }
   .failList {
     max-width: 100%;
@@ -254,7 +240,7 @@
     width: 26px;
   }
   .leadQ {
-    font-size: 14px;
+    font-size: 16px;
   }
   .bodyEmphasis {
     font-size: 24px;
