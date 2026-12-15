@@ -36,53 +36,49 @@
 
 .lead {
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--a2-white);
-  max-width: 640px;
-  margin: 0 auto 28px;
+  max-width: 600px;
+  margin: 0 auto 22px;
 }
 
-/* Stacked full-width failure list — the three ways a video "does nothing."
-   Each row is a full-width line with a lilac ✕ chip; thin rules between. */
+/* Numbered failure list — the three ways a video "does nothing."
+   Tight full-width rows, serif numerals in teal, thin rules between. */
 .failList {
   list-style: none;
-  max-width: 540px;
-  margin: 0 auto 30px;
+  max-width: 480px;
+  margin: 0 auto 24px;
   padding: 0;
   text-align: left;
 }
 .failRow {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 4px;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 2px;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--a2-white);
 }
 .failRow + .failRow {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.failMark {
+.failNum {
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: rgba(143, 69, 238, 0.2);
-  color: var(--a2-flex-lilac);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
+  width: 30px;
+  font-family: var(--a2-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--a2-aqua-teal);
+  font-size: 20px;
+  line-height: 1.3;
 }
 
 .leadQ {
   font-size: 15px;
   color: var(--a2-white);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .bodyEmphasis {
@@ -91,8 +87,8 @@
   font-style: italic;
   font-weight: 400;
   color: var(--a2-aqua-teal);
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.3;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.25;
 }
 
 .tGrid {
@@ -227,22 +223,26 @@
     line-height: 1.5;
     max-width: 40ch;
     text-wrap: balance;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .failList {
     max-width: 100%;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .failRow {
-    font-size: 14.5px;
-    padding: 13px 2px;
-    gap: 12px;
+    font-size: 15px;
+    padding: 11px 2px;
+    gap: 14px;
+  }
+  .failNum {
+    font-size: 17px;
+    width: 26px;
   }
   .leadQ {
     font-size: 14px;
   }
   .bodyEmphasis {
-    font-size: 21px;
+    font-size: 24px;
     margin-top: 2px;
   }
 }

@@ -40,20 +40,20 @@ export default function Guide() {
 
         <ul className={styles.failList}>
           <li className={styles.failRow}>
-            <span className={styles.failMark} aria-hidden>
-              &times;
+            <span className={styles.failNum} aria-hidden>
+              01
             </span>
             <span>Sales can&apos;t send it to prospects</span>
           </li>
           <li className={styles.failRow}>
-            <span className={styles.failMark} aria-hidden>
-              &times;
+            <span className={styles.failNum} aria-hidden>
+              02
             </span>
             <span>Marketing can&apos;t convert customers with it</span>
           </li>
           <li className={styles.failRow}>
-            <span className={styles.failMark} aria-hidden>
-              &times;
+            <span className={styles.failNum} aria-hidden>
+              03
             </span>
             <span>It never influences pipeline</span>
           </li>
