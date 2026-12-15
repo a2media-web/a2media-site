@@ -31,16 +31,40 @@ export default function Guide() {
     <section className={styles.section}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>
-          We know what it&apos;s like to spend $30K
+          We know what it&apos;s like to spend $50K
           <span className={styles.accent} style={{ color: "var(--a2-aqua-teal)" }}>on a video that makes&nbsp;$0.</span>
         </h2>
-        <p className={styles.body}>
-          So we built A2 Media differently. Every video we make starts with one
-          question:
-          <br />
-          <span className={styles.bodyEmphasis}>
-            &ldquo;will this actually move someone closer to buying?&rdquo;
-          </span>
+        <p className={styles.lead}>
+          So we built A2 Media differently. Most videos look incredible and
+          don&apos;t do anything.
+        </p>
+
+        <ul className={styles.failList}>
+          <li className={styles.failRow}>
+            <span className={styles.failMark} aria-hidden>
+              &times;
+            </span>
+            <span>Sales can&apos;t send it to prospects</span>
+          </li>
+          <li className={styles.failRow}>
+            <span className={styles.failMark} aria-hidden>
+              &times;
+            </span>
+            <span>Marketing can&apos;t convert customers with it</span>
+          </li>
+          <li className={styles.failRow}>
+            <span className={styles.failMark} aria-hidden>
+              &times;
+            </span>
+            <span>It never influences pipeline</span>
+          </li>
+        </ul>
+
+        <p className={styles.leadQ}>
+          So every video we make starts with one question:
+        </p>
+        <p className={styles.bodyEmphasis}>
+          &ldquo;will this actually move someone closer to buying?&rdquo;
         </p>
 
         <div className={styles.tGrid}>

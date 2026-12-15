@@ -34,22 +34,65 @@
   display: block;
 }
 
-.body {
+.lead {
   font-size: 17px;
   line-height: 1.65;
-  color: var(--a2-text-on-dark);
-  max-width: 720px;
-  margin: 0 auto 24px;
+  color: var(--a2-white);
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+/* Stacked full-width failure list — the three ways a video "does nothing."
+   Each row is a full-width line with a lilac ✕ chip; thin rules between. */
+.failList {
+  list-style: none;
+  max-width: 540px;
+  margin: 0 auto 30px;
+  padding: 0;
+  text-align: left;
+}
+.failRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--a2-white);
+}
+.failRow + .failRow {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.failMark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(143, 69, 238, 0.2);
+  color: var(--a2-flex-lilac);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.leadQ {
+  font-size: 15px;
+  color: var(--a2-white);
+  margin-bottom: 10px;
 }
 
 .bodyEmphasis {
   display: inline-block;
-  margin-top: 8px;
   font-family: var(--a2-display);
   font-style: italic;
   font-weight: 400;
-  color: var(--a2-white);
-  font-size: 22px;
+  color: var(--a2-aqua-teal);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.3;
 }
 
 .tGrid {
@@ -179,17 +222,27 @@
     display: inline;
     margin-left: 0.25em;
   }
-  .body {
+  .lead {
     font-size: 15px;
     line-height: 1.5;
     max-width: 40ch;
     text-wrap: balance;
+    margin-bottom: 22px;
+  }
+  .failList {
+    max-width: 100%;
+    margin-bottom: 24px;
+  }
+  .failRow {
+    font-size: 14.5px;
+    padding: 13px 2px;
+    gap: 12px;
+  }
+  .leadQ {
+    font-size: 14px;
   }
   .bodyEmphasis {
-    font-family: var(--a2-sans);
-    font-style: normal;
-    font-weight: 600;
-    font-size: 17px;
-    margin-top: 12px;
+    font-size: 21px;
+    margin-top: 2px;
   }
 }
