@@ -75,12 +75,23 @@
   line-height: 1.3;
 }
 
-/* Closing statement for the block. White, one line on desktop; wraps on mobile. */
+/* Closing statement as a glassmorphic pill callout. The generous 30px radius
+   reads as a full pill on one line (desktop) and degrades to a clean rounded
+   card when the text wraps (tablet/mobile) — no stadium shape. */
 .leadQ {
+  display: inline-block;
   font-size: 20px;
   line-height: 1.45;
   color: var(--a2-white);
-  margin: 0 auto;
+  margin: 0;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: 1px solid rgba(143, 69, 238, 0.45);
+  background: rgba(90, 51, 255, 0.12);
+  box-shadow:
+    0 0 44px -10px rgba(90, 51, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
 }
 
 .tGrid {
@@ -231,7 +242,11 @@
     width: 26px;
   }
   .leadQ {
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.5;
     max-width: 100%;
+    padding: 14px 20px;
+    border-radius: 20px;
+    text-wrap: balance;
   }
 }
