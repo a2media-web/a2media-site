@@ -40,20 +40,21 @@ const PLANS: Plan[] = [
     name: "Video Project",
     price: "$5K",
     unit: "starting, one-time",
-    cardLine: "One video, scoped and delivered start to finish.",
-    cta: "Start a Project",
+    cardLine: "Launches, explainers, campaigns, you name it.",
+    cta: "Book a Free Discovery Call",
     booking: "meeting",
     badge: "One-time",
     desc: [
       {
-        text: "A launch video, explainer or campaign, scoped and delivered start to finish.",
+        text: "For when you need a great video, like, yesterday.",
       },
     ],
     sections: [
       {
         items: [
-          "We design and build your videos the A2 way.",
-          "One completely edited video, yours to own and post.",
+          "We make your content unscrollawayable.",
+          "We design and build your video in 1-2 weeks.",
+          "So good you'll play it at your wedding (we don't recommend this)",
         ],
       },
     ],
@@ -64,7 +65,7 @@ const PLANS: Plan[] = [
     price: "$14K",
     unit: "starting",
     cardLine: "A 30-day pilot that rolls into a custom monthly plan.",
-    cta: "Start a Pilot",
+    cta: "Book a Free Discovery Call",
     booking: "engine",
     badge: "Most Popular",
     featured: true,
