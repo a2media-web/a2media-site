@@ -64,7 +64,7 @@ const PLANS: Plan[] = [
     name: "30-Day Pilot",
     price: "$14K",
     unit: "starting",
-    cardLine: "Most people try a pilot first. 80% stick with us.",
+    cardLine: "Most people try a pilot first. Sets you up for 6 months.",
     cta: "Book a Free Discovery Call",
     booking: "engine",
     badge: "Most Popular",
