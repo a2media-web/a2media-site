@@ -70,17 +70,17 @@ const PLANS: Plan[] = [
     featured: true,
     desc: [
       {
-        text: "We research your buyer, map out 6 months of video, and give you 3 videos to test.",
+        text: "We stalk your buyers online (legally), talk to them, and listen to your sales calls. Then we make 3 videos that make it seem like we read their minds.",
       },
     ],
     sections: [
       {
-        label: "The 30-Day Pilot",
+        label: "What you get",
         items: [
-          "A clear content strategy built around your exact ICP",
-          "3 high-impact videos you can use immediately",
-          "Repeatable series concepts based on what your buyers search for",
-          "A roadmap that shows how video will move pipeline",
+          "3 no-BS videos your sales team can use to close prospects faster",
+          "A deep dive into what your buyers want, fear, and need to hear before they say yes",
+          "Your next 6 months of video planned out, plus the buyer research behind it",
+          "Only 2-4 hours of your team's time, total",
         ],
       },
       {
