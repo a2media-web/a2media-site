@@ -76,10 +76,10 @@ const PLANS: Plan[] = [
     sections: [
       {
         label: "What you get",
+        lead: "3 no-BS videos your sales team can use to close prospects faster",
         items: [
-          "3 no-BS videos your sales team can use to close prospects faster",
           "A deep dive into what your buyers want, fear, and need to hear before they say yes",
-          "Your next 6 months of video mapped out",
+          "Your next 6 months of video mapped out.",
           "Only 2-4 hours of your team's time needed, total",
         ],
       },
