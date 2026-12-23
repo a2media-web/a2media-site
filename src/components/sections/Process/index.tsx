@@ -110,7 +110,6 @@ export default function Process() {
   return (
     <section ref={sectionRef} id="our-process" className={styles.section}>
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>The plan · 4-6 months</p>
         <h2 className={styles.heading}>{HEADING}</h2>
 
         <div className={styles.list}>
