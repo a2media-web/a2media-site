@@ -21,7 +21,7 @@ export default function SendIt() {
 
         <div className={styles.grid}>
           {/* Organic social */}
-          <div className={styles.card}>
+          <div className={`${styles.card} ${styles.organic}`}>
             <div className={styles.mockOrganic}>
               <span className={`${styles.bar} ${styles.barWide}`} />
               <div className={styles.postCard}>
@@ -59,7 +59,7 @@ export default function SendIt() {
                   <span className={styles.dmName}>Your rep</span>
                 </div>
                 <p className={styles.dmText}>
-                  Here&apos;s a customer story you can share with your team before Thursday.
+                  Here&apos;s a customer story you can share with the team before we all meet on Thursday.
                 </p>
                 <div className={styles.dmVideo}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

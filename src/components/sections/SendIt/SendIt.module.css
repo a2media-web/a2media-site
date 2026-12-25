@@ -1,7 +1,7 @@
 .section {
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
-  padding: 96px 24px;
+  padding: 96px 24px 24px;
 }
 .inner { max-width: 1040px; margin: 0 auto; }
 
@@ -40,6 +40,7 @@
   background: var(--a2-white);
   box-shadow: 0 16px 40px rgba(13, 5, 54, 0.08);
 }
+.organic { border: 2px solid var(--a2-night-core); }
 
 /* ---- Organic (left) ---- */
 .mockOrganic {
@@ -190,7 +191,7 @@
 }
 
 @media (max-width: 760px) {
-  .section { padding: 64px 20px; }
+  .section { padding: 64px 20px 28px; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .vs { display: none; }
   .mockOrganic,
