@@ -65,17 +65,17 @@ export const STUDIES: Study[] = [
     bigLabel: "closed-won revenue",
     bigSub: "from video at Reveal",
     tabName: "Reveal",
-    tabOutcome: "$600K · 40% faster close",
+    tabOutcome: "$600K · 42% faster close",
     stats: [
       { num: "$600K", label: "Closed-won revenue", sub: "attributed to video" },
-      { num: "40%", label: "Faster time to close", sub: "(60 → 35 days)" },
+      { num: "42%", label: "Faster time to close", sub: "(60 → 35 days)" },
       { num: "7,000", label: "Attendees at their", sub: "virtual summit" },
       { num: "100+", label: "Videos produced", sub: "in 1.5 years" },
     ],
     before:
       "Reveal had no video content, no content marketing, and no content team. Their sales team was closing deals in 60 days with zero marketing air cover, relying entirely on outbound and word of mouth.",
     after:
-      "Sales reps started sending videos directly to prospects. Buyers were showing up to calls already educated from LinkedIn. The sales cycle compressed by 40%, and video-attributed deals closed $600K in revenue over 1.5 years.",
+      "Sales reps started sending videos directly to prospects. Buyers were showing up to calls already educated from LinkedIn. The sales cycle compressed by 42%, and video-attributed deals closed $600K in revenue over 1.5 years.",
     videoEngine: {
       title: "The Video Engine (in collaboration with PartnerHacker)",
       body:

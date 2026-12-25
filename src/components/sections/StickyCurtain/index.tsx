@@ -51,13 +51,13 @@ const CARD_META: Record<string, CardMeta> = {
     role: "Content engine from scratch",
     herolab: "closed-won revenue attributed to video",
     stats: [
-      ["40%", "Faster close (60 to 35 days)"],
+      ["42%", "Faster close (60 to 35 days)"],
       ["7,000", "Summit attendees"],
       ["100+", "Videos in 1.5 years"],
     ],
     modalStats: [
       ["$600K", "Closed-won from video"],
-      ["40%", "Faster close (60 to 35 days)"],
+      ["42%", "Faster close (60 to 35 days)"],
       ["7,000", "Summit attendees"],
       ["100+", "Videos in 1.5 years"],
     ],
