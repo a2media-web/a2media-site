@@ -11,7 +11,7 @@ export default function SendIt() {
     <section className={styles.section} aria-labelledby="sendit-heading">
       <div className={styles.inner}>
         <h2 id="sendit-heading" className={styles.heading}>
-          Don&apos;t just post it. Send it.
+          Just posting doesn&apos;t close deals.
         </h2>
         <p className={styles.sub}>
           Organic social helps people find you.
