@@ -54,11 +54,10 @@ export default function SalesCycle() {
   return (
     <section id="sales-cycle" className={styles.section} aria-labelledby="sales-cycle-heading">
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>One video per moment</p>
         <h2 id="sales-cycle-heading" className={styles.heading}>
-          Where each video fits in your sales cycle.
+          4 of the many ways video helps you close
         </h2>
-        <p className={styles.sub}>Your sales reps can let videos do the selling for them.</p>
+        <p className={styles.sub}>Just a few of the videos your reps can send to close faster.</p>
 
         <div className={styles.rail}>
           <span className={styles.railLine} aria-hidden />

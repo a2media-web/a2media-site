@@ -5,15 +5,6 @@
 }
 .inner { max-width: 1160px; margin: 0 auto; }
 
-.eyebrow {
-  margin: 0 0 14px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--a2-electric-purple);
-}
 .heading {
   max-width: 640px;
   margin: 0 auto;
