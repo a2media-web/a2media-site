@@ -11,7 +11,6 @@ import StickyCurtain from "@/components/sections/StickyCurtain";
 import Process from "@/components/sections/Process";
 import Team from "@/components/sections/Team";
 import ComparisonTable from "@/components/sections/ComparisonTable";
-import ClientTestimonials from "@/components/sections/ClientTestimonials";
 import Pricing from "@/components/sections/Pricing";
 import Guarantee from "@/components/sections/Guarantee";
 import Testimonials from "@/components/sections/Testimonials";
@@ -53,7 +52,6 @@ export default function Home() {
       <Process />
       <Team />
       <ComparisonTable />
-      <ClientTestimonials />
       <Pricing />
       <Guarantee />
       <Testimonials />

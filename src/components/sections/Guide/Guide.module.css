@@ -96,7 +96,7 @@
 
 .tGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   margin-top: 56px;
   text-align: left;
@@ -157,11 +157,14 @@
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
+  .tGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
   .tGrid { grid-template-columns: 1fr; }
 }
 
-/* Editorial pull-quote — Jim Ternyila, sits below the 3-card grid.
+/* Editorial pull-quote — Jim Ternyila, sits below the testimonial grid.
    Magazine-style: big italic serif, no card frame, teal rules top + bottom. */
 .pullWrap {
   margin: 56px auto 0;

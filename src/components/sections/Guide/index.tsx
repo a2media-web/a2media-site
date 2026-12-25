@@ -3,6 +3,14 @@ import styles from "./Guide.module.css";
 const TESTIMONIALS = [
   {
     quote:
+      "We saw record YouTube numbers in our first month with a2. They helped us create explainer videos, short-form content, and event assets. The team is fast, clear, and genuinely fun to work with. Best video partner we've had in SaaS.",
+    name: "Greg Mares",
+    role: "Senior Media Specialist, Okta",
+    avatar:
+      "https://cdn.prod.website-files.com/64bfb907363259218e796320/67f4361b3999513c9390d815_1712899620456-p-130x130q80.jpeg",
+  },
+  {
+    quote:
       "Very few people understand video and marketing as much as A2 Media. They are one of the best agencies out there, they don't just produce, they think strategically about every piece of content.",
     name: "Tobi Oluwole",
     role: "CEO, Magnate · 300K+ LinkedIn Followers",
