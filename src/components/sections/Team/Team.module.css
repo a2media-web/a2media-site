@@ -104,6 +104,45 @@
   color: rgba(13, 5, 54, 0.66);
 }
 .strip p { margin: 0; }
+
+/* Rainbow pulsing underline on "Plus 7 editors". Deliberately spans the full
+   brand spectrum (purple > lilac > teal > neon), the same intentional
+   exception to "never green + teal" used on the hero + case-study links. */
+.rainbow {
+  position: relative;
+  font-weight: 700;
+  color: var(--a2-night-core);
+  white-space: nowrap;
+}
+.rainbow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--a2-electric-purple),
+    var(--a2-flex-lilac),
+    var(--a2-aqua-teal),
+    var(--a2-electric-neon),
+    var(--a2-electric-purple)
+  );
+  background-size: 200% 100%;
+  animation: rainbowSlide 4s linear infinite, rainbowPulse 2.2s ease-in-out infinite;
+}
+@keyframes rainbowSlide {
+  to { background-position: 200% 0; }
+}
+@keyframes rainbowPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rainbow::after { animation: none; opacity: 0.9; }
+}
 .faces { display: flex; flex-shrink: 0; padding-left: 10px; }
 .faces img {
   width: 44px;

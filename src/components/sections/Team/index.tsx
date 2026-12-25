@@ -59,7 +59,10 @@ export default function Team() {
               <img key={src} src={src} alt="" loading="lazy" />
             ))}
           </span>
-          <p>Plus 7 editors who&apos;ve worked with big names like Will Smith, Steven Bartlett and Ali Abdaal.</p>
+          <p>
+            <span className={styles.rainbow}>Plus 7 editors</span>{" "}
+            who&apos;ve worked with big names like Will Smith, Steven Bartlett and Ali Abdaal.
+          </p>
         </div>
       </div>
     </section>

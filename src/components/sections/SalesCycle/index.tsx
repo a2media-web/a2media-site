@@ -3,42 +3,42 @@
 import { useRef, useState } from "react";
 import styles from "./SalesCycle.module.css";
 
-const MOMENTS = [
+type Moment = {
+  stage: string;
+  problem?: string;
+  fix?: string;
+  wistiaId: string;
+  thumb: string;
+};
+
+const MOMENTS: Moment[] = [
   {
     stage: "Cold outreach",
-    problem: "They've never heard of you.",
-    fix: "A 28-second short that earns the reply.",
-    client: "BlueConic",
-    wistiaId: "apivro02ry",
-    thumb: "https://embed-ssl.wistia.com/deliveries/2f11fb4839566c8683da21d3d6aaa52ed90186cc.jpg?image_crop_resized=640x400",
+    problem: "For when they've never heard of you.",
+    fix: "A quick video explainer to get them excited about what you do.",
+    wistiaId: "yz15eim6ki",
+    thumb: "https://embed-ssl.wistia.com/deliveries/9baa1bb2e707aa24851e4dda4576a1fc.jpg?image_crop_resized=640x400",
   },
   {
     stage: "Before the demo",
-    problem: "They don't get what you do yet.",
-    fix: "An explainer, so the call starts halfway done.",
-    client: "Close",
-    wistiaId: "qidqrdit0r",
-    thumb: "https://embed-ssl.wistia.com/deliveries/4a2bee14633e63ce6ec3418ca39101eeeb50cd7a.jpg?image_crop_resized=640x400",
+    fix: "An explainer video that shows your buyer that you understand how they feel.",
+    wistiaId: "yz15eim6ki",
+    thumb: "https://embed-ssl.wistia.com/deliveries/9baa1bb2e707aa24851e4dda4576a1fc.jpg?image_crop_resized=640x400",
   },
   {
     stage: "After the demo",
-    problem: "They like it. Their boss hasn't met you.",
-    fix: "A customer story your champion can forward.",
-    client: "Chili Piper",
+    problem: "They're curious to hear more.",
+    fix: "Show them how the tool works more in-depth.",
+    wistiaId: "olfd3rvsxv",
+    thumb: "https://embed-ssl.wistia.com/deliveries/3019e7bd61c22ccc66a91edcfb1718c7.jpg?image_crop_resized=640x400",
+  },
+  {
+    stage: "Negotiation",
+    problem: "Your champion loves it. But they want to hear if other people do too.",
     wistiaId: "wyj54nrmol",
     thumb: "https://embed-ssl.wistia.com/deliveries/38b4017192192406c4796571f9e98760.jpg?image_crop_resized=640x400",
   },
-  {
-    stage: "Stalled deal",
-    problem: "It's gone quiet.",
-    fix: "A launch video that gives reps a reason to follow up.",
-    client: "Slate",
-    wistiaId: "sunf403e3b",
-    thumb: "https://embed-ssl.wistia.com/deliveries/d6504a1beadb1ab513de295f0ddec6de.jpg?image_crop_resized=640x400",
-  },
 ];
-
-type Moment = (typeof MOMENTS)[number];
 
 export default function SalesCycle() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -56,7 +56,7 @@ export default function SalesCycle() {
         <h2 id="sales-cycle-heading" className={styles.heading}>
           Where each video fits in your sales cycle.
         </h2>
-        <p className={styles.sub}>Your reps can let videos do the selling for them.</p>
+        <p className={styles.sub}>Your sales reps can let videos do the selling for them.</p>
 
         <div className={styles.grid}>
           {MOMENTS.map((m) => (
@@ -65,17 +65,21 @@ export default function SalesCycle() {
               type="button"
               className={styles.card}
               onClick={() => open(m)}
-              aria-label={`${m.stage}: watch the ${m.client} video`}
+              aria-label={`${m.stage}: watch the video`}
             >
               <span className={styles.media}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={m.thumb} alt="" loading="lazy" className={styles.thumb} />
-                <span className={styles.tag}>&#9654; {m.client}</span>
+                <span className={styles.playBtn} aria-hidden>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
               </span>
               <span className={styles.body}>
                 <span className={styles.stage}>{m.stage}</span>
-                <span className={styles.problem}>{m.problem}</span>
-                <span className={styles.fix}>{m.fix}</span>
+                {m.problem && <span className={styles.problem}>{m.problem}</span>}
+                {m.fix && <span className={styles.fix}>{m.fix}</span>}
               </span>
             </button>
           ))}
@@ -85,7 +89,7 @@ export default function SalesCycle() {
       <dialog
         ref={dialogRef}
         className={styles.dialog}
-        aria-label={active ? `${active.client} video` : "Video"}
+        aria-label={active ? `${active.stage} video` : "Video"}
         onClose={() => setActive(null)}
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
@@ -103,7 +107,7 @@ export default function SalesCycle() {
           <iframe
             className={styles.player}
             src={`https://fast.wistia.net/embed/iframe/${active.wistiaId}?autoPlay=true`}
-            title={`${active.client} video`}
+            title={`${active.stage} video`}
             allow="autoplay; fullscreen"
             allowFullScreen
           />
