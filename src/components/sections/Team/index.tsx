@@ -6,7 +6,7 @@ const TEAM: { name: string; role: string; blurb: string; photo?: string }[] = [
   {
     name: "Patricio",
     role: "Chief Creative Officer",
-    blurb: "20+ years in video, from feature films and music videos to product launches.",
+    blurb: "20+ years in video. From feature films and music videos to product launches.",
     photo: "/team/patricio.png",
   },
   {
