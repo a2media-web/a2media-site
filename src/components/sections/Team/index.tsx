@@ -17,7 +17,7 @@ const TEAM: { name: string; role: string; blurb: string; photo?: string }[] = [
   },
   {
     name: "Jenna",
-    role: "Creative Consultant",
+    role: "Creative Director",
     blurb: "3+ years in video. Has helped 100+ creators make better LinkedIn content.",
     photo: "/team/jenna.png",
   },

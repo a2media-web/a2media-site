@@ -76,7 +76,6 @@ export default function SalesCycle() {
                   <span className={styles.num} aria-hidden>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className={styles.node} aria-hidden />
                   <span className={styles.playBtn} aria-hidden>
                     <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
                       <path d="M8 5v14l11-7z" />
