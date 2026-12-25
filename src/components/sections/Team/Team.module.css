@@ -1,0 +1,119 @@
+.section {
+  background: var(--a2-clear-gray);
+  color: var(--a2-night-core);
+  padding: 96px 24px;
+}
+.inner { max-width: 1160px; margin: 0 auto; }
+
+.columns {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.founder {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--a2-electric-purple);
+}
+.heading {
+  max-width: 480px;
+  margin: 0;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--a2-night-core);
+}
+.bio {
+  margin: 20px 0 32px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgba(13, 5, 54, 0.66);
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--a2-white);
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--a2-electric-purple), var(--a2-aqua-teal));
+  color: var(--a2-white);
+  font-size: 20px;
+  font-weight: 700;
+}
+.name { font-size: 17px; font-weight: 700; }
+.role { margin-top: 3px; font-size: 15px; color: rgba(13, 5, 54, 0.66); }
+
+/* The "+7 specialist editors" tile — reads as "more", not a named person. */
+.moreTile {
+  background: rgba(90, 51, 255, 0.06);
+  border: 1px dashed rgba(90, 51, 255, 0.35);
+}
+
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(13, 5, 54, 0.12);
+  font-size: 17px;
+  line-height: 1.45;
+  color: rgba(13, 5, 54, 0.66);
+}
+.strip p { margin: 0; }
+.faces { display: flex; flex-shrink: 0; padding-left: 10px; }
+.faces img {
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  border: 2px solid var(--a2-clear-gray);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 1000px) {
+  .columns { grid-template-columns: 1fr; gap: 36px; }
+  .founder { max-width: 420px; height: auto; aspect-ratio: 7 / 8; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .section { padding: 64px 20px; }
+  .bio { font-size: 17px; }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip { flex-direction: column; text-align: center; }
+}

@@ -19,9 +19,13 @@
   --a2-text-on-dark: rgba(255, 255, 255, 0.78);
   --a2-text-on-light: rgba(13, 5, 54, 0.7);
 
-  /* Type tokens. */
-  --a2-sans: "Galano Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --a2-display: "Awesome Serif", Georgia, "Times New Roman", serif;
+  /* Type tokens. The brand faces are loaded via next/font/local (see layout.tsx)
+     and exposed as --font-galano / --font-awesome-serif on <html>. Reference
+     those variables — the literal family names "Galano Grotesque" / "Awesome
+     Serif" do NOT match next/font's generated @font-face names, so naming them
+     directly silently falls back to system fonts. */
+  --a2-sans: var(--font-galano), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --a2-display: var(--font-awesome-serif), Georgia, "Times New Roman", serif;
 
   /* Layout tokens. */
   --a2-max-width: 1200px;
