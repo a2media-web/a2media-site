@@ -156,8 +156,9 @@ export default function Pricing() {
   return (
     <section id="Pricing" className={styles.section}>
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>One-time or monthly</p>
-        <h2 className={styles.heading}>Two ways to work with us.</h2>
+        <h2 className={styles.heading}>
+          Two ways <span className="a2-serif">to work with us.</span>
+        </h2>
 
         <div className={styles.grid}>
           {PLANS.map((p) => (

@@ -155,6 +155,7 @@ const S = {
   free: {
     fontFamily: "var(--a2-display)",
     fontStyle: "italic",
+    fontSize: "var(--a2-serif-scale)",
     color: NEON,
   } as React.CSSProperties,
   sheen: {

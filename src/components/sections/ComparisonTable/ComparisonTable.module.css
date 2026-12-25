@@ -1,4 +1,6 @@
 .section {
+  z-index: 1;
+  will-change: transform;
   background: var(--a2-night-core);
   padding: var(--a2-section-padding-y) 24px 0;
 }
@@ -13,14 +15,12 @@
   margin-bottom: 36px;
 }
 .heading {
-  font-size: clamp(28px, 3.8vw, 44px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: var(--a2-heading-leading);
+  letter-spacing: -0.02em;
   margin-bottom: 10px;
   color: var(--a2-white);
-}
-.heading span {
-  color: var(--a2-electric-purple);
 }
 .sub {
   font-size: 15px;
@@ -67,7 +67,7 @@
 .cost { color: rgba(255, 255, 255, 0.85); font-weight: 500; }
 .cost.strike {
   text-decoration: line-through;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .total {
@@ -95,7 +95,7 @@
   text-align: center;
   font-size: 12px;
   margin-top: 12px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.55);
 }
 .note .accent { color: var(--a2-electric-purple); font-weight: 600; }
 
@@ -113,27 +113,7 @@
 
 @media (max-width: 700px) {
   .grid { grid-template-columns: 1fr; }
-  .heading { font-size: 26px; }
   .totalAmount { font-size: 26px; }
-}
-
-/* Part 3 — slide-over transition (ComparisonTable rises over Team). The dark
-   rounded top reveals Team's light colour behind the corners; translateY is
-   applied inline, tied to scroll. */
-.slideOver {
-  position: relative;
-  z-index: 1;
-  margin-top: -40px;
-  border-top-left-radius: 40px;
-  border-top-right-radius: 40px;
-  will-change: transform;
-}
-@media (max-width: 760px) {
-  .slideOver {
-    margin-top: -24px;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-  }
 }
 
 /* Part 2 — in-house rows deal in one by one, then the A2 total pops.

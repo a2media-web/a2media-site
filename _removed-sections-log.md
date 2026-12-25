@@ -167,3 +167,25 @@ If restoring, consider removing the Okta card from `Guide` to avoid duplication.
    > strategic, and a blast to work with. Every project has been smooth, fast, and
    > impactful. Nobody does B2B video better.
    avatar: `https://cdn.prod.website-files.com/64bfb907363259218e796320/67f4361b24f74f27e5a2a996_1719406706007-p-130x130q80.jpeg`
+
+---
+
+## 3. Closing quote (TrailingTestimonial) — Abtine Monavvari, after the final CTA
+
+**Why removed:** part of the cohesive-colour redesign (Dec 2026). The page now ends
+final CTA, then footer.
+
+**What changed:** removed the `import TrailingTestimonial` line and the
+`<TrailingTestimonial />` usage from `src/app/page.tsx`. The component file at
+`src/components/sections/TrailingTestimonial/` is left in place (dormant).
+
+**To restore:** re-add to `src/app/page.tsx`:
+`import TrailingTestimonial from "@/components/sections/TrailingTestimonial";`
+and `<TrailingTestimonial />` between `<FinalCTA />` and `<Footer />`. It would need a
+navy or light restyle to sit between two navy sections.
+
+### The quote (also preserved in the dormant component file)
+**Abtine Monavvari — CEO, Entries**
+> A2 Media is in a league of its own. I thought I was done with agencies but the team at
+> A2 absolutely knocked our launch videos out of the park. My calendar has been full for
+> weeks. Can't recommend them enough.

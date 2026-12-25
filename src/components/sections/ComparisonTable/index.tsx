@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSlideOver } from "../_shared/useSlideOver";
 import styles from "./ComparisonTable.module.css";
 
 const ROLES = [
@@ -55,43 +56,18 @@ export default function ComparisonTable() {
     return () => io.disconnect();
   }, []);
 
-  // Part 3 — section rises over Team, tied to scroll. Transform is set on the
-  // node directly (no per-frame React render).
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = sectionRef.current;
-    if (!el) return;
-    const shift = window.matchMedia("(max-width: 760px)").matches ? 30 : 60;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / 180));
-      const y = shift * (1 - p);
-      el.style.transform = y > 0.1 ? `translateY(${y.toFixed(2)}px)` : "";
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+  // Section rises over Team, tied to scroll.
+  useSlideOver(sectionRef);
 
   return (
     <section
       ref={sectionRef}
-      className={`${styles.section} ${styles.slideOver}`}
+      className={`${styles.section} a2-edge`}
     >
       <div ref={innerRef} className={styles.inner}>
         <div className={styles.header}>
           <h2 className={styles.heading}>
-            Hire 9 People &amp; Tools. <span style={{ color: "var(--a2-aqua-teal)" }}>Or Just Us.</span>
+            Hire 9 People &amp; Tools. <span className="a2-serif">Or Just Us.</span>
           </h2>
           <p className={styles.sub}>
             The cost of building this team yourself vs. working with A2 Media.

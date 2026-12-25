@@ -60,7 +60,7 @@ export default function CloseFaster() {
   const landed = count >= 0.985 && p < 0.367;
 
   return (
-    <section className={styles.section} id="close-faster">
+    <section className={`${styles.section} a2-edge`} id="close-faster">
       {/* calendar sticky overlay — pins and fades out (z-index 2, on top) */}
       <div className={styles.pinZone} ref={ref}>
         <div className={styles.calSticky} style={{ opacity }}>
@@ -68,7 +68,8 @@ export default function CloseFaster() {
             {/* calendar layer — crossfades out into the calls beat */}
             <div className={styles.calLayer} style={{ opacity: 1 - calOut }} aria-hidden={calOut > 0.5}>
               <h2 className={styles.heading}>
-                Our clients close deals<br className={styles.mobileBreak} /> <span className={styles.lilac}>up to</span> <span className={styles.teal}>50% faster.</span>
+                Our clients close deals{" "}
+                <span className="a2-serif a2-serif-line">up to 50% faster.</span>
               </h2>
               <div className={`${styles.cal} ${landed ? styles.landed : ""}`} aria-label={`${days(count)} days to close, down from 60`}>
                 <div className={styles.calBase}>
@@ -93,7 +94,7 @@ export default function CloseFaster() {
               aria-hidden={callsIn < 0.5}
             >
               <h2 className={styles.callsHead}>
-                And spend <span className={styles.teal}>less time on calls.</span>
+                And spend <span className="a2-serif">less time on calls.</span>
               </h2>
               <div className={styles.agenda} aria-label="Six sales calls collapse to three as the cycle compresses">
                 <span className={styles.agDay}>Calls booked</span>

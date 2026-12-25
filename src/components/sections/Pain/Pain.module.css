@@ -1,25 +1,10 @@
 .section {
+  --a2-serif-color: var(--a2-electric-purple);
   position: relative;
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
-  padding: var(--a2-section-padding-y) 24px;
+  padding: var(--a2-section-padding-y) 24px calc(var(--a2-section-padding-y) + var(--a2-edge));
   overflow: hidden;
-}
-
-.section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(640px, 80%);
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(90, 51, 255, 0.4) 50%,
-    transparent 100%
-  );
 }
 
 .inner {
@@ -39,9 +24,9 @@
 }
 
 .heading {
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   margin-bottom: 24px;
   color: var(--a2-night-core);
@@ -118,11 +103,6 @@
 
 @media (max-width: 600px) {
   .section { padding-left: 16px; padding-right: 16px; }
-  .heading {
-    font-size: 32px;
-    line-height: 1.15;
-    text-wrap: balance;
-  }
   .body {
     font-size: 15px;
     line-height: 1.55;

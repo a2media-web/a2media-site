@@ -16,7 +16,6 @@ import Guarantee from "@/components/sections/Guarantee";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
-import TrailingTestimonial from "@/components/sections/TrailingTestimonial";
 import Footer from "@/components/sections/Footer";
 import PrintJobPopup from "@/components/popups/PrintJobPopup";
 import { BookingProvider } from "@/components/booking/BookingProvider";
@@ -57,7 +56,6 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <FinalCTA />
-      <TrailingTestimonial />
       <Footer />
       <PrintJobPopup />
       <JsonLd data={pageSchemas} />

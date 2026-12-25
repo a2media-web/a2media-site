@@ -1,4 +1,4 @@
-.section { position: relative; background: var(--a2-clear-gray); }
+.section { --a2-serif-color: var(--a2-white); position: relative; background: var(--a2-electric-purple); }
 .morphArea { position: relative; height: 320vh; }
 .morphSticky {
   position: sticky; top: 0; height: 100vh;
@@ -77,11 +77,10 @@
   50%      { transform: translateY(8px); opacity: 1; }
 }
 
-.panelArea { position: relative; background: var(--a2-clear-gray); padding: 48px 24px 96px; scroll-margin-top: 90px; }
+.panelArea { position: relative; padding: 96px 24px calc(96px + var(--a2-edge)); }
 .panelInner { max-width: 1100px; margin: 0 auto; }
 .panelHead { text-align: center; margin-bottom: 28px; }
-.panelEyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--a2-electric-purple); margin: 0 0 10px; }
-.panelHeading { font-size: clamp(36px, 4.4vw, 56px); font-weight: 700; letter-spacing: -0.02em; color: var(--a2-night-core); margin: 0; line-height: 1.1; }
+.panelHeading { font-size: var(--a2-heading-size); font-weight: 700; letter-spacing: -0.02em; color: var(--a2-white); margin: 0; line-height: var(--a2-heading-leading); }
 
 /* Cards stay in their natural position — no sticky, no movement */
 .cardsSticky {
@@ -188,7 +187,6 @@
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .csCard:hover { transform: translateY(-3px); box-shadow: 0 26px 54px -22px rgba(13, 5, 54, 0.3); }
-.csCard::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--a2-electric-purple), var(--a2-flex-lilac)); }
 .csBadge { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a2-electric-purple); border: 1px solid rgba(90, 51, 255, 0.35); border-radius: var(--a2-radius-pill); padding: 4px 11px; }
 .csRole { font-weight: 600; font-size: 14.5px; color: rgba(13, 5, 54, 0.6); margin-top: 16px; }
 .csHero { font-weight: 900; font-size: 48px; letter-spacing: -0.03em; line-height: 1; margin-top: 14px; color: var(--a2-electric-purple); }
@@ -198,7 +196,7 @@
 .csStatNum { font-weight: 800; font-size: 16px; min-width: 64px; color: var(--a2-electric-purple); }
 .csStatLabel { font-size: 12.5px; color: rgba(13, 5, 54, 0.72); line-height: 1.3; }
 .csBA { margin-top: 18px; font-size: 13px; line-height: 1.5; }
-.csBAt { color: rgba(13, 5, 54, 0.45); }
+.csBAt { color: rgba(13, 5, 54, 0.62); }
 .csBAarrow { color: var(--a2-electric-purple); font-weight: 800; margin: 0 7px; }
 .csBAa { color: var(--a2-night-core); font-weight: 600; }
 .csLink {

@@ -1,6 +1,6 @@
 .section {
   background: var(--a2-night-core);
-  padding: calc(var(--a2-section-padding-y) - 75px) 24px 0;
+  padding: max(44px, calc(var(--a2-section-padding-y) - 75px)) 24px 0;
 }
 
 .inner {
@@ -8,25 +8,15 @@
   margin: 0 auto;
 }
 
-.eyebrow {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--a2-aqua-teal);
-  margin: 0 0 14px;
-}
-
 .heading {
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   text-align: center;
   color: var(--a2-white);
   margin: 0 auto 38px;
-  max-width: 720px;
+  max-width: 860px;
 }
 .heading em {
   font-family: var(--a2-display);

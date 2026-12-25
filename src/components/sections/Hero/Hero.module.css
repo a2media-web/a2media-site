@@ -8,7 +8,7 @@
   overflow: hidden;
   isolation: isolate;
   padding-top: 110px;
-  padding-bottom: 56px;
+  padding-bottom: calc(56px + var(--a2-edge));
 }
 
 .video {
@@ -109,8 +109,8 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: clamp(40px, 5vw, 64px);
-  font-weight: 500;
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--a2-white);
@@ -124,30 +124,6 @@
   justify-content: center;
   gap: 0.25em;
   white-space: normal;
-}
-
-/* Aqua Teal accent on the single word "cooler" in the H1.
-   Gentle 3.6s pulse — always alive without being distracting. */
-.teal {
-  display: inline-block;
-  color: #28DFE8;
-  text-shadow:
-    0 2px 24px rgba(40, 223, 232, 0.4),
-    0 0 36px rgba(40, 223, 232, 0.25);
-  animation: heroCoolerPulse 3.6s ease-in-out infinite;
-}
-@keyframes heroCoolerPulse {
-  0%, 100% {
-    text-shadow: 0 2px 22px rgba(40, 223, 232, 0.38), 0 0 32px rgba(40, 223, 232, 0.22);
-    filter: brightness(1);
-  }
-  50% {
-    text-shadow: 0 2px 32px rgba(40, 223, 232, 0.7), 0 0 55px rgba(40, 223, 232, 0.42);
-    filter: brightness(1.12);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .teal { animation: none; }
 }
 
 .italic {
@@ -315,7 +291,7 @@
 .lineMobile { display: none; }
 
 @media (max-width: 700px) {
-  .section { min-height: 90vh; padding-top: 160px; padding-bottom: 88px; }
+  .section { min-height: 90vh; padding-top: 160px; padding-bottom: calc(88px + var(--a2-edge)); }
   .body { gap: 26px; padding: 12px; }
 
   .eyebrow {

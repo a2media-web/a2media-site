@@ -41,11 +41,9 @@ export default function LogoStrip() {
   const farBack = buildSlice(3, 14);
 
   return (
-    <section className={styles.section}>
-      <div className={styles.aurora} aria-hidden />
-
+    <section className={`${styles.section} a2-edge`}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Trusted by Billion Dollar Brands</h2>
+        <h2 className={styles.title}>Trusted by <span className="a2-serif">Billion Dollar Brands</span></h2>
       </div>
 
       <div className={styles.stack}>

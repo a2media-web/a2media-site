@@ -77,12 +77,12 @@ export default function PrintJobPopup() {
           onClick={() => setPhase("open")}
           className="pj-trigger"
           style={S.triggerBtn}
-          aria-label="Our best kept video secret"
+          aria-label="Psst! Click here to see our best kept video secret"
         >
           <span style={S.triggerIcon} aria-hidden>
             <span style={S.triggerLed} className="pj-led" />
           </span>
-          <span style={S.triggerLabel}>
+          <span className="pj-label" style={S.triggerLabel}>
             <span style={S.triggerLabelTop}>psst! Click here to see</span>
             <span style={S.triggerLabelMain}>
               Our Best Kept Video Secret{" "}
@@ -204,6 +204,15 @@ const css = `
       pjTriggerNudge 4.5s ease-in-out 600ms infinite;
     transition: background 220ms ease, box-shadow 220ms ease;
   }
+  /* 56px circle at rest: 26px icon + 14px either side + 1px borders. Opens to
+     the full text on hover or keyboard focus. */
+  .pj-label {
+    max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: max-width 320ms cubic-bezier(.2,.7,.2,1), margin-left 320ms ease, opacity 200ms ease;
+  }
+  .pj-trigger:hover .pj-label,
+  .pj-trigger:focus-visible .pj-label { max-width: 260px; margin-left: 12px; opacity: 1; }
+  .pj-trigger:focus-visible { outline: 3px solid #28DFE8; outline-offset: 3px; }
   .pj-trigger:hover {
     background: #8F45EE;
     box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 18px 50px rgba(143,69,238,0.6), 0 0 80px rgba(90,51,255,0.4);
@@ -226,12 +235,12 @@ const S = {
     background: "#5A33FF",
     color: "#fff",
     border: "1px solid rgba(255,255,255,0.12)",
-    padding: "11px 18px 11px 12px",
+    height: 56,
+    padding: "0 14px",
     borderRadius: 999,
     cursor: "pointer",
     display: "inline-flex",
     alignItems: "center",
-    gap: 12,
     fontFamily: "var(--a2-sans)",
     boxShadow:
       "0 0 0 1px rgba(255,255,255,0.06), 0 14px 38px rgba(90,51,255,0.55), 0 0 60px rgba(90,51,255,0.32)",
@@ -361,6 +370,7 @@ const S = {
   receiptHItalic: {
     fontFamily: "var(--a2-display)",
     fontStyle: "italic",
+    fontSize: "var(--a2-serif-scale)",
     color: "#5A33FF",
     fontWeight: 500,
   } as React.CSSProperties,

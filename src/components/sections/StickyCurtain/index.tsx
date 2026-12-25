@@ -90,12 +90,13 @@ export default function StickyCurtain() {
   const openStudy = openId ? STUDIES.find((s) => s.id === openId) ?? null : null;
 
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} a2-edge`}>
       <div id="Studies" className={styles.panelArea}>
         <div className={styles.panelInner}>
           <div className={styles.panelHead}>
-            <p className={styles.panelEyebrow}>The receipts</p>
-            <h2 className={styles.panelHeading}>Case Studies</h2>
+            <h2 className={styles.panelHeading}>
+              Case <span className="a2-serif">Studies</span>
+            </h2>
           </div>
 
           <div className={styles.csCards}>

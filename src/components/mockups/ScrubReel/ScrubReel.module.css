@@ -1,6 +1,8 @@
 .wrap {
   position: relative;
-  height: 420vh;
+  /* The extra edge is empty room for SendIt to sit over. */
+  height: calc(420vh + var(--a2-edge));
+  padding-bottom: var(--a2-edge);
   background: var(--a2-night-core);
 }
 
@@ -12,7 +14,8 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding: 56px 0 96px;
+  /* Top clears the fixed menu. */
+  padding: 116px 0 36px;
 }
 
 .head {
@@ -29,17 +32,12 @@
   margin-bottom: 12px;
 }
 .heading {
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(34px, 4vw, 48px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: var(--a2-heading-leading);
+  text-wrap: balance;
   color: var(--a2-white);
-}
-.heading span {
-  font-family: var(--a2-display);
-  font-style: italic;
-  font-weight: 500;
-  color: var(--a2-electric-purple);
 }
 
 .viewport {
@@ -60,7 +58,7 @@
 .card {
   position: relative;
   flex-shrink: 0;
-  height: 58vh;
+  height: min(46vh, calc(100vh - 480px));
   border-radius: var(--a2-radius-lg);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -196,7 +194,8 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
+  transition: opacity 300ms ease;
 }
 
 .portfolioBtn {
@@ -375,6 +374,7 @@
 }
 
 @media (max-width: 760px) {
+  .sticky { padding-top: 112px; }
   .footer {
     flex-direction: column;
     gap: 12px;
@@ -382,7 +382,7 @@
   }
   .progressTrack { margin: 28px 24px 14px; }
   .strip { padding: 0 8vw; }
-  .card { height: 48vh; }
+  .card { height: 40vh; }
   .lightbox { padding: 16px; }
   .closeBtn { top: 12px; right: 12px; }
 }
@@ -402,15 +402,15 @@
   padding: 16px 30px;
   font-size: 16px;
   font-weight: 700;
-  color: var(--a2-night-core);
+  color: var(--a2-white);
   letter-spacing: 0.01em;
   text-decoration: none;
   font-family: var(--a2-sans);
-  background: var(--a2-aqua-teal);
+  background: var(--a2-electric-purple);
   border-radius: var(--a2-radius-pill);
   box-shadow:
-    0 10px 30px rgba(40, 223, 232, 0.4),
-    0 0 54px rgba(40, 223, 232, 0.25);
+    0 10px 30px rgba(90, 51, 255, 0.45),
+    0 0 54px rgba(90, 51, 255, 0.28);
   transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
 }
 .moreWorkText {
@@ -426,15 +426,22 @@
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: var(--a2-night-core);
-  color: var(--a2-aqua-teal);
+  background: var(--a2-white);
+  color: var(--a2-electric-purple);
   padding-left: 2px;
 }
 .moreWorkLink:hover {
   transform: translateY(-1px);
   box-shadow:
-    0 14px 38px rgba(40, 223, 232, 0.5),
-    0 0 70px rgba(40, 223, 232, 0.35);
+    0 14px 38px rgba(90, 51, 255, 0.55),
+    0 0 70px rgba(90, 51, 255, 0.38);
+}
+/* Phones: the button takes the hint's place, which keeps it clear of the
+   floating button in the bottom corner. */
+@media (max-width: 760px) {
+  .moreWork { margin: -20px 0 54px; }
+  .moreWorkLink { padding: 13px 24px; font-size: 15px; }
+  .sticky[data-end] .scrollHint { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .moreWork { transition: none; }

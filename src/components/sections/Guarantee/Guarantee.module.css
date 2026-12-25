@@ -1,7 +1,8 @@
 .section {
   position: relative;
-  background: var(--a2-night-core);
-  padding: 40px 24px 72px;
+  /* No background: the page is already navy, and an opaque one cuts off the
+     pricing card's glow above. */
+  padding: 40px 24px calc(72px + var(--a2-edge));
 }
 
 .section::before {

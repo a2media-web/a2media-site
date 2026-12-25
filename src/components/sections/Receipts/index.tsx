@@ -76,10 +76,10 @@ export default function Receipts() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="before-and-after" className={styles.section}>
+    <section ref={sectionRef} id="before-and-after" className={`${styles.section} a2-flush`}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>
-          The <span className={styles.italic}>receipts</span>.
+          The <span className="a2-serif">receipts.</span>
         </h2>
         <p className={styles.sub}>Best in class since 2023. Just look at the receipts bb.</p>
 

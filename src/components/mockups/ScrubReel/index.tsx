@@ -121,7 +121,10 @@ export default function ScrubReel({
       const w = wrapRef.current;
       if (!w) return;
       const r = w.getBoundingClientRect();
-      const total = w.offsetHeight - window.innerHeight;
+      // The bottom padding is room for the next section's rounded edge, not
+      // reel travel: finish while the reel is still pinned.
+      const total =
+        w.offsetHeight - window.innerHeight - parseFloat(getComputedStyle(w).paddingBottom);
       const scrolled = -r.top;
       const p = total > 0 ? Math.max(0, Math.min(1, scrolled / total)) : 0;
       setProgress(p);
@@ -164,12 +167,12 @@ export default function ScrubReel({
   const translatePx = -(progress * maxTranslate);
 
   return (
-    <section ref={wrapRef} id="work" className={styles.wrap}>
-      <div className={styles.sticky}>
+    <section ref={wrapRef} id="work" className={`${styles.wrap} a2-edge`}>
+      <div className={styles.sticky} data-end={progress > 0.85 || undefined}>
         <div className={styles.head}>
           <h2 className={styles.heading}>
             Any video format you can think of,{" "}
-            <span style={{ color: "var(--a2-aqua-teal)" }}>we make it.</span>
+            <span className="a2-serif">we make it.</span>
           </h2>
           <p
             style={{

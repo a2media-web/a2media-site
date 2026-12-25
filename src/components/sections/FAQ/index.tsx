@@ -182,12 +182,12 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { open: openBooking } = useBookingModal();
   return (
-    <section id="FAQ-Section" className={styles.section}>
+    <section id="FAQ-Section" className={`${styles.section} a2-flush`}>
       <div className={styles.inner}>
         <div className={styles.intro}>
-          <p className={styles.eyebrow}>Common questions</p>
           <h2 className={styles.heading}>
-            Everything <span>you&apos;re wondering.</span>
+            Everything{" "}
+            <span className="a2-serif a2-serif-line">you&apos;re wondering.</span>
           </h2>
           <p className={styles.sub}>
             The answers we give on most discovery calls. If yours isn&apos;t

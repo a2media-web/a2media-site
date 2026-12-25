@@ -29,10 +29,9 @@ const STEPS = [
 export default function FinalCTA() {
   const { open } = useBookingModal();
   return (
-    <section style={S.section}>
+    <section className="a2-edge" style={S.section}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <div style={S.glowA} aria-hidden />
-      <div style={S.glowB} aria-hidden />
 
       <div style={S.inner}>
         <div style={S.proofRow}>
@@ -63,7 +62,10 @@ export default function FinalCTA() {
           </div>
         </div>
 
-        <h2 style={S.title}>You&apos;re just one conversation away.</h2>
+        <h2 style={S.title}>
+          You&apos;re just one{" "}
+          <span className="a2-serif a2-serif-line">conversation away.</span>
+        </h2>
 
         <p style={S.sub}>
           It starts with one call. We look at how you sell, tell you where
@@ -150,13 +152,6 @@ const S = {
     inset: 0,
     background:
       "radial-gradient(70% 55% at 50% 18%, rgba(90,51,255,0.26), transparent 70%)",
-    pointerEvents: "none",
-  } as React.CSSProperties,
-  glowB: {
-    position: "absolute",
-    inset: 0,
-    background:
-      "radial-gradient(55% 40% at 18% 100%, rgba(143,69,238,0.14), transparent 70%)",
     pointerEvents: "none",
   } as React.CSSProperties,
 
@@ -252,9 +247,9 @@ const S = {
   } as React.CSSProperties,
 
   title: {
-    fontSize: "clamp(28px, 4.4vw, 54px)",
+    fontSize: "var(--a2-heading-size)",
     fontWeight: 700,
-    lineHeight: 1.1,
+    lineHeight: "var(--a2-heading-leading)",
     letterSpacing: "-0.025em",
     margin: "0 auto 22px",
     color: "#FFFFFF",
@@ -314,7 +309,7 @@ const S = {
     fontSize: 11,
     fontWeight: 800,
     letterSpacing: "0.14em",
-    color: "#8F45EE",
+    color: "rgba(255,255,255,0.7)",
   } as React.CSSProperties,
   stepLabel: {
     fontSize: 15,

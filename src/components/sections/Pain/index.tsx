@@ -18,11 +18,11 @@ const PAIN_POINTS = [
 
 export default function Pain() {
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} a2-edge`}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>
-          <span>You tried video.</span>
-          <span>It sucked.</span>
+          <span>You tried video.</span>{" "}
+          <span className="a2-serif">It sucked.</span>
         </h2>
         <p className={styles.body}>
           If you&apos;re anything like our clients, you&apos;ve tried the freelancer,

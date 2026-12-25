@@ -1,17 +1,18 @@
 .section {
+  --a2-serif-color: var(--a2-electric-purple);
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
-  padding: 96px 24px;
+  padding: 96px 24px calc(96px + var(--a2-edge));
 }
 .inner { max-width: 1160px; margin: 0 auto; }
 
 .heading {
-  max-width: 640px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--a2-night-core);
@@ -189,7 +190,7 @@
    on the right, all four stages threaded by the gradient rail (shows in the
    gaps between cards). Desktop/tablet layout above is untouched. */
 @media (max-width: 600px) {
-  .section { padding: 64px 20px; }
+  .section { padding: 64px 20px calc(64px + var(--a2-edge)); }
   .sub { margin-bottom: 28px; font-size: 17px; }
 
   .railLine {

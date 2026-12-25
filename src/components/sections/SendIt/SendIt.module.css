@@ -1,4 +1,7 @@
 .section {
+  --a2-serif-color: var(--a2-electric-purple);
+  z-index: 1;
+  will-change: transform;
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
   padding: 96px 24px 24px;
@@ -6,12 +9,12 @@
 .inner { max-width: 1040px; margin: 0 auto; }
 
 .heading {
-  max-width: 680px;
+  max-width: 760px;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(32px, 4.6vw, 46px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--a2-night-core);
@@ -196,23 +199,6 @@
   .vs { display: none; }
   .mockOrganic,
   .featured .mockSales { min-height: 0; }
-  .slideOver {
-    margin-top: -24px;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-  }
-}
-
-/* Part 3 — slide-over transition (SendIt rises over ScrubReel). The rounded
-   top + negative margin reveal ScrubReel's dark colour behind the corners;
-   the translateY is applied inline, tied to scroll. */
-.slideOver {
-  position: relative;
-  z-index: 1;
-  margin-top: -40px;
-  border-top-left-radius: 40px;
-  border-top-right-radius: 40px;
-  will-change: transform;
 }
 
 /* Part 1 — the rep message sends, then a new "Delivered" label fades in.

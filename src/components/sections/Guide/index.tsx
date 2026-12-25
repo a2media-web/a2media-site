@@ -39,8 +39,8 @@ export default function Guide() {
     <section className={styles.section}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>
-          We know what it&apos;s like to spend $50K
-          <span className={styles.accent} style={{ color: "var(--a2-aqua-teal)" }}>on a video that makes&nbsp;$0.</span>
+          We know what it&apos;s like to spend $50K{" "}
+          <span className="a2-serif a2-serif-line">on a video that makes $0.</span>
         </h2>
         <p className={styles.lead}>
           Most videos look incredible, but end up doing nothing.

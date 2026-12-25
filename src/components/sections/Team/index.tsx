@@ -32,7 +32,7 @@ const CREATORS = [
 
 export default function Team() {
   return (
-    <section id="team" className={styles.section} aria-labelledby="team-heading">
+    <section id="team" className={`${styles.section} a2-flush`} aria-labelledby="team-heading">
       <div className={styles.inner}>
         <div className={styles.columns}>
           <div className={styles.founderWrap}>
@@ -41,9 +41,9 @@ export default function Team() {
             <span className={styles.founderTag}>Ademola</span>
           </div>
           <div>
-            <p className={styles.eyebrow}>The people you&apos;ll work with.</p>
             <h2 id="team-heading" className={styles.heading}>
-              From card tricks to closed deals.
+              From card tricks{" "}
+              <span className="a2-serif a2-serif-line">to closed deals.</span>
             </h2>
             <p className={styles.bio}>
               I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the

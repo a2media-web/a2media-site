@@ -1,7 +1,7 @@
 .section {
   background: var(--a2-night-core);
   color: var(--a2-white);
-  padding: var(--a2-section-padding-y) 24px;
+  padding: var(--a2-section-padding-y) 24px calc(var(--a2-section-padding-y) + var(--a2-edge));
 }
 
 .inner {
@@ -20,18 +20,12 @@
 }
 
 .heading {
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: var(--a2-heading-leading);
+  text-wrap: balance;
   letter-spacing: -0.02em;
   margin-bottom: 24px;
-}
-.heading .accent {
-  color: var(--a2-electric-purple);
-  font-family: var(--a2-display);
-  font-style: italic;
-  font-weight: 400;
-  display: block;
 }
 
 .lead {
@@ -214,16 +208,7 @@
 
 @media (max-width: 700px) {
   .section { padding-left: 16px; padding-right: 16px; }
-  .heading {
-    font-size: 22px;
-    line-height: 1.25;
-    margin-bottom: 20px;
-    text-wrap: balance;
-  }
-  .heading .accent {
-    display: inline;
-    margin-left: 0.25em;
-  }
+  .heading { margin-bottom: 20px; }
   .lead {
     font-size: 18px;
     line-height: 1.4;

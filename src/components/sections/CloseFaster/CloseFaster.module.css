@@ -2,7 +2,9 @@
    sticky, opacity-driven, no vh-transforms / negative margins -> smooth on
    mobile). Dark-mode-first. */
 
-.section { position: relative; background: var(--a2-night-core); }
+/* isolation keeps the z-indexes below from painting over the next section's
+   rounded edge. */
+.section { position: relative; isolation: isolate; background: var(--a2-night-core); }
 
 /* Guide sits behind the calendar overlay, pulled up so it's revealed (not
    gapped) as the overlay fades. z-index 1 keeps it under the sticky. */
@@ -16,18 +18,17 @@
 .pinZone { position: relative; z-index: 2; height: 340vh; }
 .calSticky {
   position: sticky; top: 0; height: 100vh; overflow: hidden;
+  /* Keeps its own navy: that is what hides Guide until this layer fades. So
+     round it to match the section, rather than making it see-through. */
   background: var(--a2-night-core);
+  border-radius: var(--a2-edge) var(--a2-edge) 0 0;
   display: flex; align-items: center; justify-content: center;
   padding: 40px 24px;
   will-change: opacity;
 }
 .stage { position: relative; width: 100%; max-width: 900px; margin: 0 auto; text-align: center; will-change: opacity; }
 
-.heading { font-size: clamp(27px, 5vw, 50px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 40px; color: var(--a2-white); }
-.heading .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
-.heading .lilac { color: var(--a2-electric-purple-soft); text-shadow: 0 0 36px rgba(143,69,238,0.35); }
-/* responsive hero break — forces "Our clients close deals" / "up to 50% faster." into two balanced lines on mobile only */
-.mobileBreak { display: none; }
+.heading { font-size: var(--a2-heading-size); font-weight: 700; line-height: var(--a2-heading-leading); text-wrap: balance; letter-spacing: -0.02em; margin: 0 0 40px; color: var(--a2-white); }
 /* trust line — now lives in the calls layer, revealed after the collapse */
 .callsTrust { font-size: clamp(14px,1.6vw,17px); font-weight: 500; color: var(--a2-white); letter-spacing: 0.01em; margin: 28px auto 0; max-width: 42ch; text-wrap: balance; will-change: opacity; }
 
@@ -36,7 +37,7 @@
 .calBase { position: absolute; inset: 0; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 26px 64px rgba(7,2,31,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .calHdr { position: absolute; top: 0; left: 0; right: 0; height: 38px; border-radius: 18px 18px 0 0; background: linear-gradient(90deg, var(--a2-electric-purple), var(--a2-electric-purple-soft)); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; z-index: 4; color: var(--a2-white); }
 .calNum { font-size: 86px; font-weight: 900; line-height: 1; margin-top: 22px; font-variant-numeric: tabular-nums; color: var(--a2-white); }
-.calUnit { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 6px; }
+.calUnit { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--a2-white); margin-top: 6px; }
 .calPage { position: absolute; left: 0; right: 0; top: 38px; bottom: 0; border-radius: 0 0 18px 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); transform-origin: top center; will-change: transform, opacity; backface-visibility: hidden; }
 
 /* landed on 35 — A2 pulsing glow */
@@ -52,8 +53,7 @@
 .callsLayer { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; will-change: opacity; }
 
 /* calendar-meetings accordion: 6 dated "Sales call" blocks collapse to 3 */
-.callsHead { font-size: clamp(24px, 4vw, 44px); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--a2-white); white-space: nowrap; }
-.callsHead .teal { color: var(--a2-aqua-teal); text-shadow: 0 0 36px rgba(40,223,232,0.35); }
+.callsHead { font-size: clamp(26px, 3.6vw, 50px); font-weight: 700; line-height: var(--a2-heading-leading); letter-spacing: -0.02em; margin: 0; color: var(--a2-white); white-space: nowrap; }
 .agenda { width: min(380px, 90vw); display: flex; flex-direction: column; gap: 8px; margin: 30px auto 0; }
 .agDay { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 800; text-align: left; margin-bottom: 2px; }
 .evt { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.11); border-left: 3px solid var(--a2-electric-purple); border-radius: 10px; background: rgba(255,255,255,0.04); padding: 11px 14px; text-align: left; font-size: 14px; font-weight: 700; color: var(--a2-white); }
@@ -63,12 +63,10 @@
 .evt.fuse { max-height: calc((1 - var(--m, 0)) * 48px); opacity: calc(1 - var(--m, 0)); overflow: hidden; padding-top: calc((1 - var(--m, 0)) * 11px); padding-bottom: calc((1 - var(--m, 0)) * 11px); transform: translateX(calc(var(--m, 0) * 34px)); }
 
 @media (max-width: 767px) {
-  .heading { font-size: clamp(22px, 7vw, 36px); margin-bottom: 30px; }
-  .mobileBreak { display: block; }
+  .heading { margin-bottom: 30px; }
   .cal { width: 182px; height: 166px; }
   .calNum { font-size: 72px; margin-top: 18px; }
   .callsTrust { margin-top: 20px; }
-  .callsHead { font-size: clamp(16px, 5vw, 28px); }
   .agenda { width: 94vw; margin-top: 22px; gap: 7px; }
   .evt { font-size: 13px; padding: 10px 12px; }
   .evt .time { width: 54px; font-size: 11px; }

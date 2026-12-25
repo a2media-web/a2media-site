@@ -9,12 +9,12 @@ export default function Testimonials() {
   const [tab, setTab] = useState<"compilation" | "individually">("individually");
 
   return (
-    <section id="Testimonials" className={styles.section}>
-      <div className={styles.aurora} aria-hidden />
+    <section id="Testimonials" className={`${styles.section} a2-edge`}>
       <div className={styles.inner}>
         <div className={styles.head}>
-          <p className={styles.eyebrow} style={{ color: "var(--a2-aqua-teal)" }}>Testimonials</p>
-          <h2 className={styles.title}>Our Customers Love Us.</h2>
+          <h2 className={styles.title}>
+            Our Customers <span className="a2-serif">Love Us.</span>
+          </h2>
           <div className={styles.tabs}>
             <button
               type="button"
@@ -35,7 +35,7 @@ export default function Testimonials() {
         <div className={styles.panel}>
           {tab === "compilation" ? (
             <div className={styles.compilationWrap}>
-              <VideoStage label="Click to watch with audio" />
+              <VideoStage className={styles.stageLight} label="Click to watch with audio" />
             </div>
           ) : (
             <SenjaEmbed />

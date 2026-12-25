@@ -19,7 +19,6 @@ import { useBookingModal } from "@/components/booking/BookingProvider";
  * _backup-gantt.module.css.txt in this same folder.
  */
 
-const HEADING = "3 Steps to Turning Video Into Pipeline";
 const COLORS = ["#5A33FF", "#8F45EE", "#28DFE8"];
 
 const STEPS = [
@@ -108,9 +107,11 @@ export default function Process() {
   const doneCount = stateArr.filter((s) => s === "done").length;
 
   return (
-    <section ref={sectionRef} id="our-process" className={styles.section}>
+    <section ref={sectionRef} id="our-process" className={`${styles.section} a2-edge`}>
       <div className={styles.inner}>
-        <h2 className={styles.heading}>{HEADING}</h2>
+        <h2 className={styles.heading}>
+          3 Steps to Turning Video <span className="a2-serif">Into Pipeline</span>
+        </h2>
 
         <div className={styles.list}>
           <div className={styles.listHead}>
@@ -132,7 +133,7 @@ export default function Process() {
                   )}
                 </span>
                 <div className={styles.itemBody}>
-                  <p className={styles.itemEyebrow} style={{ color: COLORS[i] }}>{s.eyebrow}</p>
+                  <p className={styles.itemEyebrow} style={{ color: COLORS[0] }}>{s.eyebrow}</p>
                   <h3 className={styles.itemTitle}>{s.title}</h3>
                   <p className={styles.itemDesc}>{s.desc}</p>
                 </div>

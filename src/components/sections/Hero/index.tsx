@@ -37,7 +37,7 @@ export default function Hero() {
         <h1 className={styles.title}>
           <span className={styles.line}>Going viral is cool.</span>
           <span className={styles.line}>
-            Making money is <span className={styles.teal}>cooler.</span>
+            Making money is <span className="a2-serif">cooler.</span>
           </span>
         </h1>
 
