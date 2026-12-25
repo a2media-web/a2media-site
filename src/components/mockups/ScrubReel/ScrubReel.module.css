@@ -391,7 +391,7 @@
    ~85%, hides again if the visitor scrolls back up. Sits below the footer. */
 .moreWork {
   text-align: center;
-  margin-top: 18px;
+  margin-top: 40px;
   transition: opacity 500ms ease;
 }
 .moreWorkLink {

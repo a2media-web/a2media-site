@@ -240,9 +240,6 @@ export default function ScrubReel({
 
         <div className={styles.footer}>
           <span className={styles.scrollHint}>Scroll to explore →</span>
-          <a href="#Pricing" className={styles.portfolioBtn}>
-            See pricing <span aria-hidden>→</span>
-          </a>
         </div>
 
         {/* Sits below the footer, only fades in once the visitor has scrubbed
