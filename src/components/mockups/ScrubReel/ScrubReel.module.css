@@ -398,36 +398,20 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 24px;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-  letter-spacing: 0.02em;
+  gap: 13px;
+  padding: 16px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--a2-night-core);
+  letter-spacing: 0.01em;
   text-decoration: none;
   font-family: var(--a2-sans);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: var(--a2-aqua-teal);
   border-radius: var(--a2-radius-pill);
-  overflow: hidden; /* clip the sheen to the pill */
-  transition: color 200ms, border-color 200ms;
-}
-/* Guarantee-section sheen sweep, 2s loop. One diagonal light pass per cycle. */
-.moreWorkSheen {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 34%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-  pointer-events: none;
-  z-index: 0;
-  animation: moreWorkSheen 2s ease-in-out infinite;
-}
-@keyframes moreWorkSheen {
-  0%, 52%   { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
-  56%       { opacity: 1; }
-  78%       { transform: translateX(330%) skewX(-18deg); opacity: 1; }
-  79%, 100% { transform: translateX(330%) skewX(-18deg); opacity: 0; }
+  box-shadow:
+    0 10px 30px rgba(40, 223, 232, 0.4),
+    0 0 54px rgba(40, 223, 232, 0.25);
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
 }
 .moreWorkText {
   position: relative;
@@ -439,23 +423,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: rgba(255, 255, 255, 0.92);
+  background: var(--a2-night-core);
+  color: var(--a2-aqua-teal);
   padding-left: 2px;
-  transition: border-color 200ms, color 200ms;
 }
 .moreWorkLink:hover {
-  color: var(--a2-aqua-teal);
-  border-color: var(--a2-aqua-teal);
-}
-.moreWorkLink:hover .moreWorkPlay {
-  color: var(--a2-aqua-teal);
-  border-color: var(--a2-aqua-teal);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 38px rgba(40, 223, 232, 0.5),
+    0 0 70px rgba(40, 223, 232, 0.35);
 }
 @media (prefers-reduced-motion: reduce) {
   .moreWork { transition: none; }
-  .moreWorkSheen { animation: none; opacity: 0; }
+  .moreWorkLink:hover { transform: none; }
 }
