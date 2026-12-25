@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./ComparisonTable.module.css";
 
 const ROLES = [
@@ -9,10 +12,83 @@ const ROLES = [
   { role: "Equipment, Software & AI", cost: "$30,000" },
 ];
 
+const IH_FINAL = "$436K+";
+
 export default function ComparisonTable() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const ihRef = useRef<HTMLSpanElement>(null);
+
+  // Part 2 — in-house rows deal in, the in-house total counts up, then the A2
+  // total pops. Gated via classList + textContent (not React state) so SSR /
+  // no-JS render the finished table with the real $436K+ in the HTML.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = innerRef.current;
+    const ih = ihRef.current;
+    if (!el || !ih) return;
+    el.classList.add(styles.armed);
+    ih.textContent = "$0K";
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.disconnect();
+          el.classList.remove(styles.armed);
+          el.classList.add(styles.run);
+          const start = performance.now();
+          const dur = 900;
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - (1 - p) * (1 - p);
+            const v = Math.round(eased * 436);
+            ih.textContent = `$${v}K${p >= 1 ? "+" : ""}`;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          break;
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Part 3 — section rises over Team, tied to scroll. Transform is set on the
+  // node directly (no per-frame React render).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const shift = window.matchMedia("(max-width: 760px)").matches ? 30 : 60;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / 180));
+      const y = shift * (1 - p);
+      el.style.transform = y > 0.1 ? `translateY(${y.toFixed(2)}px)` : "";
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section className={styles.section}>
-      <div className={styles.inner}>
+    <section
+      ref={sectionRef}
+      className={`${styles.section} ${styles.slideOver}`}
+    >
+      <div ref={innerRef} className={styles.inner}>
         <div className={styles.header}>
           <h2 className={styles.heading}>
             Hire 9 People &amp; Tools. <span style={{ color: "var(--a2-aqua-teal)" }}>Or Just Us.</span>
@@ -32,7 +108,7 @@ export default function ComparisonTable() {
             ))}
             <div className={styles.total}>
               <span className={styles.totalLabel}>6-month cost</span>
-              <span className={`${styles.totalAmount} ${styles.red}`}>$436K+</span>
+              <span ref={ihRef} className={`${styles.totalAmount} ${styles.red}`}>{IH_FINAL}</span>
             </div>
             <div className={styles.note}>Before recruiting, ramp time, and turnover.</div>
           </div>

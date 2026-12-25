@@ -42,14 +42,34 @@
   );
   background-size: 200% 100%;
   z-index: 0;
-  animation: railFlow 3.5s linear infinite, railBreath 2s ease-in-out infinite;
 }
-@keyframes railFlow {
-  to { background-position: -200% 0; }
+/* Part 1b — draw the line once on scroll (replaces the old flow/breath loop,
+   so the two don't fight). Badges pulse as the line reaches each one. */
+.armed .railLine {
+  transform: scaleX(0);
+  transform-origin: left center;
 }
-@keyframes railBreath {
-  0%, 100% { opacity: 0.5; box-shadow: 0 0 5px rgba(90, 51, 255, 0.25); }
-  50% { opacity: 1; box-shadow: 0 0 14px rgba(90, 51, 255, 0.55); }
+.drawn .railLine {
+  transform-origin: left center;
+  animation: railDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes railDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.drawn .num { animation: numPulse 0.5s ease both; }
+.drawn .grid > button:nth-child(1) .num { animation-delay: 0.05s; }
+.drawn .grid > button:nth-child(2) .num { animation-delay: 0.45s; }
+.drawn .grid > button:nth-child(3) .num { animation-delay: 0.85s; }
+.drawn .grid > button:nth-child(4) .num { animation-delay: 1.2s; }
+@keyframes numPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(90, 51, 255, 0.5); }
+  40% { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(90, 51, 255, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(90, 51, 255, 0); }
+}
+@keyframes railDrawY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 .grid {
   position: relative;
@@ -184,6 +204,12 @@
     animation: none;
     box-shadow: none;
   }
+  /* Draw top -> bottom on phones (the rail is vertical here). */
+  .armed .railLine { transform: scaleY(0); transform-origin: top center; }
+  .drawn .railLine {
+    transform-origin: top center;
+    animation: railDrawY 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
 
   .grid { grid-template-columns: 1fr; gap: 13px; }
 
@@ -243,4 +269,7 @@
   .card { transition: none; }
   .card:hover { transform: none; }
   .railLine { animation: none; opacity: 0.85; }
+  .armed .railLine,
+  .drawn .railLine { transform: none; animation: none; }
+  .drawn .num { animation: none; }
 }

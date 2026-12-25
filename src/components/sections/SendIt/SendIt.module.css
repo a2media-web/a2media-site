@@ -196,4 +196,72 @@
   .vs { display: none; }
   .mockOrganic,
   .featured .mockSales { min-height: 0; }
+  .slideOver {
+    margin-top: -24px;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+  }
+}
+
+/* Part 3 — slide-over transition (SendIt rises over ScrubReel). The rounded
+   top + negative margin reveal ScrubReel's dark colour behind the corners;
+   the translateY is applied inline, tied to scroll. */
+.slideOver {
+  position: relative;
+  z-index: 1;
+  margin-top: -40px;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  will-change: transform;
+}
+
+/* Part 1 — the rep message sends, then a new "Delivered" label fades in.
+   Space is reserved for the label from the start so nothing shifts. */
+.delivered {
+  height: 20px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--a2-electric-purple);
+}
+.deliveredTick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--a2-electric-neon);
+  color: #063;
+  font-size: 10px;
+}
+.featured.armed .dmInner { opacity: 0; transform: translateY(16px); }
+.featured.armed .delivered { opacity: 0; }
+.featured.sent .dmInner {
+  animation: senditSlideUp 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+.featured.sent .delivered {
+  opacity: 0;
+  animation: senditFadeIn 0.35s ease 0.45s forwards;
+}
+@keyframes senditSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes senditFadeIn {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured.armed .dmInner,
+  .featured.sent .dmInner,
+  .featured.armed .delivered,
+  .featured.sent .delivered {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

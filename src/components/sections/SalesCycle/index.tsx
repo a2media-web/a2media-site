@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SalesCycle.module.css";
 
 type Moment = {
@@ -46,6 +46,31 @@ export default function SalesCycle() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Moment | null>(null);
 
+  // Part 1b — draw the connecting line 01 -> 04 once, on scroll-in. Gated via
+  // classList so SSR / no-JS render the final, fully-drawn line.
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = railRef.current;
+    if (!el) return;
+    el.classList.add(styles.armed);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          el.classList.remove(styles.armed);
+          el.classList.add(styles.drawn);
+          io.disconnect();
+          break;
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   function open(moment: Moment) {
     setActive(moment);
     dialogRef.current?.showModal();
@@ -59,7 +84,7 @@ export default function SalesCycle() {
         </h2>
         <p className={styles.sub}>4 real examples of videos used to accelerate deals.</p>
 
-        <div className={styles.rail}>
+        <div ref={railRef} className={styles.rail}>
           <span className={styles.railLine} aria-hidden />
           <div className={styles.grid}>
             {MOMENTS.map((m, i) => (
