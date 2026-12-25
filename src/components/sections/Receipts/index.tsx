@@ -24,7 +24,7 @@ const LINES: { kind: LineKind; text: string }[] = [
   { kind: "div",   text: "" },
   { kind: "col",   text: "ITEM                          VALUE" },
   { kind: "div",   text: "" },
-  { kind: "line",  text: "B2B SaaS brands served         30+" },
+  { kind: "line",  text: "B2B SaaS brands served         45+" },
   { kind: "line",  text: "Avg. client tenure             18mo" },
   { kind: "line",  text: "Faster close rates             35%" },
   { kind: "line",  text: "Avg. turnaround                72hr" },

@@ -5,6 +5,7 @@ import CloseFaster from "@/components/sections/CloseFaster/CloseFaster";
 import LogoStrip from "@/components/sections/LogoStrip";
 import Receipts from "@/components/sections/Receipts";
 import ScrubReel from "@/components/mockups/ScrubReel";
+import SendIt from "@/components/sections/SendIt";
 import SalesCycle from "@/components/sections/SalesCycle";
 import StickyCurtain from "@/components/sections/StickyCurtain";
 import Process from "@/components/sections/Process";
@@ -46,6 +47,7 @@ export default function Home() {
       <LogoStrip />
       <Receipts />
       <ScrubReel />
+      <SendIt />
       <SalesCycle />
       <StickyCurtain />
       <Process />
