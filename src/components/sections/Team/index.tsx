@@ -8,9 +8,6 @@ const TEAM: { name: string; role: string; photo?: string }[] = [
   { name: "Jenna", role: "Lead Creative Director", photo: "/team/jenna.png" },
 ];
 
-// The specialist editors on the bench, beyond the named leads above.
-const BENCH_COUNT = 7;
-
 const CDN = "https://cdn.prod.website-files.com/64bfb907363259218e796320";
 const CREATORS = [
   `${CDN}/685583659fd2cbacac97456d_will-smith-new-headshot-credit-lorenzo-agius_wide-e7290985cc97649f61eb4c28e84d6b272f69202d.jpg`,
@@ -23,16 +20,19 @@ export default function Team() {
     <section id="team" className={styles.section} aria-labelledby="team-heading">
       <div className={styles.inner}>
         <div className={styles.columns}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={styles.founder} src="/ademola.png" alt="Ademola, founder of A2 Media" loading="lazy" />
+          <div className={styles.founderWrap}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.founder} src="/ademola.png" alt="Ademola, founder of A2 Media" loading="lazy" />
+            <span className={styles.founderTag}>Ademola</span>
+          </div>
           <div>
-            <p className={styles.eyebrow}>Who you&apos;ll actually work with</p>
+            <p className={styles.eyebrow}>The people you&apos;ll work with.</p>
             <h2 id="team-heading" className={styles.heading}>
               From card tricks to closed deals.
             </h2>
             <p className={styles.bio}>
-              I&apos;m Ademola, founder of A2 Media. I used to be a professional card magician, so holding attention was
-              the job. Now my team and I do it for B2B SaaS companies. I also speak Japanese.
+              I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
+              whole job was holding attention and suspending disbelief. Now I use my powers of deception for good.
             </p>
             <ul className={styles.team}>
               {TEAM.map((p) => (
@@ -49,13 +49,6 @@ export default function Team() {
                   <span className={styles.role}>{p.role}</span>
                 </li>
               ))}
-              <li className={`${styles.person} ${styles.moreTile}`}>
-                <span className={styles.avatar} aria-hidden="true">
-                  +{BENCH_COUNT}
-                </span>
-                <span className={styles.name}>{BENCH_COUNT} specialists</span>
-                <span className={styles.role}>Editors on the bench</span>
-              </li>
             </ul>
           </div>
         </div>
@@ -66,7 +59,7 @@ export default function Team() {
               <img key={src} src={src} alt="" loading="lazy" />
             ))}
           </span>
-          <p>Plus editors who&apos;ve worked with Will Smith, Steven Bartlett and Ali Abdaal.</p>
+          <p>Plus 7 editors who&apos;ve worked with big names like Will Smith, Steven Bartlett and Ali Abdaal.</p>
         </div>
       </div>
     </section>

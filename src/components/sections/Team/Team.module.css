@@ -11,6 +11,7 @@
   gap: 56px;
   align-items: center;
 }
+.founderWrap { position: relative; }
 .founder {
   display: block;
   width: 100%;
@@ -18,6 +19,19 @@
   object-fit: cover;
   object-position: top;
   border-radius: 22px;
+}
+.founderTag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: var(--a2-radius-pill);
+  background: var(--a2-electric-purple);
+  color: var(--a2-white);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(90, 51, 255, 0.45);
 }
 
 .eyebrow {
@@ -47,7 +61,7 @@
 
 .team {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -76,12 +90,6 @@
 }
 .name { font-size: 17px; font-weight: 700; }
 .role { margin-top: 3px; font-size: 15px; color: rgba(13, 5, 54, 0.66); }
-
-/* The "+7 specialist editors" tile — reads as "more", not a named person. */
-.moreTile {
-  background: rgba(90, 51, 255, 0.06);
-  border: 1px dashed rgba(90, 51, 255, 0.35);
-}
 
 .strip {
   display: flex;

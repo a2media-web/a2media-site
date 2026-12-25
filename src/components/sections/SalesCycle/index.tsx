@@ -56,7 +56,7 @@ export default function SalesCycle() {
         <h2 id="sales-cycle-heading" className={styles.heading}>
           Where each video fits in your sales cycle.
         </h2>
-        <p className={styles.sub}>Your reps shouldn&apos;t have to guess which one to send.</p>
+        <p className={styles.sub}>Your reps can let videos do the selling for them.</p>
 
         <div className={styles.grid}>
           {MOMENTS.map((m) => (
