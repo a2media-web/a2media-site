@@ -1,0 +1,70 @@
+import styles from "./Team.module.css";
+
+// Real roster + photos from the onboarding doc (public/team/*). Titles can be
+// swapped — confirm with Ademola before this goes live.
+const TEAM: { name: string; role: string; photo?: string }[] = [
+  { name: "Patricio", role: "Chief Creative Officer", photo: "/team/patricio.png" },
+  { name: "Kim", role: "Operations Lead", photo: "/team/kim.png" },
+  { name: "Jenna", role: "Lead Creative Director", photo: "/team/jenna.png" },
+];
+
+const CDN = "https://cdn.prod.website-files.com/64bfb907363259218e796320";
+const CREATORS = [
+  `${CDN}/685583659fd2cbacac97456d_will-smith-new-headshot-credit-lorenzo-agius_wide-e7290985cc97649f61eb4c28e84d6b272f69202d.jpg`,
+  `${CDN}/685575c9a91573d1c350f372_Steven-Bartlett-Crop-3.png`,
+  `${CDN}/6855796f57835e2853587700_Ali_Abdaal_m3ulli.jpg`,
+];
+
+export default function Team() {
+  return (
+    <section id="team" className={styles.section} aria-labelledby="team-heading">
+      <div className={styles.inner}>
+        <div className={styles.columns}>
+          <div className={styles.founderWrap}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.founder} src="/ademola.png" alt="Ademola, founder of A2 Media" loading="lazy" />
+            <span className={styles.founderTag}>Ademola</span>
+          </div>
+          <div>
+            <p className={styles.eyebrow}>The people you&apos;ll work with.</p>
+            <h2 id="team-heading" className={styles.heading}>
+              From card tricks to closed deals.
+            </h2>
+            <p className={styles.bio}>
+              I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
+              whole job was holding attention and suspending disbelief. Now I use my powers of deception for good.
+            </p>
+            <ul className={styles.team}>
+              {TEAM.map((p) => (
+                <li key={p.name} className={styles.person}>
+                  {p.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={styles.avatar} src={p.photo} alt="" loading="lazy" />
+                  ) : (
+                    <span className={styles.avatar} aria-hidden="true">
+                      {p.name[0]}
+                    </span>
+                  )}
+                  <span className={styles.name}>{p.name}</span>
+                  <span className={styles.role}>{p.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className={styles.strip}>
+          <span className={styles.faces}>
+            {CREATORS.map((src) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" loading="lazy" />
+            ))}
+          </span>
+          <p>
+            <span className={styles.rainbow}>Plus 7 editors</span>{" "}
+            who&apos;ve worked with big names like Will Smith, Steven Bartlett and Ali Abdaal.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

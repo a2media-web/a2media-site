@@ -5,9 +5,10 @@ import CloseFaster from "@/components/sections/CloseFaster/CloseFaster";
 import LogoStrip from "@/components/sections/LogoStrip";
 import Receipts from "@/components/sections/Receipts";
 import ScrubReel from "@/components/mockups/ScrubReel";
+import SalesCycle from "@/components/sections/SalesCycle";
 import StickyCurtain from "@/components/sections/StickyCurtain";
 import Process from "@/components/sections/Process";
-import Editors from "@/components/sections/Editors";
+import Team from "@/components/sections/Team";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import ClientTestimonials from "@/components/sections/ClientTestimonials";
 import Pricing from "@/components/sections/Pricing";
@@ -45,9 +46,10 @@ export default function Home() {
       <LogoStrip />
       <Receipts />
       <ScrubReel />
+      <SalesCycle />
       <StickyCurtain />
       <Process />
-      <Editors />
+      <Team />
       <ComparisonTable />
       <ClientTestimonials />
       <Pricing />
