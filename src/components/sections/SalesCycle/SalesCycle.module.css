@@ -33,10 +33,23 @@
   color: rgba(13, 5, 54, 0.66);
 }
 
+.rail { position: relative; }
+.railLine {
+  position: absolute;
+  top: 160px;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--a2-electric-purple), var(--a2-flex-lilac));
+  z-index: 0;
+}
 .grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 .card {
   display: flex;
@@ -65,8 +78,35 @@
 .thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 190px;
   object-fit: cover;
+}
+.num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  padding: 4px 9px;
+  border-radius: var(--a2-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(13, 5, 54, 0.72);
+  color: var(--a2-white);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.node {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--a2-white);
+  border: 4px solid var(--a2-electric-purple);
+  box-shadow: 0 2px 8px rgba(13, 5, 54, 0.22);
 }
 .playBtn {
   position: absolute;
@@ -129,6 +169,8 @@
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .railLine,
+  .node { display: none; }
 }
 @media (max-width: 600px) {
   .section { padding: 64px 20px; }

@@ -21,6 +21,7 @@ const MOMENTS: Moment[] = [
   },
   {
     stage: "Before the demo",
+    problem: "To help them show up prepared.",
     fix: "An explainer video that shows your buyer that you understand how they feel.",
     wistiaId: "yz15eim6ki",
     thumb: "https://embed-ssl.wistia.com/deliveries/9baa1bb2e707aa24851e4dda4576a1fc.jpg?image_crop_resized=640x400",
@@ -34,7 +35,8 @@ const MOMENTS: Moment[] = [
   },
   {
     stage: "Negotiation",
-    problem: "Your champion loves it. But they want to hear if other people do too.",
+    problem: "To give them confidence.",
+    fix: "Your champion loves it. But they want to hear if other people do too.",
     wistiaId: "wyj54nrmol",
     thumb: "https://embed-ssl.wistia.com/deliveries/38b4017192192406c4796571f9e98760.jpg?image_crop_resized=640x400",
   },
@@ -58,31 +60,38 @@ export default function SalesCycle() {
         </h2>
         <p className={styles.sub}>Your sales reps can let videos do the selling for them.</p>
 
-        <div className={styles.grid}>
-          {MOMENTS.map((m) => (
-            <button
-              key={m.stage}
-              type="button"
-              className={styles.card}
-              onClick={() => open(m)}
-              aria-label={`${m.stage}: watch the video`}
-            >
-              <span className={styles.media}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.thumb} alt="" loading="lazy" className={styles.thumb} />
-                <span className={styles.playBtn} aria-hidden>
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+        <div className={styles.rail}>
+          <span className={styles.railLine} aria-hidden />
+          <div className={styles.grid}>
+            {MOMENTS.map((m, i) => (
+              <button
+                key={m.stage}
+                type="button"
+                className={styles.card}
+                onClick={() => open(m)}
+                aria-label={`${m.stage}: watch the video`}
+              >
+                <span className={styles.media}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.thumb} alt="" loading="lazy" className={styles.thumb} />
+                  <span className={styles.num} aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.node} aria-hidden />
+                  <span className={styles.playBtn} aria-hidden>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
                 </span>
-              </span>
-              <span className={styles.body}>
-                <span className={styles.stage}>{m.stage}</span>
-                {m.problem && <span className={styles.problem}>{m.problem}</span>}
-                {m.fix && <span className={styles.fix}>{m.fix}</span>}
-              </span>
-            </button>
-          ))}
+                <span className={styles.body}>
+                  <span className={styles.stage}>{m.stage}</span>
+                  {m.problem && <span className={styles.problem}>{m.problem}</span>}
+                  {m.fix && <span className={styles.fix}>{m.fix}</span>}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
