@@ -28,14 +28,14 @@ const MOMENTS: Moment[] = [
   },
   {
     stage: "After the demo",
-    problem: "To help them learn more.",
+    problem: "Help them learn more.",
     fix: "A longer-form breakdown video to show them how the tool works in-depth.",
     wistiaId: "olfd3rvsxv",
     thumb: "https://embed-ssl.wistia.com/deliveries/3019e7bd61c22ccc66a91edcfb1718c7.jpg?image_crop_resized=640x400",
   },
   {
     stage: "Negotiation",
-    problem: "To give them confidence.",
+    problem: "Give them confidence.",
     fix: "A customer testimonial video to show your champion that your customers love it too.",
     wistiaId: "wyj54nrmol",
     thumb: "https://embed-ssl.wistia.com/deliveries/38b4017192192406c4796571f9e98760.jpg?image_crop_resized=640x400",
