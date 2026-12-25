@@ -55,9 +55,9 @@ export default function SalesCycle() {
     <section id="sales-cycle" className={styles.section} aria-labelledby="sales-cycle-heading">
       <div className={styles.inner}>
         <h2 id="sales-cycle-heading" className={styles.heading}>
-          4 of the many ways video helps you close
+          4 different ways
         </h2>
-        <p className={styles.sub}>Just a few of the videos your reps can send to help them close faster.</p>
+        <p className={styles.sub}>videos can help your reps move deals up to 50% faster.</p>
 
         <div className={styles.rail}>
           <span className={styles.railLine} aria-hidden />
