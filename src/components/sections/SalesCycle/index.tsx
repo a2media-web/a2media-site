@@ -80,7 +80,7 @@ export default function SalesCycle() {
     <section id="sales-cycle" className={`${styles.section} a2-flush`} aria-labelledby="sales-cycle-heading">
       <div className={styles.inner}>
         <h2 id="sales-cycle-heading" className={styles.heading}>
-          Right video. <span className="a2-serif">Right time.</span>
+          Right video. Right time.
         </h2>
         <p className={styles.sub}>4 real examples of videos used to accelerate deals.</p>
 

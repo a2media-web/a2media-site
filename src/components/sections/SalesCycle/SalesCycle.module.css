@@ -1,5 +1,4 @@
 .section {
-  --a2-serif-color: var(--a2-electric-purple);
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
   padding: 96px 24px calc(96px + var(--a2-edge));
