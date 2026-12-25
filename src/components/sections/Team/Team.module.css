@@ -89,7 +89,8 @@
   font-weight: 700;
 }
 .name { font-size: 17px; font-weight: 700; }
-.role { margin-top: 3px; font-size: 15px; color: rgba(13, 5, 54, 0.66); }
+.role { margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--a2-electric-purple); }
+.blurb { margin-top: 10px; font-size: 14px; line-height: 1.5; color: rgba(13, 5, 54, 0.66); }
 
 .strip {
   display: flex;

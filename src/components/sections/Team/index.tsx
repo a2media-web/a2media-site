@@ -1,11 +1,26 @@
 import styles from "./Team.module.css";
 
-// Real roster + photos from the onboarding doc (public/team/*). Titles can be
-// swapped — confirm with Ademola before this goes live.
-const TEAM: { name: string; role: string; photo?: string }[] = [
-  { name: "Patricio", role: "Chief Creative Officer", photo: "/team/patricio.png" },
-  { name: "Kim", role: "Operations Lead", photo: "/team/kim.png" },
-  { name: "Jenna", role: "Lead Creative Director", photo: "/team/jenna.png" },
+// Real roster + photos from the onboarding doc (public/team/*). Titles + blurbs
+// per Ademola.
+const TEAM: { name: string; role: string; blurb: string; photo?: string }[] = [
+  {
+    name: "Patricio",
+    role: "Chief Creative Officer",
+    blurb: "20+ years in video, from feature films and music videos to product launches.",
+    photo: "/team/patricio.png",
+  },
+  {
+    name: "Kim",
+    role: "Operations Lead",
+    blurb: "10+ years in project management. Keeps every project moving from start to finish.",
+    photo: "/team/kim.png",
+  },
+  {
+    name: "Jenna",
+    role: "Creative Consultant",
+    blurb: "3+ years in video. Has helped 100+ creators make better LinkedIn content.",
+    photo: "/team/jenna.png",
+  },
 ];
 
 const CDN = "https://cdn.prod.website-files.com/64bfb907363259218e796320";
@@ -47,6 +62,7 @@ export default function Team() {
                   )}
                   <span className={styles.name}>{p.name}</span>
                   <span className={styles.role}>{p.role}</span>
+                  <span className={styles.blurb}>{p.blurb}</span>
                 </li>
               ))}
             </ul>
