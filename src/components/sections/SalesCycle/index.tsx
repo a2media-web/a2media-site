@@ -14,14 +14,14 @@ type Moment = {
 const MOMENTS: Moment[] = [
   {
     stage: "Cold outreach",
-    problem: "For when they've never heard of you.",
+    problem: "They've never heard of you.",
     fix: "A quick video explainer to get them excited about what you do.",
     wistiaId: "5ddlumluo1",
     thumb: "https://embed-ssl.wistia.com/deliveries/fef001f6fa82b0e330521e01da28be43.jpg?image_crop_resized=640x400",
   },
   {
     stage: "Before the demo",
-    problem: "To help them show up prepared.",
+    problem: "Help them show up prepared.",
     fix: "An explainer video that shows your buyer that you understand how they feel.",
     wistiaId: "yz15eim6ki",
     thumb: "https://embed-ssl.wistia.com/deliveries/9baa1bb2e707aa24851e4dda4576a1fc.jpg?image_crop_resized=640x400",
