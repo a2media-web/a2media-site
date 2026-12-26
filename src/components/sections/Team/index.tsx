@@ -37,24 +37,27 @@ const CREATORS = [
 ];
 
 // Dealt in once, when the card is on screen. Each card watches for itself, so
-// where they wrap onto two rows the second row waits for its own turn.
+// where they wrap onto more rows each row waits for its own turn. The li stays
+// put and is what gets watched; only the card inside it moves.
 function TeamCard({ person: p }: { person: Person }) {
   const ref = useRef<HTMLLIElement>(null);
   useArrive(ref, styles.armed, styles.dealt, WHOLE_IN_VIEW);
 
   return (
-    <li ref={ref} className={styles.person}>
-      {p.photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className={styles.avatar} src={p.photo} alt="" loading="lazy" />
-      ) : (
-        <span className={styles.avatar} aria-hidden="true">
-          {p.name[0]}
-        </span>
-      )}
-      <span className={styles.name}>{p.name}</span>
-      <span className={styles.role}>{p.role}</span>
-      <span className={styles.blurb}>{p.blurb}</span>
+    <li ref={ref} className={styles.slot}>
+      <div className={styles.person}>
+        {p.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles.avatar} src={p.photo} alt="" loading="lazy" />
+        ) : (
+          <span className={styles.avatar} aria-hidden="true">
+            {p.name[0]}
+          </span>
+        )}
+        <span className={styles.name}>{p.name}</span>
+        <span className={styles.role}>{p.role}</span>
+        <span className={styles.blurb}>{p.blurb}</span>
+      </div>
     </li>
   );
 }

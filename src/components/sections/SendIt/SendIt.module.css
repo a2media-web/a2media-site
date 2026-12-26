@@ -178,6 +178,8 @@
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 3;
+}
+.vsBadge {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -196,8 +198,24 @@
 
 @media (max-width: 760px) {
   .section { padding: 64px 20px 28px; }
-  .grid { grid-template-columns: 1fr; gap: 16px; }
-  .vs { display: none; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  /* The cards stack here, so "vs" gets its own row with a line either side. */
+  .vs {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .vs::before,
+  .vs::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--a2-electric-purple));
+  }
+  .vs::after { transform: scaleX(-1); }
   .mockOrganic,
   .featured .mockSales { min-height: 0; }
 }

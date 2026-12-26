@@ -67,7 +67,7 @@ export default function SendIt() {
           </div>
 
           <span className={styles.vs} aria-hidden>
-            vs
+            <span className={styles.vsBadge}>vs</span>
           </span>
 
           {/* Sales videos */}
