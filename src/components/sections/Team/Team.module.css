@@ -97,10 +97,6 @@
 .slot.dealt .person { animation: deal 450ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 .slot.dealt:nth-child(2) .person { animation-delay: 120ms; }
 .slot.dealt:nth-child(3) .person { animation-delay: 240ms; }
-/* Two rows here: the third card starts its own. */
-@media (max-width: 1000px) {
-  .slot.dealt:nth-child(3) .person { animation-delay: 0ms; }
-}
 @keyframes deal {
   from {
     opacity: 0;
@@ -108,15 +104,16 @@
   }
   to { opacity: 1; transform: none; }
 }
-@media (max-width: 760px) {
-  .team { --deal-x: -16px; --deal-turn: -3deg; }
-}
-/* One card per row on phones, so each can come in from further out. */
-@media (max-width: 600px) {
-  .team { --deal-x: -60px; --deal-turn: -5deg; }
+/* One card per row on tablets and phones, so each comes in from further out.
+   The turn is smaller on tablets, where the cards are much wider. */
+@media (max-width: 1000px) {
+  .team { --deal-x: -60px; --deal-turn: -3deg; }
   .slot.dealt .person { animation-duration: 500ms; }
   .slot.dealt:nth-child(2) .person { animation-delay: 140ms; }
   .slot.dealt:nth-child(3) .person { animation-delay: 280ms; }
+}
+@media (max-width: 600px) {
+  .team { --deal-turn: -5deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slot.armed .person,
@@ -208,14 +205,6 @@
   .title { margin-bottom: 32px; text-align: left; }
   .columns { grid-template-columns: 1fr; gap: 36px; }
   .founder { max-width: 420px; height: auto; aspect-ratio: 7 / 8; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .section { padding: 0 20px calc(64px + var(--a2-edge)); }
-  .title { margin-bottom: 28px; text-align: center; }
-  /* Full size on phones, where it wraps before the serif phrase. */
-  .heading { font-size: var(--a2-heading-size); }
-  .bio { font-size: 17px; }
   /* One card per row: photo on the left, details on the right. */
   .team { grid-template-columns: 1fr; gap: 12px; }
   .person {
@@ -227,5 +216,12 @@
   }
   .avatar { grid-row: 1 / -1; width: 76px; height: 76px; margin: 0; }
   .blurb { margin-top: 8px; font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .section { padding: 0 20px calc(64px + var(--a2-edge)); }
+  .title { margin-bottom: 28px; text-align: center; }
+  /* Full size on phones, where it wraps before the serif phrase. */
+  .heading { font-size: var(--a2-heading-size); }
+  .bio { font-size: 17px; }
   .strip { flex-direction: column; text-align: center; }
 }
