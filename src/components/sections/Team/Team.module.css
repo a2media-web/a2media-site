@@ -53,18 +53,12 @@
    in two before "to". */
 .heading {
   margin: 0;
-  font-size: clamp(22px, 4.9cqi, 34px);
+  font-size: clamp(20px, 4.4cqi, 34px);
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--a2-night-core);
-}
-/* On one line with the bold text, so match its tall letters exactly (serif d/k
-   0.842em, Galano l 0.720em) and thicken the strokes a touch. */
-.marketer {
-  --a2-serif-scale: 0.85em;
-  -webkit-text-stroke: 0.012em currentColor;
 }
 .bio {
   margin: 20px 0 32px;
@@ -88,6 +82,34 @@
   border-radius: 16px;
   background: var(--a2-white);
 }
+
+/* Cards are dealt in like playing cards, left to right, then stay put. */
+.team {
+  --deal-x: -40px;
+  --deal-turn: -6deg;
+}
+.armed .person {
+  opacity: 0;
+  transform: translate(var(--deal-x), 16px) rotate(var(--deal-turn));
+}
+.dealt .person { animation: deal 450ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.dealt .person:nth-child(2) { animation-delay: 120ms; }
+.dealt .person:nth-child(3) { animation-delay: 240ms; }
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translate(var(--deal-x), 16px) rotate(var(--deal-turn));
+  }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  .team { --deal-x: -16px; --deal-turn: -3deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .armed .person,
+  .dealt .person { opacity: 1; transform: none; animation: none; }
+}
+
 .avatar {
   display: flex;
   align-items: center;

@@ -2,6 +2,9 @@
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
   padding: 96px 24px calc(96px + var(--a2-edge));
+  /* Case Studies starts up to 60px low and lifts into place. This keeps this
+     section's colour, not the navy page, behind it while it does. */
+  box-shadow: 0 60px 0 var(--a2-clear-gray);
 }
 .inner { max-width: 1160px; margin: 0 auto; }
 

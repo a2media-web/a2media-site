@@ -18,6 +18,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { STUDIES, type Study } from "../StoryScroll/_shared";
+import { useSlideOver } from "../_shared/useSlideOver";
 import styles from "./StickyCurtain.module.css";
 
 type CardMeta = {
@@ -87,11 +88,19 @@ export default function StickyCurtain() {
   const [openId, setOpenId] = useState<string | null>(null);
   const cardEls = useRef<Record<string, HTMLButtonElement | null>>({});
 
+  // Section rises over SalesCycle, tied to scroll.
+  const sectionRef = useRef<HTMLElement>(null);
+  useSlideOver(sectionRef);
+
   const openStudy = openId ? STUDIES.find((s) => s.id === openId) ?? null : null;
 
   return (
-    <section className={`${styles.section} a2-edge`}>
-      <div id="Studies" className={styles.panelArea}>
+    <>
+    {/* Menu link target. Outside the section, so the link lands in the right
+        place while the section is still lifting. */}
+    <div id="Studies" className={styles.anchor} />
+    <section ref={sectionRef} className={`${styles.section} a2-edge`}>
+      <div className={styles.panelArea}>
         <div className={styles.panelInner}>
           <div className={styles.panelHead}>
             <h2 className={styles.panelHeading}>Case Studies</h2>
@@ -151,6 +160,7 @@ export default function StickyCurtain() {
         />
       ) : null}
     </section>
+    </>
   );
 }
 

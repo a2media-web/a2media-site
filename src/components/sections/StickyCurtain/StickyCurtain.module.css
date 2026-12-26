@@ -1,4 +1,7 @@
-.section { position: relative; background: var(--a2-electric-purple); }
+/* No z-index: Process, below, has to stay on top of the purple as it lifts. */
+.section { position: relative; background: var(--a2-electric-purple); will-change: transform; }
+/* Marks the section's resting top edge, which overlaps SalesCycle. */
+.anchor { position: relative; top: calc(var(--a2-edge) * -1); height: 0; }
 .morphArea { position: relative; height: 320vh; }
 .morphSticky {
   position: sticky; top: 0; height: 100vh;

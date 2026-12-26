@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { useArrive, WHOLE_IN_VIEW } from "../_shared/useArrive";
 import styles from "./Team.module.css";
 
 // Real roster + photos from the onboarding doc (public/team/*). Titles + blurbs
@@ -31,6 +35,10 @@ const CREATORS = [
 ];
 
 export default function Team() {
+  // Deal the three cards in, once, when the whole row is on screen.
+  const cardsRef = useRef<HTMLUListElement>(null);
+  useArrive(cardsRef, styles.armed, styles.dealt, WHOLE_IN_VIEW);
+
   return (
     <section id="team" className={`${styles.section} a2-flush`} aria-labelledby="team-heading">
       <div className={styles.inner}>
@@ -44,15 +52,13 @@ export default function Team() {
           <div className={styles.text}>
             <h3 className={styles.heading}>
               From professional magician{" "}
-              <span className={styles.second}>
-                to <span className={`a2-serif ${styles.marketer}`}>video marketer.</span>
-              </span>
+              <span className={styles.second}>to video marketer.</span>
             </h3>
             <p className={styles.bio}>
               I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
               whole job was holding attention and suspending disbelief. Now I use my powers of deception for good.
             </p>
-            <ul className={styles.team}>
+            <ul ref={cardsRef} className={styles.team}>
               {TEAM.map((p) => (
                 <li key={p.name} className={styles.person}>
                   {p.photo ? (

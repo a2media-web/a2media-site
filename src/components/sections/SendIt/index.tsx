@@ -31,7 +31,7 @@ export default function SendIt() {
       <div className={styles.inner}>
         <h2 id="sendit-heading" className={styles.heading}>
           Just posting{" "}
-          <span className="a2-serif a2-serif-line">doesn&apos;t close deals.</span>
+          <span className="a2-serif">doesn&apos;t close deals.</span>
         </h2>
         <p className={styles.sub}>
           Organic social helps people find you.
