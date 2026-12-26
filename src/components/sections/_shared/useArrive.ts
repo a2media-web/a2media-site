@@ -6,11 +6,12 @@ const PAST_MIDDLE: IntersectionObserverInit = {
   rootMargin: "0px 0px -55% 0px",
 };
 
-/** All of the element is on screen, just clear of the bottom edge. The huge top
- *  margin counts anything above the screen as seen, so an element taller than
- *  the screen, or one the visitor jumped past, still plays. */
+/** All of the element is on screen, just clear of the bottom edge. The huge
+ *  margins count anything above the screen as seen, so an element taller than
+ *  the screen, or one the visitor jumped past, still plays, and ignore one that
+ *  starts slightly off to the side. */
 export const WHOLE_IN_VIEW: IntersectionObserverInit = {
-  rootMargin: "100000px 0px -8% 0px",
+  rootMargin: "100000px 100000px -8% 100000px",
   threshold: 0.95,
 };
 

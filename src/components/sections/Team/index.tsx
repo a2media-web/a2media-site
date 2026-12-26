@@ -6,7 +6,9 @@ import styles from "./Team.module.css";
 
 // Real roster + photos from the onboarding doc (public/team/*). Titles + blurbs
 // per Ademola.
-const TEAM: { name: string; role: string; blurb: string; photo?: string }[] = [
+type Person = { name: string; role: string; blurb: string; photo?: string };
+
+const TEAM: Person[] = [
   {
     name: "Patricio",
     role: "Chief Creative Officer",
@@ -34,11 +36,30 @@ const CREATORS = [
   `${CDN}/6855796f57835e2853587700_Ali_Abdaal_m3ulli.jpg`,
 ];
 
-export default function Team() {
-  // Deal the three cards in, once, when the whole row is on screen.
-  const cardsRef = useRef<HTMLUListElement>(null);
-  useArrive(cardsRef, styles.armed, styles.dealt, WHOLE_IN_VIEW);
+// Dealt in once, when the card is on screen. Each card watches for itself, so
+// where they wrap onto two rows the second row waits for its own turn.
+function TeamCard({ person: p }: { person: Person }) {
+  const ref = useRef<HTMLLIElement>(null);
+  useArrive(ref, styles.armed, styles.dealt, WHOLE_IN_VIEW);
 
+  return (
+    <li ref={ref} className={styles.person}>
+      {p.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.avatar} src={p.photo} alt="" loading="lazy" />
+      ) : (
+        <span className={styles.avatar} aria-hidden="true">
+          {p.name[0]}
+        </span>
+      )}
+      <span className={styles.name}>{p.name}</span>
+      <span className={styles.role}>{p.role}</span>
+      <span className={styles.blurb}>{p.blurb}</span>
+    </li>
+  );
+}
+
+export default function Team() {
   return (
     <section id="team" className={`${styles.section} a2-flush`} aria-labelledby="team-heading">
       <div className={styles.inner}>
@@ -58,21 +79,9 @@ export default function Team() {
               I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
               whole job was holding attention and suspending disbelief. Now I use my powers of deception for good.
             </p>
-            <ul ref={cardsRef} className={styles.team}>
+            <ul className={styles.team}>
               {TEAM.map((p) => (
-                <li key={p.name} className={styles.person}>
-                  {p.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className={styles.avatar} src={p.photo} alt="" loading="lazy" />
-                  ) : (
-                    <span className={styles.avatar} aria-hidden="true">
-                      {p.name[0]}
-                    </span>
-                  )}
-                  <span className={styles.name}>{p.name}</span>
-                  <span className={styles.role}>{p.role}</span>
-                  <span className={styles.blurb}>{p.blurb}</span>
-                </li>
+                <TeamCard key={p.name} person={p} />
               ))}
             </ul>
           </div>
