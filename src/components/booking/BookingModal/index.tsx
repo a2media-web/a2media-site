@@ -339,9 +339,9 @@ const S = {
     background: "#8F45EE",
   } as React.CSSProperties,
   closerLine: {
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 1.45,
-    color: "rgba(255,255,255,0.88)",
+    color: "#fff",
     margin: 0,
   } as React.CSSProperties,
   closerStrong: {
@@ -349,10 +349,8 @@ const S = {
     fontWeight: 800,
   } as React.CSSProperties,
   closerFinish: {
-    fontFamily: "var(--a2-display)",
-    fontStyle: "italic",
-    fontWeight: 500,
-    color: "#66F78E",
+    display: "block",
+    marginTop: 4,
   } as React.CSSProperties,
 
   right: {
