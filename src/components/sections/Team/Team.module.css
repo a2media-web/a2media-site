@@ -2,7 +2,8 @@
   --a2-serif-color: var(--a2-electric-purple);
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
-  padding: 96px 24px calc(96px + var(--a2-edge));
+  /* No top padding: Process above sets the gap between the two. */
+  padding: 0 24px calc(96px + var(--a2-edge));
   /* ComparisonTable starts up to 60px low and lifts into place. This keeps
      Team's colour, not the navy page, behind it while it does. */
   box-shadow: 0 60px 0 var(--a2-clear-gray);
@@ -39,7 +40,7 @@
 }
 
 .title {
-  margin: 0 0 56px;
+  margin: 0 0 40px;
   text-align: center;
   font-size: var(--a2-heading-size);
   font-weight: 700;
@@ -47,10 +48,12 @@
   letter-spacing: -0.02em;
   color: var(--a2-night-core);
 }
-/* One step down from the section title above it. */
+.text { container-type: inline-size; }
+/* Sized to its column so the whole heading holds on one line. Phones split it
+   in two before "to". */
 .heading {
   margin: 0;
-  font-size: clamp(28px, 3.1vw, 44px);
+  font-size: clamp(22px, 4.9cqi, 34px);
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
@@ -161,14 +164,16 @@
 
 @media (max-width: 1000px) {
   /* The photo and text stack on the left here, so the title joins them. */
-  .title { margin-bottom: 40px; text-align: left; }
+  .title { margin-bottom: 32px; text-align: left; }
   .columns { grid-template-columns: 1fr; gap: 36px; }
   .founder { max-width: 420px; height: auto; aspect-ratio: 7 / 8; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .section { padding: 64px 20px calc(64px + var(--a2-edge)); }
-  .title { margin-bottom: 32px; text-align: center; }
+  .section { padding: 0 20px calc(64px + var(--a2-edge)); }
+  .title { margin-bottom: 28px; text-align: center; }
+  .heading { font-size: clamp(20px, 7.4cqi, 28px); }
+  .second { display: block; }
   .bio { font-size: 17px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip { flex-direction: column; text-align: center; }

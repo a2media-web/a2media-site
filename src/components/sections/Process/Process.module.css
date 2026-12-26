@@ -2,7 +2,8 @@
   --a2-serif-color: var(--a2-electric-purple);
   background: var(--a2-clear-gray);
   color: var(--a2-night-core);
-  padding: clamp(64px, 8vw, 120px) 24px;
+  /* Short bottom: Team adds none of its own, so this is the whole gap. */
+  padding: clamp(64px, 8vw, 120px) 24px clamp(44px, 4.5vw, 64px);
   position: relative;
   overflow: hidden;
 }

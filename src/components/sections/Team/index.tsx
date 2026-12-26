@@ -41,10 +41,12 @@ export default function Team() {
             <img className={styles.founder} src="/ademola.png" alt="Ademola, founder of A2 Media" loading="lazy" />
             <span className={styles.founderTag}>Ademola</span>
           </div>
-          <div>
+          <div className={styles.text}>
             <h3 className={styles.heading}>
-              From card tricks{" "}
-              <span className="a2-serif a2-serif-line">to closed deals.</span>
+              From professional magician{" "}
+              <span className={styles.second}>
+                to <span className="a2-serif">video marketer</span>
+              </span>
             </h3>
             <p className={styles.bio}>
               I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
