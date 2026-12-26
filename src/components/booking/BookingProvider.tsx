@@ -30,12 +30,10 @@ import React, {
   useCallback,
   useEffect,
 } from "react";
-import BookingModal from "./BookingModal";
+import BookingModal, { MODAL_HEIGHT, MODAL_WIDTH } from "./BookingModal";
 
 const MORPH_MS = 560;
 const CROSSFADE_MS = 260;
-const MODAL_WIDTH = 880;
-const MODAL_HEIGHT = 540;
 
 type Origin = { x: number; y: number; width: number; height: number };
 
@@ -163,8 +161,8 @@ function MorphLayer({
   };
 
   const endStyle: React.CSSProperties = {
-    top: `calc(50vh - ${MODAL_HEIGHT / 2}px)`,
-    left: `calc(50vw - ${MODAL_WIDTH / 2}px)`,
+    top: `calc(50% - ${MODAL_HEIGHT} / 2)`,
+    left: `calc(50% - ${MODAL_WIDTH} / 2)`,
     width: MODAL_WIDTH,
     height: MODAL_HEIGHT,
     borderRadius: 18,
