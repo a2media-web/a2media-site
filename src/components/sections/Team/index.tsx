@@ -45,7 +45,7 @@ export default function Team() {
             <h3 className={styles.heading}>
               From professional magician{" "}
               <span className={styles.second}>
-                to <span className="a2-serif">video marketer</span>
+                to <span className={`a2-serif ${styles.marketer}`}>video marketer.</span>
               </span>
             </h3>
             <p className={styles.bio}>
