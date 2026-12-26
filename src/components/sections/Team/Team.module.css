@@ -48,9 +48,11 @@
   letter-spacing: -0.02em;
   color: var(--a2-night-core);
 }
+/* Sized to its column so the heading holds on one line beside the photo. */
+.text { container-type: inline-size; }
 .heading {
   margin: 0;
-  font-size: var(--a2-heading-size);
+  font-size: min(var(--a2-heading-size), 7.4cqi);
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
@@ -203,6 +205,8 @@
 @media (max-width: 600px) {
   .section { padding: 0 20px calc(64px + var(--a2-edge)); }
   .title { margin-bottom: 28px; text-align: center; }
+  /* Full size on phones, where it wraps before the serif phrase. */
+  .heading { font-size: var(--a2-heading-size); }
   .bio { font-size: 17px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip { flex-direction: column; text-align: center; }
