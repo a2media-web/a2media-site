@@ -126,6 +126,13 @@
   white-space: normal;
 }
 
+/* Larger and slightly heavier than the other serif phrases: at the shared size
+   the thin strokes got lost beside the bold white over the video. */
+.cooler {
+  --a2-serif-scale: 0.96em;
+  -webkit-text-stroke: 0.014em currentColor;
+}
+
 .italic {
   font-family: var(--a2-display);
   font-style: italic;

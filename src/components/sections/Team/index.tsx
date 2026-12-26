@@ -34,6 +34,7 @@ export default function Team() {
   return (
     <section id="team" className={`${styles.section} a2-flush`} aria-labelledby="team-heading">
       <div className={styles.inner}>
+        <h2 id="team-heading" className={styles.title}>Meet the Team</h2>
         <div className={styles.columns}>
           <div className={styles.founderWrap}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,10 +42,10 @@ export default function Team() {
             <span className={styles.founderTag}>Ademola</span>
           </div>
           <div>
-            <h2 id="team-heading" className={styles.heading}>
+            <h3 className={styles.heading}>
               From card tricks{" "}
               <span className="a2-serif a2-serif-line">to closed deals.</span>
-            </h2>
+            </h3>
             <p className={styles.bio}>
               I&apos;m Ademola, founder of A2 Media. I spent 20 years as a professional card magician, where the
               whole job was holding attention and suspending disbelief. Now I use my powers of deception for good.

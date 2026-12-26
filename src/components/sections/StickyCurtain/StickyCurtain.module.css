@@ -1,4 +1,4 @@
-.section { --a2-serif-color: var(--a2-white); position: relative; background: var(--a2-electric-purple); }
+.section { position: relative; background: var(--a2-electric-purple); }
 .morphArea { position: relative; height: 320vh; }
 .morphSticky {
   position: sticky; top: 0; height: 100vh;

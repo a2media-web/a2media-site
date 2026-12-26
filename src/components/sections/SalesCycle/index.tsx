@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useArrive } from "../_shared/useArrive";
 import styles from "./SalesCycle.module.css";
 
 type Moment = {
@@ -46,30 +47,9 @@ export default function SalesCycle() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Moment | null>(null);
 
-  // Part 1b — draw the connecting line 01 -> 04 once, on scroll-in. Gated via
-  // classList so SSR / no-JS render the final, fully-drawn line.
+  // Part 1b — draw the connecting line 01 -> 04 once, when the row is reached.
   const railRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = railRef.current;
-    if (!el) return;
-    el.classList.add(styles.armed);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          el.classList.remove(styles.armed);
-          el.classList.add(styles.drawn);
-          io.disconnect();
-          break;
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  useArrive(railRef, styles.armed, styles.drawn);
 
   function open(moment: Moment) {
     setActive(moment);

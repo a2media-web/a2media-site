@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useArrive } from "../_shared/useArrive";
 import { useSlideOver } from "../_shared/useSlideOver";
 import styles from "./SendIt.module.css";
 
@@ -14,29 +15,9 @@ export default function SendIt() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // Part 1 — rep message slides up + "Delivered" fades in, once, on scroll-in.
-  // Gated via classList (not React state) so SSR / no-JS render the finished
-  // card; only JS that confirms motion is wanted hides-then-animates it.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = cardRef.current;
-    if (!el) return;
-    el.classList.add(styles.armed);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          el.classList.remove(styles.armed);
-          el.classList.add(styles.sent);
-          io.disconnect();
-          break;
-        }
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // Part 1 — the rep is "typing" until the visitor reaches the card, then the
+  // message slides up and "Delivered" fades in, once.
+  useArrive(cardRef, styles.armed, styles.sent);
 
   // Section rises over ScrubReel, tied to scroll.
   useSlideOver(sectionRef);
@@ -98,20 +79,27 @@ export default function SendIt() {
                     <span className={styles.dmAvatar}>R</span>
                     <span className={styles.dmName}>Your rep</span>
                   </div>
-                  <p className={styles.dmText}>
-                    Here&apos;s a customer story you can share with the team before we all meet on Thursday.
-                  </p>
-                  <div className={styles.dmVideo}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/sales-video-still.png"
-                      alt="A2 Media sales video still"
-                      loading="lazy"
-                      className={styles.dmThumb}
-                    />
-                    <span className={styles.dmPlay}>
-                      <PlayIcon />
-                    </span>
+                  <span className={styles.typing} aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <div className={styles.dmBody}>
+                    <p className={styles.dmText}>
+                      Here&apos;s a customer story you can share with the team before we all meet on Thursday.
+                    </p>
+                    <div className={styles.dmVideo}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/sales-video-still.png"
+                        alt="A2 Media sales video still"
+                        loading="lazy"
+                        className={styles.dmThumb}
+                      />
+                      <span className={styles.dmPlay}>
+                        <PlayIcon />
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <div className={styles.delivered}>

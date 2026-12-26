@@ -1,8 +1,10 @@
 .wrap {
+  /* Navy below the "See even more work" button, before SendIt starts. */
+  --room: 64px;
   position: relative;
   /* The extra edge is empty room for SendIt to sit over. */
-  height: calc(420vh + var(--a2-edge));
-  padding-bottom: var(--a2-edge);
+  height: calc(420vh + var(--room) + var(--a2-edge));
+  padding-bottom: calc(var(--room) + var(--a2-edge));
   background: var(--a2-night-core);
 }
 
@@ -374,6 +376,8 @@
 }
 
 @media (max-width: 760px) {
+  /* The button already sits 90px up on phones. */
+  .wrap { --room: 16px; }
   .sticky { padding-top: 112px; }
   .footer {
     flex-direction: column;
