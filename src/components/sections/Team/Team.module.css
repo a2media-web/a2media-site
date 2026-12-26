@@ -48,18 +48,17 @@
   letter-spacing: -0.02em;
   color: var(--a2-night-core);
 }
-.text { container-type: inline-size; }
-/* Sized to its column so the whole heading holds on one line. Phones split it
-   in two before "to". */
 .heading {
   margin: 0;
-  font-size: clamp(20px, 4.4cqi, 34px);
+  font-size: var(--a2-heading-size);
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--a2-night-core);
 }
+/* A bit larger than the shared serif size (0.82em). 0.96em was too big here. */
+.deals { --a2-serif-scale: 0.89em; }
 .bio {
   margin: 20px 0 32px;
   font-size: 19px;
@@ -200,8 +199,6 @@
 @media (max-width: 600px) {
   .section { padding: 0 20px calc(64px + var(--a2-edge)); }
   .title { margin-bottom: 28px; text-align: center; }
-  .heading { font-size: clamp(20px, 7.4cqi, 28px); }
-  .second { display: block; }
   .bio { font-size: 17px; }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip { flex-direction: column; text-align: center; }
