@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Pricing.module.css";
 import { useBookingModal } from "@/components/booking/BookingProvider";
+import { useSlideOver } from "../_shared/useSlideOver";
 
 /* Two ways to work with us. Both CTAs open the in-page Cal BookingModal via
    useBookingModal. Passing the click event `e` is what enables the button-morph
@@ -153,8 +154,13 @@ function PlanCard({
 
 export default function Pricing() {
   const [modalPlan, setModalPlan] = useState<Plan | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // On phones the section rises over the savings line above, tied to scroll.
+  useSlideOver(sectionRef, true);
+
   return (
-    <section id="Pricing" className={styles.section}>
+    <section ref={sectionRef} id="Pricing" className={styles.section}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>
           Two ways <span className="a2-serif">to work with us.</span>

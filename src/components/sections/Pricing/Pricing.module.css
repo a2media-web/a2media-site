@@ -2,6 +2,21 @@
   background: var(--a2-night-core);
   padding: max(44px, calc(var(--a2-section-padding-y) - 75px)) 24px 0;
 }
+/* Phones: a lighter sheet with a rounded top that slides over the savings line
+   above, then fades back to navy. ComparisonTable leaves room for the overlap. */
+@media (max-width: 760px) {
+  .section {
+    position: relative;
+    z-index: 1;
+    will-change: transform;
+    margin-top: calc(var(--a2-edge) * -1);
+    padding-top: 52px;
+    border-radius: var(--a2-edge) var(--a2-edge) 0 0;
+    background: linear-gradient(180deg, rgba(90, 51, 255, 0.38), rgba(90, 51, 255, 0) 560px) var(--a2-night-core);
+    /* Links to #Pricing land with the heading below the floating menu. */
+    scroll-margin-top: 90px;
+  }
+}
 
 .inner {
   max-width: 1100px;
