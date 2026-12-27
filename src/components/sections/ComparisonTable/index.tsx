@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useArrive, WHOLE_IN_VIEW } from "../_shared/useArrive";
 import { useSlideOver } from "../_shared/useSlideOver";
 import styles from "./ComparisonTable.module.css";
 
-const ROLES = [
+type Role = { role: string; cost: string };
+
+const ROLES: Role[] = [
   { role: "5 Senior Video Editors", cost: "$240,000" },
   { role: "1 Content Strategist", cost: "$48,000" },
   { role: "1 Copywriter", cost: "$42,000" },
@@ -15,45 +18,73 @@ const ROLES = [
 
 const IH_FINAL = "$436K+";
 
+// The role and its in-house cost rise in once the row is on screen. The row
+// itself stays put, so the lines and the A2 Media column never move.
+function RoleRow({ role, cost }: Role) {
+  const ref = useRef<HTMLTableRowElement>(null);
+  useArrive(ref, styles.armed, styles.shown, WHOLE_IN_VIEW);
+
+  return (
+    <tr ref={ref} className={styles.row}>
+      <th scope="row">
+        <span className={styles.rise}>{role}</span>
+      </th>
+      <td className={styles.inHouse}>
+        <span className={styles.rise}>{cost}</span>
+      </td>
+      <td>
+        <span className={styles.included}>
+          <svg className={styles.check} viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="11" />
+            <path d="M6.6 11.4l3 3 5.8-6.2" />
+          </svg>
+          <span className={styles.includedText}>Included</span>
+        </span>
+      </td>
+    </tr>
+  );
+}
+
 export default function ComparisonTable() {
   const sectionRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
+  const totalRef = useRef<HTMLTableRowElement>(null);
   const ihRef = useRef<HTMLSpanElement>(null);
 
-  // Part 2 — in-house rows deal in, the in-house total counts up, then the A2
+  // Once the total row is on screen, the in-house total counts up and the A2
   // total pops. Gated via classList + textContent (not React state) so SSR /
   // no-JS render the finished table with the real $436K+ in the HTML.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = innerRef.current;
+    const row = totalRef.current;
     const ih = ihRef.current;
-    if (!el || !ih) return;
-    el.classList.add(styles.armed);
+    if (!row || !ih) return;
+    row.classList.add(styles.armed);
     ih.textContent = "$0K";
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          io.disconnect();
-          el.classList.remove(styles.armed);
-          el.classList.add(styles.run);
-          const start = performance.now();
-          const dur = 900;
-          const tick = (now: number) => {
-            const p = Math.min(1, (now - start) / dur);
-            const eased = 1 - (1 - p) * (1 - p);
-            const v = Math.round(eased * 436);
-            ih.textContent = `$${v}K${p >= 1 ? "+" : ""}`;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-          break;
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    let raf = 0;
+    const io = new IntersectionObserver((entries) => {
+      const arrived = entries.some(
+        (e) => e.isIntersecting && e.intersectionRatio >= io.thresholds[0],
+      );
+      if (!arrived) return;
+      io.disconnect();
+      row.classList.remove(styles.armed);
+      row.classList.add(styles.shown);
+      const start = performance.now();
+      const dur = 900;
+      const tick = (now: number) => {
+        const p = Math.max(0, Math.min(1, (now - start) / dur));
+        const eased = 1 - (1 - p) * (1 - p);
+        ih.textContent = p < 1 ? `$${Math.round(eased * 436)}K` : IH_FINAL;
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, WHOLE_IN_VIEW);
+    io.observe(row);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      ih.textContent = IH_FINAL;
+    };
   }, []);
 
   // Section rises over Team, tied to scroll.
@@ -64,51 +95,52 @@ export default function ComparisonTable() {
       ref={sectionRef}
       className={`${styles.section} a2-edge`}
     >
-      <div ref={innerRef} className={styles.inner}>
-        <div className={styles.header}>
-          <h2 className={styles.heading}>
-            Hire 9 People &amp; Tools. <span className="a2-serif">Or Just Us.</span>
-          </h2>
-          <p className={styles.sub}>
-            The cost of building this team yourself vs. working with A2 Media.
-          </p>
-        </div>
-        <div className={styles.grid}>
-          <div className={styles.card}>
-            <div className={`${styles.label} ${styles.dim}`}>Building It In-House (6 Months)</div>
+      <h2 className={styles.heading}>
+        <span>Spend 6 Months Hiring.</span> <span>Or Start in 48 Hours.</span>
+      </h2>
+
+      <div className={styles.compare}>
+        {/* The A2 Media column, drawn as one panel behind the table. */}
+        <div className={styles.panel} aria-hidden="true" />
+        <table className={styles.table}>
+          <caption className={styles.srOnly}>
+            6-month cost of video, In-House compared with A2 Media
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className={styles.srOnly}>Role</span>
+              </th>
+              <th scope="col" className={styles.inHouse}>In-House</th>
+              <th scope="col" className={styles.a2}>A2 Media</th>
+            </tr>
+          </thead>
+          <tbody>
             {ROLES.map((r) => (
-              <div key={r.role} className={styles.line}>
-                <span className={styles.role}>{r.role}</span>
-                <span className={styles.cost}>{r.cost}</span>
-              </div>
+              <RoleRow key={r.role} {...r} />
             ))}
-            <div className={styles.total}>
-              <span className={styles.totalLabel}>6-month cost</span>
-              <span ref={ihRef} className={`${styles.totalAmount} ${styles.red}`}>{IH_FINAL}</span>
-            </div>
-            <div className={styles.note}>Before recruiting, ramp time, and turnover.</div>
-          </div>
-          <div className={`${styles.card} ${styles.featured}`}>
-            <div className={`${styles.label} ${styles.purple}`} style={{ color: "var(--a2-aqua-teal)" }}>Working With A2 Media (6 Months)</div>
-            {ROLES.map((r) => (
-              <div key={r.role} className={styles.line}>
-                <span className={styles.role}>{r.role}</span>
-                <span className={`${styles.cost} ${styles.strike}`}>{r.cost}</span>
-              </div>
-            ))}
-            <div className={styles.total}>
-              <span className={styles.totalLabel}>6-month cost</span>
-              <span className={`${styles.totalAmount} ${styles.green}`}>$90K</span>
-            </div>
-            <div className={styles.note}>
-              No recruiting. No ramp time. <span className={styles.accent} style={{ color: "var(--a2-aqua-teal)" }}>Expertise from Day 1.</span>
-            </div>
-          </div>
-        </div>
-        <div className={styles.savings}>
-          Save over <strong style={{ color: "var(--a2-aqua-teal)" }}>$346,000</strong>, and start in <strong style={{ color: "var(--a2-aqua-teal)" }}>48 hours</strong>, not 6 months.
-        </div>
+          </tbody>
+          <tfoot>
+            <tr ref={totalRef}>
+              <th scope="row">6-month cost</th>
+              <td className={`${styles.total} ${styles.red}`}>
+                {/* The visible number counts up, so screen readers get their own. */}
+                <span ref={ihRef} aria-hidden="true">{IH_FINAL}</span>
+                <span className={styles.srOnly}>{IH_FINAL}</span>
+              </td>
+              <td className={`${styles.total} ${styles.green}`}>
+                <span className={styles.pop}>$90K</span>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
+
+      <p className={styles.savings}>
+        Oh, and save <strong>$346,000</strong>{" "}
+        while you&apos;re at it.
+      </p>
+      <p className={styles.note}>In-house cost is before recruiting, ramp time and turnover.</p>
     </section>
   );
 }

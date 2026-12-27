@@ -3,153 +3,171 @@
   will-change: transform;
   background: var(--a2-night-core);
   padding: var(--a2-section-padding-y) 24px 0;
-}
-
-.inner {
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.header {
   text-align: center;
-  margin-bottom: 36px;
 }
+
 .heading {
-  font-size: var(--a2-heading-size);
+  /* Sized to the screen so both sentences share one line. */
+  font-size: min(var(--a2-heading-size), calc((100vw - 48px) / 20.9));
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
-  margin-bottom: 10px;
   color: var(--a2-white);
 }
-.sub {
-  font-size: 15px;
-  color: var(--a2-text-on-dark);
-}
+.heading span { display: inline-block; white-space: nowrap; }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+/* ---- table ---- */
+.compare {
+  --col-in-house: 25%;
+  --col-a2: 27%;
+  position: relative;
+  max-width: 1000px;
+  margin: 52px auto 0;
 }
+.panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--col-a2);
+  border: 1px solid var(--a2-aqua-teal);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(90, 51, 255, 0.4), rgba(90, 51, 255, 0.17));
+  box-shadow: 0 0 60px rgba(90, 51, 255, 0.35);
+}
+.table {
+  position: relative;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--a2-white);
+}
+.table th,
+.table td {
+  position: relative;
+  padding: 0;
+  vertical-align: middle;
+}
+.table th { font-weight: 400; }
+.table [scope="row"] { text-align: left; }
 
-.card {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--a2-radius-lg);
-  padding: 32px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.card.featured {
-  border-color: rgba(90, 51, 255, 0.4);
-  background: rgba(90, 51, 255, 0.04);
-}
-
-.label {
-  font-size: 11px;
+.table thead th {
+  height: 75px;
+  font-size: 20px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  margin-bottom: 24px;
 }
-.label.dim { color: rgba(255, 255, 255, 0.5); }
-.label.purple { color: var(--a2-electric-purple); }
+.table thead .inHouse { width: var(--col-in-house); }
+.table thead .a2 { width: var(--col-a2); color: var(--a2-aqua-teal); }
+.row th,
+.row td { height: 58px; }
+.table thead th,
+.row th,
+.row td { border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
 
-.line {
+.included {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 11px 0;
-  font-size: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  justify-content: center;
+  gap: 10px;
 }
-.line:last-of-type { border-bottom: none; }
-.role { color: rgba(255, 255, 255, 0.7); }
-.cost { color: rgba(255, 255, 255, 0.85); font-weight: 500; }
-.cost.strike {
-  text-decoration: line-through;
-  color: rgba(255, 255, 255, 0.5);
+.check { flex-shrink: 0; width: 22px; height: 22px; }
+.check circle { fill: rgba(40, 223, 232, 0.16); }
+.check path {
+  fill: none;
+  stroke: var(--a2-aqua-teal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.total {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.totalLabel { font-size: 13px; color: rgba(255, 255, 255, 0.55); }
-.totalAmount {
-  font-size: 32px;
+.table tfoot th,
+.table tfoot td { height: 120px; }
+.table tfoot th { font-weight: 700; }
+.table .total {
+  font-size: clamp(34px, 5vw, 48px);
   font-weight: 700;
-  /* Reserve width so the counting number never nudges the layout. */
-  display: inline-block;
-  min-width: 4.2em;
-  text-align: right;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.totalAmount.red { color: #ef4444; }
-.totalAmount.green { color: var(--a2-electric-neon); }
+.table .red { color: #ef4444; }
+.table .green { color: var(--a2-electric-neon); }
 
-.note {
-  text-align: center;
-  font-size: 12px;
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.55);
-}
-.note .accent { color: var(--a2-electric-purple); font-weight: 600; }
-
+/* ---- below the table ---- */
 .savings {
-  text-align: center;
-  margin-top: 32px;
-  padding: 16px 24px;
-  border-radius: var(--a2-radius-pill);
-  border: 1px solid rgba(90, 51, 255, 0.18);
-  background: rgba(90, 51, 255, 0.04);
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  margin-top: 48px;
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--a2-white);
 }
-.savings strong { color: var(--a2-electric-purple); font-weight: 600; }
-
-@media (max-width: 700px) {
-  .grid { grid-template-columns: 1fr; }
-  .totalAmount { font-size: 26px; }
-}
-
-/* Part 2 — in-house rows deal in one by one, then the A2 total pops.
-   The in-house total number counts up (handled in JS). */
-.inner.armed .card:not(.featured) .line { opacity: 0; transform: translateY(8px); }
-.inner.run .card:not(.featured) .line {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: ctRowIn 0.4s ease forwards;
-}
-.inner.run .card:not(.featured) .line:nth-child(3) { animation-delay: 0.12s; }
-.inner.run .card:not(.featured) .line:nth-child(4) { animation-delay: 0.24s; }
-.inner.run .card:not(.featured) .line:nth-child(5) { animation-delay: 0.36s; }
-.inner.run .card:not(.featured) .line:nth-child(6) { animation-delay: 0.48s; }
-.inner.run .card:not(.featured) .line:nth-child(7) { animation-delay: 0.60s; }
-@keyframes ctRowIn {
-  to { opacity: 1; transform: translateY(0); }
+.savings strong { font-weight: inherit; color: var(--a2-aqua-teal); }
+.note {
+  margin-top: 16px;
+  font-size: 16px;
+  text-wrap: balance;
+  color: var(--a2-white);
 }
 
-.inner.armed .featured .totalAmount { opacity: 0; transform: scale(0.82); }
-.inner.run .featured .totalAmount {
-  opacity: 0;
-  transform: scale(0.82);
-  animation: ctPopIn 0.4s cubic-bezier(0.2, 0.8, 0.3, 1.3) 1s forwards;
-}
-@keyframes ctPopIn {
-  to { opacity: 1; transform: scale(1); }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .inner.armed .card:not(.featured) .line,
-  .inner.run .card:not(.featured) .line,
-  .inner.armed .featured .totalAmount,
-  .inner.run .featured .totalAmount {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
+@media (max-width: 760px) {
+  /* One sentence per line, sized so the longer one fits. */
+  .heading { font-size: min(var(--a2-heading-size), calc((100vw - 32px) / 11.1)); }
+  .heading span { display: block; }
+}
+@media (max-width: 600px) {
+  .section { padding-inline: 16px; }
+  .compare {
+    --col-in-house: 24%;
+    --col-a2: 24.6%;
+    margin-top: 36px;
   }
+  .panel { border-radius: 20px; }
+  .table { font-size: clamp(13px, 3.72vw, 14px); }
+  .table thead th { height: 59px; font-size: 14px; }
+  .row th,
+  .row td { height: 54px; }
+  /* Check only. The word stays for screen readers. */
+  .includedText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table tfoot th,
+  .table tfoot td { height: 88px; }
+  .table .total { font-size: clamp(16px, 5.1vw, 30px); }
+  .savings { margin-top: 36px; font-size: clamp(18px, 5.4vw, 24px); }
+  .note { margin-top: 14px; font-size: 14px; }
+}
+
+/* ---- motion: rows rise in, then the A2 total pops ---- */
+.armed .rise { opacity: 0; transform: translateY(8px); }
+.shown .rise { animation: ctRise 0.4s ease backwards; }
+.rise,
+.pop { display: inline-block; }
+@keyframes ctRise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.armed .pop { opacity: 0; transform: scale(0.82); }
+.shown .pop { animation: ctPop 0.4s cubic-bezier(0.2, 0.8, 0.3, 1.3) 0.9s backwards; }
+@keyframes ctPop {
+  from { opacity: 0; transform: scale(0.82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pop { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
