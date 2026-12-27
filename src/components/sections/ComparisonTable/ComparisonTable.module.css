@@ -7,14 +7,46 @@
 }
 
 .heading {
-  /* Sized to the screen so both sentences share one line. */
-  font-size: min(var(--a2-heading-size), calc((100vw - 48px) / 20.9));
+  /* A step below the shared size: at 48px the line is as wide as the table.
+     Never wider than the screen, so both sentences share one line. */
+  --size: calc(var(--a2-heading-size) * 0.86);
+  font-size: min(var(--size), calc((100vw - 48px) / 20.9));
   font-weight: 700;
   line-height: var(--a2-heading-leading);
   letter-spacing: -0.02em;
   color: var(--a2-white);
 }
 .heading span { display: inline-block; white-space: nowrap; }
+
+/* Same moving underline as "Plus 7 editors" in Team, scaled up for a heading.
+   Spans the full brand spectrum on purpose, like the original. */
+.rainbow { position: relative; }
+.rainbow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: max(3px, 0.085em);
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--a2-electric-purple),
+    var(--a2-flex-lilac),
+    var(--a2-aqua-teal),
+    var(--a2-electric-neon),
+    var(--a2-electric-purple)
+  );
+  background-size: 200% 100%;
+  animation: ctRainbowSlide 4s linear infinite, ctRainbowPulse 2.2s ease-in-out infinite;
+}
+@keyframes ctRainbowSlide {
+  to { background-position: 200% 0; }
+}
+@keyframes ctRainbowPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
 
 /* ---- table ---- */
 .compare {
@@ -104,11 +136,14 @@
   color: var(--a2-white);
 }
 .savings strong { font-weight: inherit; color: var(--a2-aqua-teal); }
-.note {
-  margin-top: 16px;
-  font-size: 16px;
-  text-wrap: balance;
-  color: var(--a2-white);
+/* Separates this from Pricing, which carries on in the same navy. Same fading
+   purple line as the "vs" divider in SendIt. */
+.divider {
+  max-width: 1000px;
+  height: 2px;
+  margin: 48px auto 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--a2-electric-purple), transparent);
 }
 
 .srOnly {
@@ -123,8 +158,8 @@
 
 @media (max-width: 760px) {
   /* One sentence per line, sized so the longer one fits. */
-  .heading { font-size: min(var(--a2-heading-size), calc((100vw - 32px) / 11.1)); }
-  .heading span { display: block; }
+  .heading { font-size: min(var(--size), calc((100vw - 32px) / 11.1)); }
+  .heading span { display: block; width: fit-content; margin-inline: auto; }
 }
 @media (max-width: 600px) {
   .section { padding-inline: 16px; }
@@ -151,7 +186,6 @@
   .table tfoot td { height: 88px; }
   .table .total { font-size: clamp(16px, 5.1vw, 30px); }
   .savings { margin-top: 36px; font-size: clamp(18px, 5.4vw, 24px); }
-  .note { margin-top: 14px; font-size: 14px; }
 }
 
 /* ---- motion: rows rise in, then the A2 total pops ---- */
@@ -168,6 +202,7 @@
   from { opacity: 0; transform: scale(0.82); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .rainbow::after { animation: none; opacity: 0.9; }
   .rise,
   .pop { opacity: 1 !important; transform: none !important; animation: none !important; }
 }

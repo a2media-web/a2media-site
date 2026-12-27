@@ -96,7 +96,8 @@ export default function ComparisonTable() {
       className={`${styles.section} a2-edge`}
     >
       <h2 className={styles.heading}>
-        <span>Spend 6 Months Hiring.</span> <span>Or Start in 48 Hours.</span>
+        <span>Spend 6 Months Hiring.</span>{" "}
+        <span className={styles.rainbow}>Or Start in 48 Hours.</span>
       </h2>
 
       <div className={styles.compare}>
@@ -140,7 +141,7 @@ export default function ComparisonTable() {
         Oh, and save <strong>$346,000</strong>{" "}
         while you&apos;re at it.
       </p>
-      <p className={styles.note}>In-house cost is before recruiting, ramp time and turnover.</p>
+      <hr className={styles.divider} />
     </section>
   );
 }
