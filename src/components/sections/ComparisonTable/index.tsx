@@ -141,7 +141,6 @@ export default function ComparisonTable() {
         Oh, and save <strong>$346,000</strong>{" "}
         while you&apos;re at it.
       </p>
-      <hr className={styles.divider} />
     </section>
   );
 }

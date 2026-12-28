@@ -136,16 +136,6 @@
   color: var(--a2-white);
 }
 .savings strong { font-weight: inherit; color: var(--a2-aqua-teal); }
-/* Separates this from Pricing, which carries on in the same navy. Same fading
-   purple line as the "vs" divider in SendIt. Not on phones, where Pricing has
-   its own edge. */
-.divider {
-  max-width: 1000px;
-  height: 2px;
-  margin: 48px auto 0;
-  border: 0;
-  background: linear-gradient(90deg, transparent, var(--a2-electric-purple), transparent);
-}
 
 .srOnly {
   position: absolute;
@@ -157,10 +147,11 @@
   white-space: nowrap;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   /* Room for Pricing to slide over: 52px plus the overlap. */
   .section { padding-bottom: calc(52px + var(--a2-edge)); }
-  .divider { display: none; }
+}
+@media (max-width: 760px) {
   /* One sentence per line, sized so the longer one fits. */
   .heading { font-size: min(var(--size), calc((100vw - 32px) / 11.1)); }
   .heading span { display: block; width: fit-content; margin-inline: auto; }

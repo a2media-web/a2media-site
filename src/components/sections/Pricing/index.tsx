@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import styles from "./Pricing.module.css";
 import { useBookingModal } from "@/components/booking/BookingProvider";
 import { useSlideOver } from "../_shared/useSlideOver";
+import { useSplitLine } from "./useSplitLine";
 
 /* Two ways to work with us. Both CTAs open the in-page Cal BookingModal via
    useBookingModal. Passing the click event `e` is what enables the button-morph
@@ -156,15 +157,36 @@ export default function Pricing() {
   const [modalPlan, setModalPlan] = useState<Plan | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // On phones the section rises over the savings line above, tied to scroll.
-  useSlideOver(sectionRef, true);
+  const stemRef = useRef<SVGSVGElement>(null);
+  const forkRef = useRef<SVGSVGElement>(null);
+
+  // Cards stacked: the section rises over the savings line above.
+  // Cards side by side: a line runs down from it and splits, one end per card.
+  // Both tied to scroll.
+  useSlideOver(sectionRef, 900);
+  useSplitLine(stemRef, forkRef);
 
   return (
     <section ref={sectionRef} id="Pricing" className={styles.section}>
       <div className={styles.inner}>
+        <svg ref={stemRef} className={styles.stem} viewBox="0 0 12 90" aria-hidden="true">
+          <defs>
+            <linearGradient id="pricingStem" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="var(--a2-aqua-teal)" />
+              <stop offset="1" stopColor="var(--a2-electric-purple)" />
+            </linearGradient>
+          </defs>
+          <path pathLength={1} stroke="url(#pricingStem)" d="M6 2V88" />
+        </svg>
         <h2 className={styles.heading}>
           Two ways <span className="a2-serif">to work with us.</span>
         </h2>
+        <svg ref={forkRef} className={styles.fork} viewBox="0 0 900 92" aria-hidden="true">
+          <path pathLength={1} d="M450 2V22Q450 44 428 44H242Q220 44 220 66V86" />
+          <path pathLength={1} d="M450 2V22Q450 44 472 44H658Q680 44 680 66V86" />
+          <circle cx="220" cy="86" r="6" />
+          <circle cx="680" cy="86" r="6" />
+        </svg>
 
         <div className={styles.grid}>
           {PLANS.map((p) => (

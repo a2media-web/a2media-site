@@ -1,10 +1,12 @@
 .section {
   background: var(--a2-night-core);
-  padding: max(44px, calc(var(--a2-section-padding-y) - 75px)) 24px 0;
+  padding: 28px 24px 0;
 }
-/* Phones: a lighter sheet with a rounded top that slides over the savings line
-   above, then fades back to navy. ComparisonTable leaves room for the overlap. */
-@media (max-width: 760px) {
+/* Cards stacked (phones, upright tablets): a lighter sheet with a rounded top
+   that slides over the savings line above, then fades back to navy.
+   ComparisonTable leaves room for the overlap. Side by side, the split line
+   below does the joining instead. */
+@media (max-width: 900px) {
   .section {
     position: relative;
     z-index: 1;
@@ -13,9 +15,13 @@
     padding-top: 52px;
     border-radius: var(--a2-edge) var(--a2-edge) 0 0;
     background: linear-gradient(180deg, rgba(90, 51, 255, 0.38), rgba(90, 51, 255, 0) 560px) var(--a2-night-core);
-    /* Links to #Pricing land with the heading below the floating menu. */
-    scroll-margin-top: 90px;
+    /* Links to #Pricing land with the heading below the floating menu: 60px,
+       plus the lift in useSlideOver. */
+    scroll-margin-top: 120px;
   }
+}
+@media (max-width: 760px) {
+  .section { scroll-margin-top: 90px; }
 }
 
 .inner {
@@ -99,6 +105,27 @@
   max-width: 900px;
   margin: 0 auto 8px;
   align-items: stretch;
+}
+
+/* ---- the split line: down from the savings line, then one end per card ----
+   Drawn in full by default. useSplitLine ties it to scroll. */
+.stem,
+.fork { display: none; }
+.stem path,
+.fork path {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  /* Gap longer than the line, so no round cap shows before it starts. */
+  stroke-dasharray: 1 1.1;
+}
+.fork path { stroke: var(--a2-electric-purple); }
+.fork circle { fill: var(--a2-flex-lilac); }
+@media (min-width: 901px) {
+  .stem { display: block; width: 12px; height: 90px; margin: 0 auto; }
+  .heading { margin: 20px auto; }
+  /* As wide as .grid, so the ends land on the middle of each card. */
+  .fork { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
 }
 
 

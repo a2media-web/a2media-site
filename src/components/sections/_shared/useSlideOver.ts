@@ -4,13 +4,13 @@ import { useEffect, type RefObject } from "react";
  * Lifts a section into place as it enters, tied to scroll: 60px lower (30px on
  * phones) when its top edge reaches the bottom of the screen, settled 180px
  * later. Transform is set on the node directly, so there is no per-frame React
- * render. Skipped under reduced motion. With `phonesOnly` it stays put on wider
- * screens.
+ * render. Skipped under reduced motion, and on screens wider
+ * than `maxWidth`.
  *
  * The lift is taller than the --a2-edge overlap, so whatever sits above must
  * paint its own colour into the gap (see the box-shadow in Team.module.css).
  */
-export function useSlideOver(ref: RefObject<HTMLElement | null>, phonesOnly = false) {
+export function useSlideOver(ref: RefObject<HTMLElement | null>, maxWidth = Infinity) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
@@ -23,7 +23,7 @@ export function useSlideOver(ref: RefObject<HTMLElement | null>, phonesOnly = fa
       // Measure from the resting position, not the already-shifted one.
       const top = el.getBoundingClientRect().top - y;
       const p = Math.max(0, Math.min(1, (window.innerHeight - top) / 180));
-      const lift = phone.matches ? 30 : phonesOnly ? 0 : 60;
+      const lift = window.innerWidth > maxWidth ? 0 : phone.matches ? 30 : 60;
       y = Math.round(lift * (1 - p) * 100) / 100;
       el.style.transform = y ? `translateY(${y}px)` : "";
     };
@@ -38,5 +38,5 @@ export function useSlideOver(ref: RefObject<HTMLElement | null>, phonesOnly = fa
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [ref, phonesOnly]);
+  }, [ref, maxWidth]);
 }
