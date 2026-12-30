@@ -43,108 +43,30 @@
   background: var(--a2-white);
   box-shadow: 0 16px 40px rgba(13, 5, 54, 0.08);
 }
-.organic { border: 2px solid var(--a2-night-core); }
 
-/* ---- Organic (left) ---- */
-.mockOrganic {
+/* ---- the picture half of each card. It fills whatever the footer leaves, so
+   both footers line up. ---- */
+.mock {
+  flex: 1;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 14px;
-  min-height: 360px;
-  padding: 30px;
+  min-height: 456px;
+  padding: 26px 30px;
   background: #e3e2ea;
 }
-.bar { display: block; height: 12px; border-radius: 999px; background: rgba(13, 5, 54, 0.14); }
-.barWide { width: 85%; }
-.barShort { width: 52%; height: 10px; }
-.barRow { display: flex; align-items: center; gap: 10px; }
-.smallAvatar {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(13, 5, 54, 0.14);
-}
-.postCard {
+.mockSales { background: var(--a2-electric-purple); }
+.sheet {
+  width: 100%;
   padding: 14px;
   border-radius: 14px;
   background: var(--a2-white);
-  box-shadow: 0 6px 18px rgba(13, 5, 54, 0.06);
+  color: var(--a2-night-core);
 }
-.postHead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.postAvatar { width: 24px; height: 24px; border-radius: 50%; background: rgba(13, 5, 54, 0.16); }
-.postName { font-size: 14px; font-weight: 600; color: rgba(13, 5, 54, 0.75); }
-.postVideo {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  background: rgba(13, 5, 54, 0.1);
-}
-.postPlay {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  padding-left: 2px;
-  border-radius: 50%;
-  background: rgba(13, 5, 54, 0.22);
-  color: var(--a2-white);
-}
-
-/* ---- Sales (right, featured) ---- */
-.featured .mockSales {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 360px;
-  padding: 30px;
-  background: var(--a2-electric-purple);
-}
-.dmCard {
-  width: 100%;
-  padding: 18px;
-  border-radius: 16px;
-  background: var(--a2-white);
-  box-shadow: 0 18px 40px rgba(13, 5, 54, 0.25);
-}
-.dmInner { position: relative; }
-.dmHead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.dmAvatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--a2-electric-purple);
-  color: var(--a2-white);
-  font-size: 13px;
-  font-weight: 700;
-}
-.dmName { font-size: 14px; font-weight: 700; color: var(--a2-night-core); }
-.dmText {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: rgba(13, 5, 54, 0.82);
-}
-.dmVideo {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.dmThumb {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.dmPlay {
+.text { margin: 0 0 12px; font-size: 16px; font-weight: 500; line-height: 24px; text-wrap: balance; }
+.video { position: relative; border-radius: 10px; overflow: hidden; }
+.thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.play {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -159,6 +81,74 @@
   color: var(--a2-white);
   box-shadow: 0 10px 28px rgba(90, 51, 255, 0.5), 0 0 0 6px rgba(255, 255, 255, 0.22);
 }
+
+/* ---- Organic (left): a feed post ---- */
+.post { box-shadow: 0 10px 28px rgba(13, 5, 54, 0.1); }
+.postHead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 17px; font-weight: 700; line-height: 28px; }
+.postAvatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--a2-night-core);
+  color: var(--a2-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+/* Clear of the title and the "13 MIN" on the cover. */
+.playCorner {
+  inset: auto 12px 12px auto;
+  width: 40px;
+  height: 40px;
+  background: rgba(13, 5, 54, 0.62);
+  box-shadow: none;
+}
+.likes { display: flex; align-items: center; gap: 7px; margin-top: 11px; font-size: 16px; font-weight: 600; line-height: 24px; color: rgba(13, 5, 54, 0.66); }
+.icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Sales (right): an email ---- */
+.email { padding: 0 14px 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(13, 5, 54, 0.25); }
+.emailBar {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -14px;
+  padding: 9px 14px;
+  background: var(--a2-night-core);
+  color: var(--a2-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.sent { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.sentTick {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--a2-electric-neon);
+  color: var(--a2-night-core);
+  font-size: 10px;
+}
+.to {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(13, 5, 54, 0.1);
+  font-size: 17px;
+  line-height: 22px;
+}
+.to span { color: rgba(13, 5, 54, 0.6); }
+.to b { font-weight: 600; }
 
 /* ---- shared footer ---- */
 .cardFoot {
@@ -216,89 +206,13 @@
     background: linear-gradient(90deg, transparent, var(--a2-electric-purple));
   }
   .vs::after { transform: scaleX(-1); }
-  .mockOrganic,
-  .featured .mockSales { min-height: 0; }
+  .mock { min-height: 0; padding: 22px 20px; }
 }
 
-/* Part 1 — the rep is typing, the message sends, then "Delivered" fades in.
-   Space is reserved for all of it from the start so nothing shifts. */
-.typing {
-  position: absolute;
-  top: 42px;
-  left: 0;
-  display: inline-flex;
-  gap: 5px;
-  padding: 11px 14px;
-  border-radius: 16px;
-  background: rgba(13, 5, 54, 0.08);
-  opacity: 0;
-  pointer-events: none;
-}
-.typing i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(13, 5, 54, 0.45);
-}
-.delivered {
-  height: 20px;
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--a2-electric-purple);
-}
-.deliveredTick {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--a2-electric-neon);
-  color: #063;
-  font-size: 10px;
-}
-.featured.armed .dmBody { opacity: 0; transform: translateY(16px); }
-.featured.armed .delivered { opacity: 0; }
-.featured.armed .typing { opacity: 1; }
-.featured.armed .typing i,
-.featured.sent .typing i { animation: senditDot 1.1s ease-in-out var(--d, 0s) infinite; }
-.typing i:nth-child(2) { --d: 0.15s; }
-.typing i:nth-child(3) { --d: 0.3s; }
-.featured.sent .typing { animation: senditFadeOut 0.2s ease 0.6s both; }
-.featured.sent .dmBody {
-  animation: senditSlideUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.75s both;
-}
-.featured.sent .delivered {
-  opacity: 0;
-  animation: senditFadeIn 0.35s ease 1.5s forwards;
-}
-@keyframes senditDot {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-4px); }
-}
-@keyframes senditFadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; visibility: hidden; }
-}
-@keyframes senditSlideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes senditFadeIn {
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .featured.armed .dmBody,
-  .featured.sent .dmBody,
-  .featured.armed .delivered,
-  .featured.sent .delivered {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-}
+/* Plays once, when the visitor reaches each card. */
+.armed .arrive { opacity: 0; transform: translateY(18px); }
+.played .arrive { animation: senditRise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s backwards; }
+.armed .sent { opacity: 0; }
+.played .sent { animation: senditFade 0.35s ease 1s backwards; }
+@keyframes senditRise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes senditFade { from { opacity: 0; } }

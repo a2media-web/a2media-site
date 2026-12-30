@@ -11,13 +11,21 @@ const PlayIcon = () => (
   </svg>
 );
 
+const LikeIcon = () => (
+  <svg className={styles.icon} viewBox="0 0 24 24" width="20" height="20" aria-hidden>
+    <path d="M7 11v9H3v-9zM7 11l4-8c1.700 0 2.500 1.200 2.200 2.800L12.500 9H19a2 2 0 0 1 2 2.400l-1.300 6.900A2 2 0 0 1 17.700 20H7" />
+  </svg>
+);
+
 export default function SendIt() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const organicRef = useRef<HTMLDivElement>(null);
+  const salesRef = useRef<HTMLDivElement>(null);
 
-  // Part 1 — the rep is "typing" until the visitor reaches the card, then the
-  // message slides up and "Delivered" fades in, once.
-  useArrive(cardRef, styles.armed, styles.sent);
+  // Once the visitor reaches each card: the post and the email slide up, then
+  // "Sent" fades in. Plays once.
+  useArrive(organicRef, styles.armed, styles.played);
+  useArrive(salesRef, styles.armed, styles.played);
 
   // Section rises over ScrubReel, tied to scroll.
   useSlideOver(sectionRef);
@@ -40,24 +48,27 @@ export default function SendIt() {
         </p>
 
         <div className={styles.grid}>
-          {/* Organic social */}
-          <div className={`${styles.card} ${styles.organic}`}>
-            <div className={styles.mockOrganic}>
-              <span className={`${styles.bar} ${styles.barWide}`} />
-              <div className={styles.postCard}>
+          {/* Organic social: a post in the feed */}
+          <div ref={organicRef} className={styles.card}>
+            <div className={styles.mock}>
+              <div className={`${styles.sheet} ${styles.post} ${styles.arrive}`}>
                 <div className={styles.postHead}>
-                  <span className={styles.postAvatar} />
-                  <span className={styles.postName}>Your company</span>
+                  <span className={styles.postAvatar} aria-hidden>
+                    Y
+                  </span>
+                  Your company
                 </div>
-                <div className={styles.postVideo}>
-                  <span className={styles.postPlay}>
+                <p className={styles.text}>We&apos;re excited to announce a new series!</p>
+                <div className={styles.video}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/jen-vs-will.webp" alt="Jen vs. Will, a video by Close" loading="lazy" className={styles.thumb} />
+                  <span className={`${styles.play} ${styles.playCorner}`}>
                     <PlayIcon />
                   </span>
                 </div>
-              </div>
-              <div className={styles.barRow}>
-                <span className={styles.smallAvatar} />
-                <span className={`${styles.bar} ${styles.barShort}`} />
+                <div className={styles.likes}>
+                  <LikeIcon /> 12 likes
+                </div>
               </div>
             </div>
             <div className={styles.cardFoot}>
@@ -70,43 +81,34 @@ export default function SendIt() {
             <span className={styles.vsBadge}>vs</span>
           </span>
 
-          {/* Sales videos */}
-          <div ref={cardRef} className={`${styles.card} ${styles.featured}`}>
-            <div className={styles.mockSales}>
-              <div className={styles.dmCard}>
-                <div className={styles.dmInner}>
-                  <div className={styles.dmHead}>
-                    <span className={styles.dmAvatar}>R</span>
-                    <span className={styles.dmName}>Your rep</span>
-                  </div>
-                  <span className={styles.typing} aria-hidden>
-                    <i />
-                    <i />
-                    <i />
+          {/* Sales videos: an email to one buyer */}
+          <div ref={salesRef} className={styles.card}>
+            <div className={`${styles.mock} ${styles.mockSales}`}>
+              <div className={`${styles.sheet} ${styles.email}`}>
+                <div className={styles.emailBar}>
+                  New email
+                  <span className={styles.sent}>
+                    <span className={styles.sentTick} aria-hidden>
+                      ✓
+                    </span>
+                    Sent
                   </span>
-                  <div className={styles.dmBody}>
-                    <p className={styles.dmText}>
-                      Here&apos;s a customer story you can share with the team before we all meet on Thursday.
-                    </p>
-                    <div className={styles.dmVideo}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/sales-video-still.png"
-                        alt="A2 Media sales video still"
-                        loading="lazy"
-                        className={styles.dmThumb}
-                      />
-                      <span className={styles.dmPlay}>
-                        <PlayIcon />
-                      </span>
-                    </div>
-                  </div>
                 </div>
-                <div className={styles.delivered}>
-                  <span className={styles.deliveredTick} aria-hidden>
-                    ✓
-                  </span>
-                  Delivered
+                <div className={styles.to}>
+                  <span>To</span>
+                  <b>Your buyer</b>
+                </div>
+                <div className={styles.arrive}>
+                  <p className={styles.text}>
+                    Here&apos;s a customer story you can share with the team.
+                  </p>
+                  <div className={styles.video}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/sales-video-still.png" alt="A2 Media sales video still" loading="lazy" className={styles.thumb} />
+                    <span className={styles.play}>
+                      <PlayIcon />
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
