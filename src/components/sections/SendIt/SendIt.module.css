@@ -44,6 +44,17 @@
   box-shadow: 0 16px 40px rgba(13, 5, 54, 0.08);
 }
 
+/* Drawn over the card, so it takes no space and both cards still match. */
+.organic { position: relative; }
+.organic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--a2-night-core);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 /* ---- the picture half of each card. It fills whatever the footer leaves, so
    both footers line up. ---- */
 .mock {

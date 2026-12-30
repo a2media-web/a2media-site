@@ -49,7 +49,7 @@ export default function SendIt() {
 
         <div className={styles.grid}>
           {/* Organic social: a post in the feed */}
-          <div ref={organicRef} className={styles.card}>
+          <div ref={organicRef} className={`${styles.card} ${styles.organic}`}>
             <div className={`${styles.mock} ${styles.mockFeed}`}>
               <div className={`${styles.sheet} ${styles.post} ${styles.arrive}`}>
                 {/* The posts before and after it, cut off by the card. */}
