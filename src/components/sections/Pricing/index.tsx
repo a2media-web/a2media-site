@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Pricing.module.css";
 import { useBookingModal } from "@/components/booking/BookingProvider";
+import PriceNote from "./PriceNote";
 import { useSlideOver } from "../_shared/useSlideOver";
 import { useSplitLine } from "./useSplitLine";
 
@@ -125,6 +126,7 @@ function PlanCard({
       <div className={styles.mPrice}>
         {plan.price}
         <small>{plan.unit}</small>
+        {plan.key === "pilot" && <PriceNote />}
       </div>
       <p className={styles.mDesc}>{plan.cardLine}</p>
 
