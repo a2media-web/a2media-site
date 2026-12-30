@@ -50,8 +50,23 @@ export default function SendIt() {
         <div className={styles.grid}>
           {/* Organic social: a post in the feed */}
           <div ref={organicRef} className={styles.card}>
-            <div className={styles.mock}>
+            <div className={`${styles.mock} ${styles.mockFeed}`}>
               <div className={`${styles.sheet} ${styles.post} ${styles.arrive}`}>
+                {/* The posts before and after it, cut off by the card. */}
+                <div className={`${styles.neighbor} ${styles.before}`} aria-hidden>
+                  <i className={styles.greyPic} />
+                  <span>
+                    <i className={styles.greyDot} />
+                    <i className={styles.greyBar} />
+                  </span>
+                </div>
+                <div className={`${styles.neighbor} ${styles.after}`} aria-hidden>
+                  <span>
+                    <i className={styles.greyDot} />
+                    <i className={styles.greyBar} />
+                  </span>
+                  <i className={styles.greyPic} />
+                </div>
                 <div className={styles.postHead}>
                   <span className={styles.postAvatar} aria-hidden>
                     Y

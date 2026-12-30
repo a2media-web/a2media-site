@@ -83,7 +83,30 @@
 }
 
 /* ---- Organic (left): a feed post ---- */
-.post { box-shadow: 0 10px 28px rgba(13, 5, 54, 0.1); }
+/* clip, not hidden: hidden can still be scrolled by find-in-page. */
+.mockFeed { overflow: clip; }
+.post { position: relative; box-shadow: 0 10px 28px rgba(13, 5, 54, 0.1); }
+/* Grey stand-ins that hang off the post, so they never change its size. */
+.neighbor {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 200px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.before { bottom: calc(100% + 12px); }
+.after { top: calc(100% + 12px); }
+.neighbor span { display: flex; align-items: center; gap: 10px; }
+.neighbor i { background: rgba(13, 5, 54, 0.13); }
+.greyDot { width: 24px; height: 24px; border-radius: 50%; }
+.before .greyDot { width: 16px; height: 16px; }
+.greyBar { width: 132px; height: 10px; border-radius: 10px; }
+.before .greyBar { width: 64px; }
+.greyPic { flex: 1; border-radius: 10px; }
 .postHead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 17px; font-weight: 700; line-height: 28px; }
 .postAvatar {
   display: grid;
@@ -207,6 +230,8 @@
   }
   .vs::after { transform: scaleX(-1); }
   .mock { min-height: 0; padding: 22px 20px; }
+  .before { bottom: calc(100% + 8px); }
+  .after { top: calc(100% + 8px); }
 }
 
 /* Plays once, when the visitor reaches each card. */
