@@ -24,7 +24,7 @@ const TEAM: Person[] = [
   {
     name: "Jenna",
     role: "Creative Director",
-    blurb: "3+ years in video. Has helped 100+ creators make better LinkedIn content.",
+    blurb: "3+ years in video. Worked with 100+ founders to generate leads using video.",
     photo: "/team/jenna.png",
   },
 ];

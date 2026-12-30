@@ -11,7 +11,7 @@ import { useSplitLine } from "./useSplitLine";
    useBookingModal. Passing the click event `e` is what enables the button-morph
    transition (the CTA pill grows into the modal) — never drop it.
      Video Project ($5K)   → "meeting"  (the original one-off $5K Cal event)
-     30-Day Pilot ($14K) → "engine"   (the $15-40K plan's Cal event) */
+     30-Day Pilot ($15K) → "engine"   (the $15-40K plan's Cal event) */
 
 type DescPara = { text: string; green?: boolean };
 type Section = {
@@ -64,7 +64,7 @@ const PLANS: Plan[] = [
   {
     key: "pilot",
     name: "30-Day Pilot",
-    price: "$14K",
+    price: "$15K",
     unit: "starting",
     cardLine: "Most people try a pilot first. Sets you up for 6 months.",
     cta: "Book a Free Discovery Call",

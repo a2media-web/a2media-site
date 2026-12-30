@@ -81,7 +81,7 @@ export const serviceSchema: JsonLdSchema = {
         name: "The 30-Day Pilot",
         description:
           "6-month video strategy plus 3 sales-ready videos in 30 days. Required first step before the monthly engagement.",
-        price: "10000",
+        price: "15000",
         priceCurrency: "USD",
         eligibleDuration: { "@type": "QuantitativeValue", value: 30, unitCode: "DAY" },
       },
