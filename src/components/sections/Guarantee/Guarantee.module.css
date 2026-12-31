@@ -37,6 +37,12 @@
   pointer-events: none;
 }
 
+/* Phones: close under the WithoutVideo line, with no divider between them. */
+@media (max-width: 600px) {
+  .section { padding-top: 20px; }
+  .section::before, .section::after { display: none; }
+}
+
 .inner {
   position: relative;
   max-width: 1100px;

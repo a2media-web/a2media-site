@@ -1,4 +1,4 @@
-/* The sentence stays on one line. It is just under 29 times as wide as its
+/* The strip keeps the sentence on one line. It is just under 29 times as wide as its
    letters are tall, so the space inside the strip sets the type size. */
 .section { max-width: 948px; margin: 20px auto 0; padding: 0 24px 46px; }
 .strip {
@@ -18,12 +18,23 @@
 }
 .strip b { font-weight: 800; color: #ef4444; }
 
-/* Not shown on phones: one line would be too small to read. */
+/* Phones: two plain lines, the first as wide as the pricing cards. Guarantee
+   drops its divider there to sit closer. */
 @media (max-width: 600px) {
-  .section { display: none; }
+  .section { margin-top: 0; padding: 28px 24px 18px; }
+  .strip {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: min(28px, calc((100vw - 48px) / 17.6));
+    line-height: 1.32;
+  }
+  .strip span { display: block; }
+  .strip b { font-weight: 900; }
 }
 
-/* The number fades in once the whole strip is on screen. */
+/* The number fades in once the whole line is on screen. */
 .armed b { opacity: 0; }
 .shown b { animation: numberIn 0.5s ease 0.15s backwards; }
 @keyframes numberIn { from { opacity: 0; } }

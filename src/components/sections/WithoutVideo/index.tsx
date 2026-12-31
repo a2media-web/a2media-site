@@ -1,6 +1,7 @@
 "use client";
 
-/** One red-edged line between the prices and the guarantee. */
+/** One line between the prices and the guarantee: a red-edged strip, or two
+ *  plain lines on phones. */
 
 import { useRef } from "react";
 import { useArrive, WHOLE_IN_VIEW } from "@/components/sections/_shared/useArrive";
@@ -12,7 +13,8 @@ export default function WithoutVideo() {
   return (
     <section ref={ref} className={s.section}>
       <p className={s.strip}>
-        Without video, <b>78%</b> of your prospects will never talk to sales.
+        <span>Without video, <b>78%</b> of your prospects</span>{" "}
+        <span>will never talk to sales.</span>
       </p>
     </section>
   );
