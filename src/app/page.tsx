@@ -12,6 +12,7 @@ import Process from "@/components/sections/Process";
 import Team from "@/components/sections/Team";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import Pricing from "@/components/sections/Pricing";
+import WithoutVideo from "@/components/sections/WithoutVideo";
 import Guarantee from "@/components/sections/Guarantee";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
@@ -52,6 +53,7 @@ export default function Home() {
       <Team />
       <ComparisonTable />
       <Pricing />
+      <WithoutVideo />
       <Guarantee />
       <Testimonials />
       <FAQ />

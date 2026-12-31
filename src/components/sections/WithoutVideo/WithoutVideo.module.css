@@ -1,0 +1,29 @@
+/* The sentence stays on one line. It is just under 29 times as wide as its
+   letters are tall, so the space inside the strip sets the type size. */
+.section { max-width: 948px; margin: 20px auto 0; padding: 0 24px 46px; }
+.strip {
+  margin: 0;
+  padding: 25px 0;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 20px;
+  background: rgba(239, 68, 68, 0.09);
+  box-shadow: 0 18px 50px rgba(239, 68, 68, 0.14);
+  color: var(--a2-white);
+  font-size: min(28px, calc((100vw - 98px) / 29.5));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.strip b { font-weight: 800; color: #ef4444; }
+
+/* Not shown on phones: one line would be too small to read. */
+@media (max-width: 600px) {
+  .section { display: none; }
+}
+
+/* The number fades in once the whole strip is on screen. */
+.armed b { opacity: 0; }
+.shown b { animation: numberIn 0.5s ease 0.15s backwards; }
+@keyframes numberIn { from { opacity: 0; } }
