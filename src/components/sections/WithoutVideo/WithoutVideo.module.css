@@ -34,7 +34,9 @@
   .strip b { font-weight: 900; }
 }
 
-/* The number fades in once the whole line is on screen. */
-.armed b { opacity: 0; }
-.shown b { animation: numberIn 0.5s ease 0.15s backwards; }
+/* Phones only: the number fades in once the whole line is on screen. */
+@media (max-width: 600px) {
+  .armed b { opacity: 0; }
+  .shown b { animation: numberIn 0.5s ease 0.15s backwards; }
+}
 @keyframes numberIn { from { opacity: 0; } }
