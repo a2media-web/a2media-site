@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, ReactNode, CSSProperties } from "react";
-import { TESTIMONIAL_VIDEO_ID, ambientSrc, lightboxSrc } from "./data";
+import { useEffect, useRef, useState, ReactNode, CSSProperties } from "react";
+import { VidyardPopup, VidyardPreview } from "@/components/video/VidyardPlayer";
+import { TESTIMONIAL_VIDYARD_ID } from "./data";
 import styles from "./VideoStage.module.css";
 
 type Props = {
@@ -21,7 +22,22 @@ export default function VideoStage({
   style,
   children,
 }: Props) {
+  const stageRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  // Load the silent preview when the stage comes near, and only play it on screen.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+      if (entry.isIntersecting) setLoaded(true);
+    });
+    io.observe(stage);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -46,6 +62,7 @@ export default function VideoStage({
   return (
     <>
       <button
+        ref={stageRef}
         type="button"
         className={stageClass}
         style={style}
@@ -53,14 +70,7 @@ export default function VideoStage({
         aria-label="Watch client testimonials"
       >
         <div className={styles.frameInner}>
-          <iframe
-            className={styles.media}
-            src={ambientSrc(TESTIMONIAL_VIDEO_ID)}
-            title="Client testimonials ambient"
-            allow="autoplay; fullscreen"
-            aria-hidden
-            tabIndex={-1}
-          />
+          <VidyardPreview id={TESTIMONIAL_VIDYARD_ID} mounted={loaded} playing={inView && !open} />
         </div>
         <div className={styles.shim} aria-hidden />
         <div className={styles.playOverlay} aria-hidden>
@@ -97,13 +107,7 @@ export default function VideoStage({
             className={styles.lightboxFrame}
             onClick={(e) => e.stopPropagation()}
           >
-            <iframe
-              className={styles.lightboxMedia}
-              src={lightboxSrc(TESTIMONIAL_VIDEO_ID)}
-              title="Client testimonials"
-              allow="autoplay; fullscreen"
-              allowFullScreen
-            />
+            <VidyardPopup id={TESTIMONIAL_VIDYARD_ID} />
           </div>
         </div>
       ) : null}

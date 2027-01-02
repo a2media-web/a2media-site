@@ -1,4 +1,7 @@
+/* Wistia: only the old mockup variants still use this one. */
 export const TESTIMONIAL_VIDEO_ID = "ssz1fkb6lu";
+/* Vidyard: the live testimonials section. */
+export const TESTIMONIAL_VIDYARD_ID = "PhwJ5cuHzgu4Ek6qPXEyGp";
 
 export type Quote = {
   quote: string;

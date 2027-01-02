@@ -78,31 +78,31 @@ export const SCRUB_VIDEOS = [
   {
     label: "Shorts & Ads",
     description: "Reels and paid ads built for the social feed.",
-    videoId: "apivro02ry",
+    videoId: "iYyvZZpa9amAjTrkQrFm5d",
   },
   {
     label: "Customer Stories",
     description: "Their words. Our edit. Pipeline lift.",
-    videoId: "wyj54nrmol",
+    videoId: "4HbeXfKB3iJvV5pkSVvvGm",
   },
   {
     label: "Episodic Series",
     description: "Multi-episode video that compounds over time.",
-    videoId: "bdvyv8woqp",
+    videoId: "yX6gvD7pYmBFWtnqmG9AYJ",
   },
   {
     label: "Animated Explainers",
     description: "Visualize what cameras can't capture.",
-    videoId: "qidqrdit0r",
+    videoId: "n2WGgcdfmcgPnSMobP1v8V",
   },
   {
     label: "Talking Head Videos",
     description: "Founder and executive thought leadership.",
-    videoId: "stlupwk5hi",
+    videoId: "Wubf5NsazRAWgMUYAmpB4h",
   },
   {
     label: "Product Launches",
     description: "Big swings. High production value.",
-    videoId: "sunf403e3b",
+    videoId: "9XSjK2pBs9WKZreaqXVoJ9",
   },
 ];

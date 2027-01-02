@@ -329,6 +329,11 @@
   transform: rotate(90deg);
 }
 
+.closeBtn:focus-visible {
+  outline: 2px solid var(--a2-electric-purple);
+  outline-offset: 3px;
+}
+
 .lightboxFrame {
   position: relative;
   width: 100%;

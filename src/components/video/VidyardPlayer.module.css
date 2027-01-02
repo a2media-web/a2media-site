@@ -1,0 +1,69 @@
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Taller than its card on purpose. Vidyard always shows an unmute icon in the
+   top corner and captions along the bottom of a silent player, with no setting
+   to hide the icon. The extra height puts both outside the card, which clips
+   them, while the video still fits the card's width exactly. */
+.preview {
+  position: absolute;
+  inset: -72px 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.preview[data-ready] { opacity: 1; }
+
+.popup { position: absolute; inset: 0; }
+
+/* Vidyard sizes its own boxes. Make them fill ours instead. */
+.preview div,
+.popup div,
+.preview iframe,
+.popup iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+}
+.preview :global(.vidyard-player-embed),
+.popup :global(.vidyard-player-embed) { opacity: 0 !important; }
+
+/* Lets clicks through, so a blocked player can still be started. */
+.cover {
+  composes: still;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.cover[data-gone] { opacity: 0; }
+
+.failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 5, 54, 0.7);
+}
+.failed a {
+  padding: 14px 26px;
+  border-radius: var(--a2-radius-pill);
+  background: var(--a2-electric-purple);
+  color: var(--a2-white);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview, .cover { transition: none; }
+}

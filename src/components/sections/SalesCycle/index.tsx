@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { VidyardPopup } from "@/components/video/VidyardPlayer";
 import { useArrive } from "../_shared/useArrive";
 import styles from "./SalesCycle.module.css";
 
@@ -8,8 +9,7 @@ type Moment = {
   stage: string;
   problem?: string;
   fix?: string;
-  wistiaId: string;
-  thumb: string;
+  videoId: string; // Vidyard, with a still in public/video-stills
 };
 
 const MOMENTS: Moment[] = [
@@ -17,29 +17,25 @@ const MOMENTS: Moment[] = [
     stage: "Cold outreach",
     problem: "They've never heard of you.",
     fix: "A quick video explainer to get them excited about what you do.",
-    wistiaId: "5ddlumluo1",
-    thumb: "https://embed-ssl.wistia.com/deliveries/fef001f6fa82b0e330521e01da28be43.jpg?image_crop_resized=640x400",
+    videoId: "k21FgSF3vhT9wAf5bFPCHy",
   },
   {
     stage: "Before the demo",
     problem: "Help them show up prepared.",
     fix: "An explainer video that shows your buyer that you understand how they feel.",
-    wistiaId: "yz15eim6ki",
-    thumb: "https://embed-ssl.wistia.com/deliveries/9baa1bb2e707aa24851e4dda4576a1fc.jpg?image_crop_resized=640x400",
+    videoId: "4ySk2iAHVGmpRg5EJpxH4k",
   },
   {
     stage: "After the demo",
     problem: "Help them learn more.",
     fix: "A longer-form breakdown video to show them how the tool works in-depth.",
-    wistiaId: "olfd3rvsxv",
-    thumb: "https://embed-ssl.wistia.com/deliveries/3019e7bd61c22ccc66a91edcfb1718c7.jpg?image_crop_resized=640x400",
+    videoId: "A7zzusHiKy1twyJKxbNkVu",
   },
   {
     stage: "Negotiation",
     problem: "Give them confidence.",
     fix: "A customer testimonial video to show your champion that your customers love it too.",
-    wistiaId: "wyj54nrmol",
-    thumb: "https://embed-ssl.wistia.com/deliveries/38b4017192192406c4796571f9e98760.jpg?image_crop_resized=640x400",
+    videoId: "4HbeXfKB3iJvV5pkSVvvGm",
   },
 ];
 
@@ -77,7 +73,7 @@ export default function SalesCycle() {
               >
                 <span className={styles.media}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.thumb} alt="" loading="lazy" className={styles.thumb} />
+                  <img src={`/video-stills/${m.videoId}.webp`} alt="" loading="lazy" className={styles.thumb} />
                   <span className={styles.num} aria-hidden>
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -116,13 +112,9 @@ export default function SalesCycle() {
           &times;
         </button>
         {active && (
-          <iframe
-            className={styles.player}
-            src={`https://fast.wistia.net/embed/iframe/${active.wistiaId}?autoPlay=true`}
-            title={`${active.stage} video`}
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
+          <div className={styles.player}>
+            <VidyardPopup id={active.videoId} />
+          </div>
         )}
       </dialog>
     </section>

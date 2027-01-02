@@ -15,7 +15,7 @@ import ScrubReel, {
 const SPONSORED: ScrubFormat = {
   label: "Sponsored Videos",
   sub: "Create videos your partners can't wait to show off.",
-  videoId: "2y63fijosj",
+  videoId: "ALLvt4Rvm5NyGw7XV4uiNX",
   aspect: "16 / 9",
   client: "Christina Le",
 };

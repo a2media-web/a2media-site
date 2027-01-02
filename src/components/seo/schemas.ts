@@ -130,7 +130,7 @@ export function faqSchema(qa: { q: string; a: string }[]): JsonLdSchema {
   };
 }
 
-/** Build VideoObject schema for each Wistia video used in ScrubReel. */
+/** Build VideoObject schema for each Vidyard video used in ScrubReel. */
 export type VideoEntry = {
   label: string;
   description: string;
@@ -143,9 +143,9 @@ export function videoObjectSchemas(videos: VideoEntry[]): JsonLdSchema[] {
     "@type": "VideoObject",
     name: `${v.label} — A2 Media`,
     description: v.description,
-    thumbnailUrl: `https://embed-ssl.wistia.com/deliveries/${v.videoId}/file.jpg`,
-    embedUrl: `https://fast.wistia.net/embed/iframe/${v.videoId}`,
-    contentUrl: `https://fast.wistia.com/medias/${v.videoId}`,
+    thumbnailUrl: `${SITE_URL}/video-stills/${v.videoId}.webp`,
+    embedUrl: `https://play.vidyard.com/${v.videoId}`,
+    url: `https://share.vidyard.com/watch/${v.videoId}`,
     uploadDate: "2025-01-01",
     publisher: { "@id": ORG_ID },
   }));
