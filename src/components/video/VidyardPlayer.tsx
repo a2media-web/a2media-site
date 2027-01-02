@@ -78,27 +78,44 @@ export function VidyardPopup({ id }: { id: string }) {
   useEffect(() => {
     const host = box.current;
     if (!host) return;
-    let fallback = 0;
-    const remove = mountVidyard(
-      host,
-      id,
-      { autoplay: "1", color: "5A33FF" },
-      (p) => {
-        let started = false;
-        p.on("timeupdate", () => {
-          if (started) return;
-          started = true;
-          // Only sent once, so the CC button still works.
-          p.disableCaption();
-          setReady(true);
-        });
-        // If the browser blocks autoplay, uncover the player's play button.
-        fallback = window.setTimeout(() => setReady(true), 3500);
-      },
-      () => setFailed(true),
-    );
+    const safari = "GestureEvent" in window; // also every browser on iPhone
+    let timer = 0;
+    let remove = () => {};
+    const start = (attempt: number) => {
+      let started = false;
+      remove = mountVidyard(
+        host,
+        id,
+        { autoplay: "1", color: "5A33FF" },
+        (p) => {
+          p.on("timeupdate", () => {
+            if (started) return;
+            started = true;
+            // Only sent once, so the CC button still works.
+            p.disableCaption();
+            setReady(true);
+          });
+          timer = window.setTimeout(
+            () => {
+              if (started) return;
+              // If the browser blocks autoplay, uncover the player's play button.
+              if (!safari || attempt > 0) setReady(true);
+              // Safari sometimes loads two seconds of a video and then hangs.
+              // Nothing sent to the player fixes that, but loading it again does.
+              if (safari && attempt < 2) {
+                remove();
+                start(attempt + 1);
+              }
+            },
+            safari ? 2500 : 3500,
+          );
+        },
+        () => setFailed(true),
+      );
+    };
+    start(0);
     return () => {
-      window.clearTimeout(fallback);
+      window.clearTimeout(timer);
       remove();
     };
   }, [id]);
