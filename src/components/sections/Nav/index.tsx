@@ -10,7 +10,7 @@ const LINKS = [
   { href: "#our-process", label: "Our Process" },
   { href: "#Studies", label: "Case Studies" },
   { href: "#Pricing", label: "Pricing" },
-  { href: "#work", label: "Our Portfolio" },
+  { href: "https://a2mediaca.hubs.vidyard.com/", label: "Our Portfolio", external: true },
   { href: "https://9yqatx.short.gy/vpYuEX", label: "The B2B Video Playbook", external: true },
 ];
 

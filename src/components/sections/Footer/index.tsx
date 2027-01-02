@@ -20,7 +20,7 @@ const CONNECT_LINKS: ConnectLink[] = [
   { label: "Book a Call", kind: "booking" },
   { label: "Email Us", kind: "link", href: "mailto:ademola@a2media.ca", external: false },
   { label: "LinkedIn", kind: "link", href: "https://www.linkedin.com/in/ademola-adelakun/", external: true },
-  { label: "Our Portfolio", kind: "link", href: "#work", external: false },
+  { label: "Our Portfolio", kind: "link", href: "https://a2mediaca.hubs.vidyard.com/", external: true },
 ];
 
 export default function Footer() {
